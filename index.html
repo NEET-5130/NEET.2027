@@ -40,7 +40,7 @@
           <span class="text-xs text-emerald-200 font-bold">CW NTS • NEW LIGHT • AKASH • ALLEN</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight relative z-10">NCERT PCB Test Portal</h1>
-        <p class="text-xs sm:text-sm text-indigo-100 mt-1 relative z-10">Topic Wise (Class 11 &amp; 12) • CW NTS • NEW LIGHT ([BTS] &amp; SBTS) • AKASH &amp; ALLEN (T1–T20) • AI Doubt &amp; MCQ Generator</p>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1 relative z-10">Topic Wise (Class 11 &amp; 12) • CW NTS • NEW LIGHT ([BTS] &amp; SBTS) • AKASH &amp; ALLEN (T1–T20) • PCB Wrong Quiz Folders</p>
       </div>
 
       <form id="login-form" class="p-7 space-y-5">
@@ -90,7 +90,8 @@
               Ready Tests: <strong id="hub-ready-count" class="text-emerald-700">0</strong> •
               Attempts: <strong id="hub-total-attempts" class="text-indigo-700">0</strong> •
               Accuracy: <strong id="hub-overall-acc" class="text-slate-800">0%</strong> •
-              Best: <strong id="hub-best-score" class="text-emerald-700">—</strong>
+              Best: <strong id="hub-best-score" class="text-emerald-700">—</strong> •
+              Wrong Bank: <strong id="hub-wrong-total" class="text-rose-600">0</strong>
             </p>
           </div>
         </div>
@@ -115,6 +116,7 @@
             <button type="button" data-main-tab="Biology" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>🧬 Biology</span></button>
             <button type="button" data-main-tab="Chemistry" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>🧪 Chemistry</span></button>
             <button type="button" data-main-tab="Physics" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>⚛️ Physics</span></button>
+            <button type="button" data-main-tab="Wrong Quiz" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>❌ Wrong Quiz</span></button>
             <button type="button" data-main-tab="CW NTS" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>🚀 CW NTS</span></button>
             <button type="button" data-main-tab="NEW LIGHT" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>💡 NEW LIGHT</span></button>
             <button type="button" data-main-tab="AKASH TEST" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>🎯 AKASH TEST</span></button>
@@ -343,7 +345,7 @@
     </div>
   </div>
 
-  <!-- ==================== 6. AI MENTOR DRAWER (DOUBT SOLVER, MISTAKE COACH & MCQ GENERATOR) ==================== -->
+  <!-- ==================== 6. AI MENTOR DRAWER ==================== -->
   <aside id="ai-drawer" class="hidden fixed inset-y-0 right-0 z-[60] w-full max-w-lg bg-slate-950 text-slate-100 border-l border-slate-800 shadow-2xl flex flex-col">
     <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-violet-950 via-slate-950 to-indigo-950">
       <div>
@@ -356,7 +358,6 @@
       <button type="button" id="btn-close-ai" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Close</button>
     </div>
 
-    <!-- API Key & Provider Bar -->
     <div class="px-5 py-3 border-b border-slate-800 bg-slate-900/70 space-y-2">
       <div class="flex flex-wrap items-center gap-2">
         <select id="ai-provider-select" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs font-bold text-violet-200">
@@ -382,14 +383,12 @@
       </div>
     </div>
 
-    <!-- Mode Tabs -->
     <div class="px-5 py-2.5 border-b border-slate-800 flex flex-wrap gap-2 bg-slate-950">
       <button type="button" data-ai-mode="doubt" class="ai-mode-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-violet-600 text-white">Doubt Chat</button>
       <button type="button" data-ai-mode="mistakes" class="ai-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">Mistake Coach</button>
       <button type="button" data-ai-mode="generate" class="ai-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">Generate Slot MCQs</button>
     </div>
 
-    <!-- Mode 1: Doubt Chat -->
     <div id="ai-panel-doubt" class="flex-1 flex flex-col min-h-0">
       <div id="ai-chat-messages" class="flex-1 overflow-y-auto ai-drawer-scroll p-5 space-y-3 text-xs leading-relaxed">
         <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
@@ -409,7 +408,6 @@
       </div>
     </div>
 
-    <!-- Mode 2: Mistake Coach -->
     <div id="ai-panel-mistakes" class="hidden flex-1 overflow-y-auto ai-drawer-scroll p-5 space-y-4 text-xs">
       <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
         <h4 class="font-extrabold text-white">Analyze Latest Attempt Mistakes</h4>
@@ -419,7 +417,6 @@
       <div id="ai-mistakes-output" class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-slate-200 whitespace-pre-wrap leading-relaxed min-h-[160px]">No analysis run yet.</div>
     </div>
 
-    <!-- Mode 3: Generate Slot MCQs -->
     <div id="ai-panel-generate" class="hidden flex-1 overflow-y-auto ai-drawer-scroll p-5 space-y-3 text-xs">
       <div class="grid grid-cols-2 gap-2.5">
         <div>
@@ -555,8 +552,133 @@
 
     const CUSTOM_TESTS_KEY = "NEET_CBT_CUSTOM_TESTS_V1";
     const STORAGE_KEY_ALL = "NEET_CBT_HUB_ALL_USERS_V1";
+    const WRONG_BANK_KEY = "NEET_CBT_WRONG_PCB_BANK_V1";
     const AI_KEY_STORAGE = "NEET_CBT_GEMINI_API_KEY_V1";
     const AI_MODEL_STORAGE = "NEET_CBT_GEMINI_MODEL_V1";
+
+    const PCB_SUBJECTS = ["Physics", "Chemistry", "Biology"];
+
+    function loadWrongBankAll() {
+      try {
+        const p = JSON.parse(localStorage.getItem(WRONG_BANK_KEY) || "{}");
+        return p && typeof p === "object" ? p : {};
+      } catch { return {}; }
+    }
+
+    function saveWrongBankAll(bank) {
+      localStorage.setItem(WRONG_BANK_KEY, JSON.stringify(bank));
+    }
+
+    function getUserWrongFolders(phone) {
+      const bank = loadWrongBankAll();
+      const user = bank[phone] || {};
+      return {
+        Physics: Array.isArray(user.Physics) ? user.Physics : [],
+        Chemistry: Array.isArray(user.Chemistry) ? user.Chemistry : [],
+        Biology: Array.isArray(user.Biology) ? user.Biology : []
+      };
+    }
+
+    function saveUserWrongFolders(phone, folders) {
+      const bank = loadWrongBankAll();
+      bank[phone] = {
+        Physics: Array.isArray(folders.Physics) ? folders.Physics : [],
+        Chemistry: Array.isArray(folders.Chemistry) ? folders.Chemistry : [],
+        Biology: Array.isArray(folders.Biology) ? folders.Biology : []
+      };
+      saveWrongBankAll(bank);
+    }
+
+    function inferPcbSubject(questionObj, testObj) {
+      const raw = `${questionObj?.subject || ""} ${testObj?.subject || ""} ${testObj?.chapterTitle || ""} ${testObj?.className || ""}`.toLowerCase();
+      if (raw.includes("physics") || raw.includes("phy")) return "Physics";
+      if (raw.includes("chemistry") || raw.includes("chem")) return "Chemistry";
+      if (raw.includes("biology") || raw.includes("bio") || raw.includes("bts") || raw.includes("sbts") || raw.includes("botany") || raw.includes("zoology")) return "Biology";
+      return "Biology";
+    }
+
+    function makeQuestionSignature(q) {
+      const text = String(q?.question || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+      const opts = (q?.options || []).map(o => String(o || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase()).join("|");
+      return `${text}##${opts}`;
+    }
+
+    function recordWrongQuestionsToFolders(phone, testObj, userAnswers) {
+      if (!phone || !testObj || !Array.isArray(testObj.questions)) return;
+      const folders = getUserWrongFolders(phone);
+      const now = new Date().toISOString();
+
+      testObj.questions.forEach((q, idx) => {
+        const u = userAnswers[idx];
+        const isWrong = u !== null && u !== undefined && u !== q.correct;
+        const subj = inferPcbSubject(q, testObj);
+        const sig = makeQuestionSignature(q);
+
+        if (isWrong) {
+          const item = {
+            sig,
+            subject: subj,
+            sourceTestId: testObj.id,
+            sourceTitle: `${testObj.className} • ${testObj.subject} • ${testObj.slot}`,
+            pdfQNo: q.pdfQNo || `Q.${idx + 1}`,
+            question: q.question,
+            diagram: q.diagram || "",
+            options: Array.isArray(q.options) ? q.options.slice() : [],
+            correct: q.correct,
+            wrongChoice: u,
+            explanation: q.explanation || "",
+            updatedAt: now
+          };
+          const existingIdx = folders[subj].findIndex(x => x.sig === sig);
+          if (existingIdx >= 0) folders[subj][existingIdx] = item;
+          else folders[subj].push(item);
+        }
+      });
+
+      saveUserWrongFolders(phone, folders);
+    }
+
+    function removeCorrectedFromWrongFolders(phone, questions, userAnswers) {
+      if (!phone || !Array.isArray(questions)) return;
+      const folders = getUserWrongFolders(phone);
+      questions.forEach((q, idx) => {
+        const u = userAnswers[idx];
+        if (u === q.correct) {
+          const sig = makeQuestionSignature(q);
+          PCB_SUBJECTS.forEach(subj => {
+            folders[subj] = folders[subj].filter(item => item.sig !== sig);
+          });
+        }
+      });
+      saveUserWrongFolders(phone, folders);
+    }
+
+    function buildWrongQuizTest(phone, subj) {
+      const folders = getUserWrongFolders(phone);
+      const items = folders[subj] || [];
+      return {
+        id: `WRONG_FOLDER__${subj}`,
+        legacyId: null,
+        chapterKey: `wrong_${subj.toLowerCase()}`,
+        className: "Wrong Quiz",
+        subject: subj,
+        chapterNumber: PCB_SUBJECTS.indexOf(subj) + 1,
+        chapterTitle: `${subj} Wrong Questions Folder`,
+        slot: "WRONG",
+        title: `${subj} Wrong Quiz (${items.length} Qs)`,
+        durationMinutes: Math.max(10, items.length * 1),
+        isWrongFolderQuiz: true,
+        questions: items.map((it, i) => ({
+          pdfQNo: it.pdfQNo || `W.${i + 1}`,
+          subject: `${subj} • From ${it.sourceTitle || "Test"}`,
+          question: it.question,
+          diagram: it.diagram || "",
+          options: it.options || [],
+          correct: it.correct,
+          explanation: it.explanation || ""
+        }))
+      };
+    }
 
     const LEGACY_KEY_MAP = {
       "cw_nts_biology_nts_ch01": "score_booster_biology_booster_ch01",
@@ -627,7 +749,13 @@
       return list;
     }
 
-    function getTestById(id) { return getAllTestsList().find(t => t.id === id || t.legacyId === id) || null; }
+    function getTestById(id) {
+      if (typeof id === "string" && id.startsWith("WRONG_FOLDER__") && currentUser) {
+        const subj = id.replace("WRONG_FOLDER__", "");
+        if (PCB_SUBJECTS.includes(subj)) return buildWrongQuizTest(currentUser.phone, subj);
+      }
+      return getAllTestsList().find(t => t.id === id || t.legacyId === id) || null;
+    }
 
     (function seedStarterDemo() {
       const custom = loadCustomTests();
@@ -802,6 +930,7 @@
         const tab = btn.dataset.mainTab;
         const active = navSection === tab;
         const map = {
+          "Wrong Quiz": active ? "bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-sm" : "bg-rose-50 border border-rose-200 text-rose-900 hover:bg-rose-100",
           "CW NTS": active ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm" : "bg-amber-50 border border-amber-200 text-amber-900 hover:bg-amber-100",
           "NEW LIGHT": active ? "bg-gradient-to-r from-sky-600 to-cyan-600 text-white shadow-sm" : "bg-sky-50 border border-sky-200 text-sky-900 hover:bg-sky-100",
           "AKASH TEST": active ? "bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-sm" : "bg-rose-50 border border-rose-200 text-rose-900 hover:bg-rose-100",
@@ -819,7 +948,20 @@
       const trailEl = document.getElementById("breadcrumb-trail");
       secCtrl.innerHTML = ""; tertCtrl.innerHTML = ""; level2Bar.classList.add("hidden");
 
-      if (navSection === "Topic Wise Test") {
+      if (navSection === "Wrong Quiz") {
+        const folders = getUserWrongFolders(currentUser.phone);
+        secCtrl.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800 mr-1">PCB Wrong Quiz Folders:</span>`;
+        PCB_SUBJECTS.forEach(subj => {
+          const pill = document.createElement("span");
+          pill.className = "px-3 py-1 rounded-lg text-xs font-extrabold bg-rose-50 border border-rose-200 text-rose-900";
+          pill.textContent = `${subj}: ${folders[subj].length}`;
+          secCtrl.appendChild(pill);
+        });
+        level2Bar.classList.remove("hidden");
+        level2Bar.className = "flex flex-wrap items-center justify-between gap-2 bg-rose-50/80 px-3.5 py-2 rounded-xl border border-rose-200";
+        tertCtrl.innerHTML = `<span class="text-xs font-bold text-rose-950">Har test submit hone par galat questions apne subject (Physics / Chemistry / Biology) ke alag Wrong Quiz folder mein save hote hain.</span>`;
+        trailEl.textContent = "Wrong Quiz › PCB Separate Folders";
+      } else if (navSection === "Topic Wise Test") {
         secCtrl.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 mr-1">Inside Topic Wise → Select Class:</span>`;
         ["Class 11", "Class 12"].forEach(cls => {
           const btn = document.createElement("button");
@@ -830,6 +972,7 @@
           secCtrl.appendChild(btn);
         });
         level2Bar.classList.remove("hidden");
+        level2Bar.className = "flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 px-3.5 py-2 rounded-xl border border-indigo-200/80";
         tertCtrl.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mr-1">Inside ${escapeHtml(activeClass)} → Subject:</span>`;
         ["Biology", "Chemistry", "Physics"].forEach(subj => {
           const btn = document.createElement("button");
@@ -845,7 +988,7 @@
         ["ALL", "Class 11", "Class 12"].forEach(clsOpt => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${activeClass === clsOpt ? "bg-slate-900 text-white shadow-2xs" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`;
+          btn.className = `px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition ${activeClass === clsOpt ? "bg-slate-900 text-white shadow-2xs" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`;
           btn.textContent = clsOpt === "ALL" ? "All (Class 11 & 12)" : clsOpt;
           btn.addEventListener("click", () => { activeClass = clsOpt; openHub(); });
           secCtrl.appendChild(btn);
@@ -855,7 +998,7 @@
         ["ALL", "Biology NTS", "Chemistry NTS", "Physics NTS", "Full PCB NTS"].forEach(track => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${activeCwNtsTrack === track ? "bg-amber-600 text-white shadow-2xs" : "bg-amber-50 border border-amber-200 text-amber-950 hover:bg-amber-100"}`;
+          btn.className = `px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition ${activeCwNtsTrack === track ? "bg-amber-600 text-white shadow-2xs" : "bg-amber-50 border border-amber-200 text-amber-950 hover:bg-amber-100"}`;
           btn.textContent = track === "ALL" ? "All CW NTS" : track;
           btn.addEventListener("click", () => { activeCwNtsTrack = track; openHub(); });
           secCtrl.appendChild(btn);
@@ -897,6 +1040,72 @@
       }
     }
 
+    function renderWrongQuizFoldersHub(query) {
+      const folders = getUserWrongFolders(currentUser.phone);
+      const totalWrong = PCB_SUBJECTS.reduce((s, k) => s + folders[k].length, 0);
+      document.getElementById("section-summary-badge").textContent = `3 PCB Folders • ${totalWrong} Wrong Qs`;
+
+      const listEl = document.getElementById("chapters-list");
+      listEl.innerHTML = "";
+
+      const meta = {
+        Physics: { icon: "⚛️", badge: "bg-blue-50 text-blue-800 border-blue-200", desc: "Galat Physics MCQs ka dedicated CBT quiz folder" },
+        Chemistry: { icon: "🧪", badge: "bg-purple-50 text-purple-800 border-purple-200", desc: "Galat Chemistry MCQs ka dedicated CBT quiz folder" },
+        Biology: { icon: "🧬", badge: "bg-emerald-50 text-emerald-800 border-emerald-200", desc: "Galat Biology MCQs ka dedicated CBT quiz folder" }
+      };
+
+      const grid = document.createElement("div");
+      grid.className = "grid md:grid-cols-3 gap-4";
+
+      PCB_SUBJECTS.forEach(subj => {
+        const items = folders[subj].filter(it => !query || `${it.question} ${it.sourceTitle || ""}`.toLowerCase().includes(query));
+        const count = folders[subj].length;
+        const m = meta[subj];
+
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between gap-4";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg border text-xs font-extrabold ${m.badge}">${m.icon} ${subj} Wrong Quiz</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${count > 0 ? "bg-rose-100 text-rose-800" : "bg-slate-100 text-slate-600"}">${count} Qs</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2.5">${escapeHtml(m.desc)}</p>
+            <div class="mt-3 space-y-2 max-h-56 overflow-y-auto pr-1">
+              ${items.length ? items.slice(0, 8).map((it, i) => `
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                  <div class="font-bold text-slate-800 line-clamp-2">${i + 1}. ${escapeHtml(String(it.question || "").replace(/<[^>]+>/g, " "))}</div>
+                  <div class="text-[10px] text-slate-500 mt-1">${escapeHtml(it.sourceTitle || subj)}</div>
+                </div>
+              `).join("") : `<div class="p-4 rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-400">Is folder mein abhi koi wrong question nahi hai.</div>`}
+            </div>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <button data-start-wrong="${subj}" ${count === 0 ? "disabled" : ""} class="flex-1 py-2.5 rounded-xl text-xs font-extrabold transition ${count > 0 ? "bg-rose-600 hover:bg-rose-700 text-white shadow-xs" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">Start ${subj} Quiz</button>
+            <button data-clear-wrong="${subj}" ${count === 0 ? "disabled" : ""} class="px-3.5 py-2.5 rounded-xl text-xs font-bold border border-slate-300 hover:bg-slate-50 text-slate-700 disabled:opacity-40">Clear</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      listEl.appendChild(grid);
+
+      listEl.querySelectorAll("[data-start-wrong]").forEach(btn => {
+        btn.addEventListener("click", () => startTestById(`WRONG_FOLDER__${btn.dataset.startWrong}`, false));
+      });
+      listEl.querySelectorAll("[data-clear-wrong]").forEach(btn => {
+        const subj = btn.dataset.clearWrong;
+        btn.addEventListener("click", () => {
+          showConfirmDialog(`${subj} Wrong Quiz folder ke saare saved questions clear karein?`, () => {
+            const foldersNow = getUserWrongFolders(currentUser.phone);
+            foldersNow[subj] = [];
+            saveUserWrongFolders(currentUser.phone, foldersNow);
+            openHub();
+          }, "Clear Wrong Folder");
+        });
+      });
+    }
+
     function openHub() {
       clearInterval(timerInterval);
       const db = loadAllUsersDB();
@@ -904,11 +1113,14 @@
       const attempts = rec.attempts || [];
       const allTests = getAllTestsList();
       const readyCount = allTests.filter(t => t.questions.length > 0).length;
+      const wrongFolders = getUserWrongFolders(currentUser.phone);
+      const totalWrong = PCB_SUBJECTS.reduce((s, k) => s + wrongFolders[k].length, 0);
 
       document.getElementById("hub-name").textContent = currentUser.name;
       document.getElementById("hub-phone").textContent = currentUser.phone;
       document.getElementById("hub-ready-count").textContent = String(readyCount);
       document.getElementById("hub-total-attempts").textContent = String(attempts.length);
+      document.getElementById("hub-wrong-total").textContent = String(totalWrong);
 
       let c = 0, inc = 0, best = null;
       attempts.forEach(a => { c += a.correct || 0; inc += a.incorrect || 0; if (best === null || a.score > best) best = a.score; });
@@ -932,6 +1144,12 @@
       }
 
       const query = (document.getElementById("chapter-search").value || "").trim().toLowerCase();
+      if (navSection === "Wrong Quiz") {
+        renderWrongQuizFoldersHub(query);
+        showScreen(hubScreen);
+        return;
+      }
+
       let chapters = [];
       if (navSection === "Topic Wise Test") {
         const clsTarget = (activeClass === "Class 11" || activeClass === "Class 12") ? activeClass : "Class 11";
@@ -1125,7 +1343,7 @@
 
     function startTestById(testId, resume = false) {
       const test = getTestById(testId);
-      if (!test || !test.questions.length) { showNotice("This slot has no questions yet. Click + to add JSON.", "Empty Slot"); return; }
+      if (!test || !test.questions.length) { showNotice("This slot/folder has no questions yet.", "Empty Slot"); return; }
       activeTest = test;
       const n = test.questions.length;
       const db = loadAllUsersDB();
@@ -1241,7 +1459,30 @@
       const maxScore = qs.length * 4;
       const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
       const timeTakenSeconds = Math.max(1, activeTest.durationMinutes * 60 - Math.max(0, remainingSeconds));
-      const record = { attemptId: "att_" + Date.now(), testId: activeTest.id, testTitle: `${activeTest.className} • ${activeTest.subject} • ${activeTest.chapterTitle} • ${activeTest.slot}`, timestamp: new Date().toISOString(), autoSubmitted, totalQuestions: qs.length, attempted, unattempted, correct, incorrect, score, maxScore, accuracy, timeTakenSeconds, answers: answers.slice() };
+
+      recordWrongQuestionsToFolders(currentUser.phone, activeTest, answers);
+      if (activeTest.isWrongFolderQuiz) {
+        removeCorrectedFromWrongFolders(currentUser.phone, qs, answers);
+      }
+
+      const record = {
+        attemptId: "att_" + Date.now(),
+        testId: activeTest.id,
+        testTitle: `${activeTest.className} • ${activeTest.subject} • ${activeTest.chapterTitle} • ${activeTest.slot}`,
+        timestamp: new Date().toISOString(),
+        autoSubmitted,
+        totalQuestions: qs.length,
+        attempted,
+        unattempted,
+        correct,
+        incorrect,
+        score,
+        maxScore,
+        accuracy,
+        timeTakenSeconds,
+        answers: answers.slice(),
+        snapshotQuestions: activeTest.isWrongFolderQuiz ? qs.slice() : null
+      };
       const db = loadAllUsersDB();
       const rec = ensureUserRecord(db, currentUser.phone, currentUser.name);
       rec.attempts.push(record); rec.activeSession = null; saveAllUsersDB(db);
@@ -1256,11 +1497,19 @@
       analyticsFilterTestId = filterTestId || "ALL";
       const sel = document.getElementById("analytics-filter");
       const testsWithAttempts = allTests.filter(t => allAttempts.some(a => a.testId === t.id || (t.legacyId && a.testId === t.legacyId)));
-      sel.innerHTML = `<option value="ALL">All Tests (${allAttempts.length})</option>` + testsWithAttempts.map(t => {
-        const cnt = allAttempts.filter(a => a.testId === t.id || (t.legacyId && a.testId === t.legacyId)).length;
-        return `<option value="${t.id}">${escapeHtml(t.className)} • ${escapeHtml(t.subject)} #${t.chapterNumber} ${t.slot} (${cnt})</option>`;
-      }).join("");
-      sel.value = testsWithAttempts.some(t => t.id === analyticsFilterTestId) ? analyticsFilterTestId : "ALL";
+      const wrongAtts = allAttempts.filter(a => String(a.testId || "").startsWith("WRONG_FOLDER__"));
+      sel.innerHTML = `<option value="ALL">All Tests (${allAttempts.length})</option>` +
+        PCB_SUBJECTS.map(subj => {
+          const wid = `WRONG_FOLDER__${subj}`;
+          const cnt = wrongAtts.filter(a => a.testId === wid).length;
+          return cnt ? `<option value="${wid}">Wrong Quiz • ${subj} (${cnt})</option>` : "";
+        }).join("") +
+        testsWithAttempts.map(t => {
+          const cnt = allAttempts.filter(a => a.testId === t.id || (t.legacyId && a.testId === t.legacyId)).length;
+          return `<option value="${t.id}">${escapeHtml(t.className)} • ${escapeHtml(t.subject)} #${t.chapterNumber} ${t.slot} (${cnt})</option>`;
+        }).join("");
+      const validIds = new Set(["ALL", ...PCB_SUBJECTS.map(s => `WRONG_FOLDER__${s}`), ...testsWithAttempts.map(t => t.id)]);
+      sel.value = validIds.has(analyticsFilterTestId) ? analyticsFilterTestId : "ALL";
       const selectedTestObj = sel.value === "ALL" ? null : getTestById(sel.value);
       const filtered = sel.value === "ALL" ? allAttempts : allAttempts.filter(a => a.testId === sel.value || (selectedTestObj?.legacyId && a.testId === selectedTestObj.legacyId));
       const latest = focusAttempt || (filtered.length ? filtered[filtered.length - 1] : (allAttempts.length ? allAttempts[allAttempts.length - 1] : null));
@@ -1270,8 +1519,10 @@
       document.getElementById("res-student-phone").textContent = currentUser.phone;
       document.getElementById("hist-phone-label").textContent = currentUser.phone;
       const retakeBtn = document.getElementById("btn-retake-active");
-      if (latest && getTestById(latest.testId)) { retakeBtn.classList.remove("hidden"); retakeBtn.onclick = () => startTestById(latest.testId, false); }
-      else retakeBtn.classList.add("hidden");
+      if (latest && getTestById(latest.testId) && getTestById(latest.testId).questions.length) {
+        retakeBtn.classList.remove("hidden");
+        retakeBtn.onclick = () => startTestById(latest.testId, false);
+      } else retakeBtn.classList.add("hidden");
 
       if (latest) {
         document.getElementById("res-datetime").textContent = new Date(latest.timestamp).toLocaleString();
@@ -1336,11 +1587,12 @@
       const wrap = document.getElementById("detailed-review-wrapper");
       const box = document.getElementById("review-container");
       const test = attempt ? getTestById(attempt.testId) : null;
-      if (!attempt || !test || !test.questions.length) { wrap.classList.add("hidden"); return; }
+      const qs = Array.isArray(attempt?.snapshotQuestions) && attempt.snapshotQuestions.length ? attempt.snapshotQuestions : (test?.questions || []);
+      if (!attempt || !qs.length) { wrap.classList.add("hidden"); return; }
       document.getElementById("review-attempt-subtitle").textContent = `${attempt.testTitle} • Score ${attempt.score}/${attempt.maxScore}`;
       box.innerHTML = "";
       const labels = ["A", "B", "C", "D"];
-      test.questions.forEach((q, idx) => {
+      qs.forEach((q, idx) => {
         const u = attempt.answers[idx]; const ok = u === q.correct; const bad = u !== null && u !== undefined && u !== q.correct;
         const card = document.createElement("div");
         card.className = `p-4 rounded-xl border ${ok ? "border-emerald-200 bg-emerald-50/40" : (bad ? "border-rose-200 bg-rose-50/40" : "border-slate-200 bg-slate-50")}`;
@@ -1362,7 +1614,7 @@
     document.getElementById("btn-switch-user").addEventListener("click", logout);
 
     document.getElementById("btn-export-data").addEventListener("click", () => {
-      const payload = { users: loadAllUsersDB(), customTests: loadCustomTests() };
+      const payload = { users: loadAllUsersDB(), customTests: loadCustomTests(), wrongBank: loadWrongBankAll() };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `neet_pcb_cbt_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
@@ -1375,6 +1627,19 @@
         try {
           const data = JSON.parse(reader.result);
           if (data.customTests && typeof data.customTests === "object") saveCustomTests({ ...loadCustomTests(), ...data.customTests });
+          if (data.wrongBank && typeof data.wrongBank === "object") {
+            const curBank = loadWrongBankAll();
+            Object.entries(data.wrongBank).forEach(([phone, folders]) => {
+              const cur = curBank[phone] || { Physics: [], Chemistry: [], Biology: [] };
+              PCB_SUBJECTS.forEach(subj => {
+                const map = new Map((cur[subj] || []).map(x => [x.sig, x]));
+                ((folders && folders[subj]) || []).forEach(x => map.set(x.sig, x));
+                cur[subj] = Array.from(map.values());
+              });
+              curBank[phone] = cur;
+            });
+            saveWrongBankAll(curBank);
+          }
           if (data.users && typeof data.users === "object") {
             const db = loadAllUsersDB();
             Object.entries(data.users).forEach(([phone, rec]) => {
@@ -1393,7 +1658,7 @@
       reader.readAsText(file);
     });
 
-    // ==================== AI MENTOR LOGIC (GEMINI / GROQ / OPENROUTER / OFFLINE) ====================
+    // ==================== AI MENTOR LOGIC ====================
     const AI_PROVIDER_STORAGE = "NEET_CBT_AI_PROVIDER_V1";
     const aiDrawer = document.getElementById("ai-drawer");
     const aiProviderSelect = document.getElementById("ai-provider-select");
@@ -1449,89 +1714,54 @@
 
     function offlineCoachFallback(prompt) {
       if (prompt.includes("Generate") && prompt.includes("JSON")) {
-        return JSON.stringify([
-          {
-            pdfQNo: "Q.1",
-            subject: "NEET Practice",
-            question: "Offline sample MCQ: Which organelle is known as the powerhouse of the cell?",
-            options: ["Ribosome", "Mitochondria", "Golgi apparatus", "Lysosome"],
-            correct: 1,
-            explanation: "Mitochondria synthesize ATP via oxidative phosphorylation."
-          }
-        ], null, 2);
+        return JSON.stringify([{ pdfQNo: "Q.1", subject: "NEET Practice", question: "Offline sample MCQ: Which organelle is known as the powerhouse of the cell?", options: ["Ribosome", "Mitochondria", "Golgi apparatus", "Lysosome"], correct: 1, explanation: "Mitochondria synthesize ATP via oxidative phosphorylation." }], null, 2);
       }
-      return "Offline Coach (API key not set):\n1. Question ke keywords (NCERT exception, SI unit, statement 'always/only') underline karein.\n2. Extreme options eliminate karein.\n3. Live AI answers ke liye Gemini/Groq API key paste karke Save karein.";
+      return "Offline Coach (API key not set):\n1. Question ke keywords underline karein.\n2. Extreme options eliminate karein.\n3. Live AI answers ke liye Gemini/Groq API key paste karke Save karein.";
     }
 
     async function callGemini(prompt, systemInstruction = "") {
       const provider = aiProviderSelect.value || "gemini";
       const apiKey = (aiKeyInput.value || localStorage.getItem(AI_KEY_STORAGE) || "").trim();
       const model = (aiModelInput.value || localStorage.getItem(AI_MODEL_STORAGE) || "gemini-2.5-flash").trim();
-
-      if (provider === "offline") {
-        setAiStatus("Offline", "ok");
-        return offlineCoachFallback(prompt);
-      }
-      if (!apiKey) {
-        setAiStatus("No Key", "err");
-        throw new Error("API key missing. Paste a Gemini/Groq key OR switch Provider to 'Offline Coach (No Key)'.");
-      }
-
+      if (provider === "offline") { setAiStatus("Offline", "ok"); return offlineCoachFallback(prompt); }
+      if (!apiKey) { setAiStatus("No Key", "err"); throw new Error("API key missing."); }
       setAiStatus("Calling...", "neutral");
       try {
         if (provider === "gemini") {
           const body = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
           if (systemInstruction) body.systemInstruction = { parts: [{ text: systemInstruction }] };
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data?.error?.message || `Gemini HTTP ${res.status}`);
           setAiStatus("Connected", "ok");
           return data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
         }
-
-        const endpoint = provider === "groq"
-          ? "https://api.groq.com/openai/v1/chat/completions"
-          : "https://openrouter.ai/api/v1/chat/completions";
+        const endpoint = provider === "groq" ? "https://api.groq.com/openai/v1/chat/completions" : "https://openrouter.ai/api/v1/chat/completions";
         const messages = [];
         if (systemInstruction) messages.push({ role: "system", content: systemInstruction });
         messages.push({ role: "user", content: prompt });
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
-          body: JSON.stringify({ model, messages })
-        });
+        const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` }, body: JSON.stringify({ model, messages }) });
         const data = await res.json();
         if (!res.ok) throw new Error(data?.error?.message || `API HTTP ${res.status}`);
         setAiStatus("Connected", "ok");
         return data?.choices?.[0]?.message?.content || "";
       } catch (err) {
         setAiStatus("Error", "err");
-        if (String(err.message || "").toLowerCase().includes("failed to fetch")) {
-          throw new Error("Network/CORS blocked (Failed to fetch). Check internet, ad-blocker/VPN, or switch to 'Offline Coach (No Key)'.");
-        }
         throw err;
       }
     }
 
     document.getElementById("btn-ai-test-conn").addEventListener("click", async () => {
-      try {
-        const out = await callGemini("Reply with OK", "Be brief.");
-        showNotice("AI Connection OK: " + out.slice(0, 120), "AI Test Passed");
-      } catch (err) {
-        showNotice(err.message, "AI Connection Failed");
-      }
+      try { const out = await callGemini("Reply with OK", "Be brief."); showNotice("AI Connection OK: " + out.slice(0, 120), "AI Test Passed"); }
+      catch (err) { showNotice(err.message, "AI Connection Failed"); }
     });
 
     function appendChatBubble(role, text) {
       const box = document.getElementById("ai-chat-messages");
       const div = document.createElement("div");
-      div.className = role === "user"
-        ? "p-3 rounded-xl bg-violet-950/60 border border-violet-700/50 text-violet-100 ml-6"
-        : "p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 mr-4 whitespace-pre-wrap";
+      div.className = role === "user" ? "p-3 rounded-xl bg-violet-950/60 border border-violet-700/50 text-violet-100 ml-6" : "p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 mr-4 whitespace-pre-wrap";
       div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
@@ -1545,41 +1775,29 @@
       if (!customPrompt) inp.value = "";
       appendChatBubble("user", prompt);
       const loading = appendChatBubble("assistant", "Thinking...");
-      try {
-        const reply = await callGemini(prompt, "You are a concise, accurate NEET UG NCERT PCB mentor. Reply in clear Hinglish matching the student's style. Keep formulas exact.");
-        loading.textContent = reply;
-      } catch (err) {
-        loading.textContent = "Error: " + err.message;
-      }
+      try { loading.textContent = await callGemini(prompt, "You are a concise, accurate NEET UG NCERT PCB mentor."); }
+      catch (err) { loading.textContent = "Error: " + err.message; }
     }
 
     document.getElementById("btn-ai-send").addEventListener("click", () => sendDoubtPrompt());
-    document.getElementById("btn-ai-clear-chat").addEventListener("click", () => {
-      document.getElementById("ai-chat-messages").innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">Chat cleared.</div>`;
-    });
-
+    document.getElementById("btn-ai-clear-chat").addEventListener("click", () => { document.getElementById("ai-chat-messages").innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">Chat cleared.</div>`; });
     document.getElementById("btn-ai-current-q-hint").addEventListener("click", () => {
-      if (!activeTest || !activeTest.questions[currentIdx]) { showNotice("Open a CBT test first to get a question hint.", "No Active Question"); return; }
+      if (!activeTest || !activeTest.questions[currentIdx]) { showNotice("Open a CBT test first.", "No Active Question"); return; }
       const q = activeTest.questions[currentIdx];
-      const prompt = `Give a short NO-SPOILER NEET hint (do NOT reveal the final option letter) for this question:\n${q.question}\nOptions: ${(q.options || []).join(" | ")}`;
-      sendDoubtPrompt(prompt);
+      sendDoubtPrompt(`Give a short NO-SPOILER NEET hint for:\n${q.question}\nOptions: ${(q.options || []).join(" | ")}`);
     });
 
     document.getElementById("btn-ai-run-mistakes").addEventListener("click", async () => {
       const out = document.getElementById("ai-mistakes-output");
       const test = latestResultAttempt ? getTestById(latestResultAttempt.testId) : null;
-      if (!latestResultAttempt || !test) { out.textContent = "No completed test attempt found to analyze."; return; }
+      const qs = Array.isArray(latestResultAttempt?.snapshotQuestions) && latestResultAttempt.snapshotQuestions.length ? latestResultAttempt.snapshotQuestions : (test?.questions || []);
+      if (!latestResultAttempt || !qs.length) { out.textContent = "No completed test attempt found to analyze."; return; }
       const mistakes = [];
-      test.questions.forEach((q, i) => {
-        const u = latestResultAttempt.answers[i];
-        if (u !== q.correct) mistakes.push({ qNo: q.pdfQNo || `Q.${i + 1}`, question: q.question, userChoice: u, correct: q.correct, explanation: q.explanation || "" });
-      });
-      if (!mistakes.length) { out.textContent = "Zero mistakes in this attempt! Great accuracy."; return; }
-      out.textContent = "Analyzing mistakes with Gemini...";
-      try {
-        const prompt = `Analyze these NEET UG mistakes from "${latestResultAttempt.testTitle}". Group by trap type (NCERT line miss, conceptual gap, calculation slip) and give a 3-step revision plan:\n${JSON.stringify(mistakes.slice(0, 20))}`;
-        out.textContent = await callGemini(prompt, "You are a sharp NEET UG test-series coach.");
-      } catch (err) { out.textContent = "Error: " + err.message; }
+      qs.forEach((q, i) => { const u = latestResultAttempt.answers[i]; if (u !== q.correct) mistakes.push({ qNo: q.pdfQNo || `Q.${i + 1}`, question: q.question, userChoice: u, correct: q.correct }); });
+      if (!mistakes.length) { out.textContent = "Zero mistakes in this attempt!"; return; }
+      out.textContent = "Analyzing mistakes...";
+      try { out.textContent = await callGemini(`Analyze these NEET UG mistakes:\n${JSON.stringify(mistakes.slice(0, 20))}`, "You are a sharp NEET UG test-series coach."); }
+      catch (err) { out.textContent = "Error: " + err.message; }
     });
 
     document.getElementById("btn-ai-generate-mcqs").addEventListener("click", async () => {
@@ -1589,8 +1807,7 @@
       const out = document.getElementById("ai-gen-output");
       out.value = "Generating MCQs JSON...";
       try {
-        const prompt = `Generate ${count} NEET UG NCERT ${subj} MCQs on "${topic}". Return ONLY a valid JSON array (no markdown fences) with objects: {"pdfQNo":"Q.1","subject":"${subj}","question":"...","options":["...","...","...","..."],"correct":0,"explanation":"..."}.`;
-        let raw = await callGemini(prompt, "Output strictly valid JSON array.");
+        let raw = await callGemini(`Generate ${count} NEET UG NCERT ${subj} MCQs on "${topic}". Return ONLY a valid JSON array.`, "Output strictly valid JSON array.");
         raw = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
         JSON.parse(raw);
         out.value = raw;
