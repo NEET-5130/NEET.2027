@@ -26,6 +26,10 @@
     .chevron-icon { transition: transform 0.2s ease; display: inline-block; }
     .ai-drawer-scroll::-webkit-scrollbar { width: 6px; }
     .ai-drawer-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    /* Question Palette Show/Hide & Customize */
+    .palette-hidden { display: none !important; }
+    .palette-compact #question-palette { gap: 0.25rem; }
+    .palette-compact .palette-btn { height: 1.85rem; font-size: 0.6875rem; }
   </style>
 </head>
 <body class="bg-slate-100/90 text-slate-900 min-h-screen selection:bg-indigo-100 selection:text-indigo-900">
@@ -170,7 +174,7 @@
     </header>
 
     <div class="max-w-7xl w-full mx-auto px-4 py-5 grid lg:grid-cols-12 gap-5 flex-1">
-      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+      <div id="cbt-main-col" class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
         <div>
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-xs font-extrabold" id="q-number-badge">Q.1</span>
@@ -194,16 +198,59 @@
         </div>
       </div>
 
-      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 h-fit space-y-4">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Question Palette</h3>
-        <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold">
-          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300"></span>Not Visited (<span id="cnt-not-visited">0</span>)</div>
-          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500"></span>Not Answered (<span id="cnt-not-answered">0</span>)</div>
-          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500"></span>Answered (<span id="cnt-answered">0</span>)</div>
-          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-600"></span>Marked Review (<span id="cnt-marked">0</span>)</div>
-          <div class="flex items-center gap-1.5 col-span-2"><span class="w-3.5 h-3.5 rounded bg-blue-600"></span>Ans &amp; Marked (<span id="cnt-ans-marked">0</span>)</div>
+      <aside id="palette-aside" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 h-fit space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Question Palette</h3>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-palette-custom" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">Customize</button>
+            <button type="button" id="btn-toggle-palette" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-[11px] font-extrabold text-white">Hide</button>
+          </div>
         </div>
-        <div id="question-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-[420px] overflow-y-auto pr-1"></div>
+
+        <div id="palette-custom-panel" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-[11px]">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="font-bold text-slate-600">
+              Columns
+              <select id="palette-cols-select" class="mt-1 w-full px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold">
+                <option value="4">4 Cols</option>
+                <option value="5">5 Cols</option>
+                <option value="6" selected>6 Cols</option>
+                <option value="8">8 Cols</option>
+                <option value="10">10 Cols</option>
+              </select>
+            </label>
+            <label class="font-bold text-slate-600">
+              Max Height
+              <select id="palette-height-select" class="mt-1 w-full px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold">
+                <option value="260px">Short</option>
+                <option value="420px" selected>Normal</option>
+                <option value="640px">Tall</option>
+                <option value="none">Full</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+              <input id="palette-legend-toggle" type="checkbox" checked class="rounded" />
+              Show Legend
+            </label>
+            <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+              <input id="palette-compact-toggle" type="checkbox" class="rounded" />
+              Compact Buttons
+            </label>
+          </div>
+        </div>
+
+        <div id="palette-content" class="space-y-4">
+          <div id="palette-legend" class="grid grid-cols-2 gap-2 text-[11px] font-semibold">
+            <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300"></span>Not Visited (<span id="cnt-not-visited">0</span>)</div>
+            <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500"></span>Not Answered (<span id="cnt-not-answered">0</span>)</div>
+            <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500"></span>Answered (<span id="cnt-answered">0</span>)</div>
+            <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-600"></span>Marked Review (<span id="cnt-marked">0</span>)</div>
+            <div class="flex items-center gap-1.5 col-span-2"><span class="w-3.5 h-3.5 rounded bg-blue-600"></span>Ans &amp; Marked (<span id="cnt-ans-marked">0</span>)</div>
+          </div>
+          <div id="question-palette" class="grid grid-cols-6 gap-2 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
       </aside>
     </div>
   </section>
@@ -1360,6 +1407,7 @@
       document.getElementById("hdr-name").textContent = currentUser.name;
       document.getElementById("hdr-phone").textContent = currentUser.phone;
       showScreen(cbtScreen);
+      applyPaletteCfg();
       renderQuestion(currentIdx);
       startTimer();
     }
@@ -1825,6 +1873,85 @@
       } catch (err) { showNotice("Invalid JSON in AI output: " + err.message, "Cannot Load"); }
     });
 
+    // ==================== QUESTION PALETTE SHOW/HIDE & CUSTOMIZE ====================
+    const PALETTE_CFG_KEY = "NEET_CBT_PALETTE_CFG_V1";
+
+    function loadPaletteCfg() {
+      try { return JSON.parse(localStorage.getItem(PALETTE_CFG_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function savePaletteCfg(cfg) {
+      localStorage.setItem(PALETTE_CFG_KEY, JSON.stringify(cfg));
+    }
+
+    function applyPaletteCfg() {
+      const cfg = Object.assign({
+        hidden: false,
+        cols: "6",
+        maxHeight: "420px",
+        showLegend: true,
+        compact: false
+      }, loadPaletteCfg());
+
+      const aside = document.getElementById("palette-aside");
+      const mainCol = document.getElementById("cbt-main-col");
+      const content = document.getElementById("palette-content");
+      const legend = document.getElementById("palette-legend");
+      const grid = document.getElementById("question-palette");
+      const toggleBtn = document.getElementById("btn-toggle-palette");
+
+      if (content) content.classList.toggle("palette-hidden", !!cfg.hidden);
+      if (mainCol) mainCol.classList.toggle("lg:col-span-12", !!cfg.hidden);
+      if (aside) aside.classList.toggle("lg:col-span-4", !cfg.hidden);
+      if (toggleBtn) toggleBtn.textContent = cfg.hidden ? "Show" : "Hide";
+
+      if (legend) legend.classList.toggle("palette-hidden", !cfg.showLegend);
+      if (aside) aside.classList.toggle("palette-compact", !!cfg.compact);
+
+      if (grid) {
+        grid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
+        grid.style.maxHeight = cfg.maxHeight === "none" ? "none" : cfg.maxHeight;
+      }
+
+      const colsSel = document.getElementById("palette-cols-select");
+      const hSel = document.getElementById("palette-height-select");
+      const legChk = document.getElementById("palette-legend-toggle");
+      const cmpChk = document.getElementById("palette-compact-toggle");
+      if (colsSel) colsSel.value = cfg.cols;
+      if (hSel) hSel.value = cfg.maxHeight;
+      if (legChk) legChk.checked = !!cfg.showLegend;
+      if (cmpChk) cmpChk.checked = !!cfg.compact;
+    }
+
+    document.getElementById("btn-toggle-palette")?.addEventListener("click", () => {
+      const cfg = loadPaletteCfg();
+      cfg.hidden = !cfg.hidden;
+      savePaletteCfg(cfg);
+      applyPaletteCfg();
+    });
+
+    document.getElementById("btn-palette-custom")?.addEventListener("click", () => {
+      document.getElementById("palette-custom-panel")?.classList.toggle("hidden");
+    });
+
+    document.getElementById("palette-cols-select")?.addEventListener("change", (e) => {
+      const cfg = loadPaletteCfg(); cfg.cols = e.target.value; savePaletteCfg(cfg); applyPaletteCfg();
+    });
+
+    document.getElementById("palette-height-select")?.addEventListener("change", (e) => {
+      const cfg = loadPaletteCfg(); cfg.maxHeight = e.target.value; savePaletteCfg(cfg); applyPaletteCfg();
+    });
+
+    document.getElementById("palette-legend-toggle")?.addEventListener("change", (e) => {
+      const cfg = loadPaletteCfg(); cfg.showLegend = e.target.checked; savePaletteCfg(cfg); applyPaletteCfg();
+    });
+
+    document.getElementById("palette-compact-toggle")?.addEventListener("change", (e) => {
+      const cfg = loadPaletteCfg(); cfg.compact = e.target.checked; savePaletteCfg(cfg); applyPaletteCfg();
+    });
+
+    applyPaletteCfg();
     checkLoginPreview();
   </script>
 </body>
