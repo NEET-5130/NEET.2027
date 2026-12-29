@@ -26,13 +26,6 @@
     .chevron-icon { transition: transform 0.2s ease; display: inline-block; }
     .ai-drawer-scroll::-webkit-scrollbar { width: 6px; }
     .ai-drawer-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
-    /* Question Palette Show/Hide & Customize */
-    .palette-hidden { display: none !important; }
-    .palette-compact #question-palette { gap: 0.25rem; }
-    .palette-compact .palette-btn { height: 1.85rem; font-size: 0.6875rem; }
-    /* Question Paper Font Size Customization */
-    #q-text, #q-options { font-size: var(--paper-font-size, 1rem); line-height: var(--paper-line-height, 1.6); }
-    #q-options button span.text-sm { font-size: inherit; line-height: inherit; }
   </style>
 </head>
 <body class="bg-slate-100/90 text-slate-900 min-h-screen selection:bg-indigo-100 selection:text-indigo-900">
@@ -128,6 +121,8 @@
             <button type="button" data-main-tab="NEW LIGHT" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>💡 NEW LIGHT</span></button>
             <button type="button" data-main-tab="AKASH TEST" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>🎯 AKASH TEST</span></button>
             <button type="button" data-main-tab="ALLEN TEST" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>🏆 ALLEN TEST</span></button>
+            <button type="button" data-main-tab="Chapter PDFs" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>📄 Chapter PDFs</span></button>
+            <button type="button" data-main-tab="Chapter Mix Test" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5"><span>🎛️ Chapter Mix Test</span></button>
           </div>
           <div class="flex items-center gap-2 flex-1 min-w-[210px] max-w-xs">
             <input id="chapter-search" type="search" placeholder="Search chapter, series or test..."
@@ -157,29 +152,27 @@
 
   <!-- ==================== 3. CBT EXAM SCREEN ==================== -->
   <section id="cbt-screen" class="hidden min-h-screen flex-col">
-    <header class="bg-slate-900 text-white px-4 py-2.5 sticky top-0 z-30 shadow">
-      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-        <div class="hidden">
-          <span id="cbt-breadcrumb"></span>
-          <span id="cbt-test-title"></span>
-          <span id="hdr-name"></span>
-          <span id="hdr-phone"></span>
+    <header class="bg-slate-900 text-white px-4 py-3 sticky top-0 z-30 shadow">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs text-indigo-300 font-bold" id="cbt-breadcrumb"></div>
+          <div class="text-sm sm:text-base font-extrabold" id="cbt-test-title"></div>
         </div>
-        <div class="flex items-center gap-2">
-          <div class="px-4 py-1.5 rounded-xl bg-rose-600 font-mono font-extrabold text-base sm:text-lg tracking-wider shadow" id="timer-display">00:00</div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="btn-paper-size-dec" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-extrabold border border-slate-700" title="Decrease Question Paper Size">A-</button>
-          <button type="button" id="btn-paper-size-reset" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-extrabold border border-slate-700" title="Reset Size">A</button>
-          <button type="button" id="btn-paper-size-inc" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-extrabold border border-slate-700" title="Increase Question Paper Size">A+</button>
-          <button id="btn-cbt-hub" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold ml-1">Hub</button>
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <div class="text-xs font-bold" id="hdr-name"></div>
+            <div class="text-[11px] font-mono text-slate-400" id="hdr-phone"></div>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-rose-600 font-mono font-extrabold text-sm sm:text-base" id="timer-display">00:00</div>
+          <button type="button" id="btn-cbt-ai" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold">✨ AI Hint</button>
+          <button id="btn-cbt-hub" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">Hub</button>
           <button id="btn-submit-test" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold">Submit</button>
         </div>
       </div>
     </header>
 
     <div class="max-w-7xl w-full mx-auto px-4 py-5 grid lg:grid-cols-12 gap-5 flex-1">
-      <div id="cbt-main-col" class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
         <div>
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-xs font-extrabold" id="q-number-badge">Q.1</span>
@@ -203,66 +196,16 @@
         </div>
       </div>
 
-      <aside id="palette-aside" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 h-fit space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Question Palette</h3>
-          <div class="flex items-center gap-1.5">
-            <button type="button" id="btn-palette-custom" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">Customize</button>
-            <button type="button" id="btn-toggle-palette" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-[11px] font-extrabold text-white">Hide</button>
-          </div>
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 h-fit space-y-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Question Palette</h3>
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold">
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300"></span>Not Visited (<span id="cnt-not-visited">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500"></span>Not Answered (<span id="cnt-not-answered">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500"></span>Answered (<span id="cnt-answered">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-600"></span>Marked Review (<span id="cnt-marked">0</span>)</div>
+          <div class="flex items-center gap-1.5 col-span-2"><span class="w-3.5 h-3.5 rounded bg-blue-600"></span>Ans &amp; Marked (<span id="cnt-ans-marked">0</span>)</div>
         </div>
-
-        <div id="palette-custom-panel" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-[11px]">
-          <div class="grid grid-cols-2 gap-2">
-            <label class="font-bold text-slate-600">
-              Columns
-              <select id="palette-cols-select" class="mt-1 w-full px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold">
-                <option value="4">4 Cols</option>
-                <option value="5">5 Cols</option>
-                <option value="6" selected>6 Cols</option>
-                <option value="8">8 Cols</option>
-                <option value="10">10 Cols</option>
-              </select>
-            </label>
-            <label class="font-bold text-slate-600">
-              Max Height
-              <select id="palette-height-select" class="mt-1 w-full px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold">
-                <option value="260px">Short</option>
-                <option value="420px" selected>Normal</option>
-                <option value="640px">Tall</option>
-                <option value="none">Full</option>
-              </select>
-            </label>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
-              <input id="palette-legend-toggle" type="checkbox" checked class="rounded" />
-              Show Legend
-            </label>
-            <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
-              <input id="palette-compact-toggle" type="checkbox" class="rounded" />
-              Compact Buttons
-            </label>
-          </div>
-          <div class="pt-2 border-t border-slate-200">
-            <label class="font-bold text-slate-600 flex items-center justify-between">
-              <span>Question Paper Size</span>
-              <span id="paper-size-label" class="text-indigo-700 font-mono">100%</span>
-            </label>
-            <input id="paper-size-range" type="range" min="80" max="160" step="5" value="100" class="w-full mt-1 accent-indigo-600 cursor-pointer" />
-          </div>
-        </div>
-
-        <div id="palette-content" class="space-y-4">
-          <div id="palette-legend" class="grid grid-cols-2 gap-2 text-[11px] font-semibold">
-            <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300"></span>Not Visited (<span id="cnt-not-visited">0</span>)</div>
-            <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500"></span>Not Answered (<span id="cnt-not-answered">0</span>)</div>
-            <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500"></span>Answered (<span id="cnt-answered">0</span>)</div>
-            <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-600"></span>Marked Review (<span id="cnt-marked">0</span>)</div>
-            <div class="flex items-center gap-1.5 col-span-2"><span class="w-3.5 h-3.5 rounded bg-blue-600"></span>Ans &amp; Marked (<span id="cnt-ans-marked">0</span>)</div>
-          </div>
-          <div id="question-palette" class="grid grid-cols-6 gap-2 max-h-[420px] overflow-y-auto pr-1"></div>
-        </div>
+        <div id="question-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-[420px] overflow-y-auto pr-1"></div>
       </aside>
     </div>
   </section>
@@ -502,6 +445,65 @@
       <button type="button" id="btn-ai-push-to-modal" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">Load into Test Slot Builder Modal →</button>
     </div>
   </aside>
+
+  <!-- ==================== 7. CHAPTER PDF ADD MODAL ==================== -->
+  <div id="pdf-add-modal" class="hidden fixed inset-0 z-[55] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-teal-700 to-emerald-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">Add Chapter / Sub-topic PDF</h3>
+          <p class="text-xs text-teal-100" id="pdf-modal-target-label">Saved locally in browser (IndexedDB)</p>
+        </div>
+        <button type="button" id="btn-close-pdf-modal" class="text-teal-100 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-900 space-y-0.5">
+          <div><strong id="pdf-modal-chap-info">Chapter</strong></div>
+          <div class="text-teal-700" id="pdf-modal-subtopic-info">Sub-topic: Full Chapter</div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">PDF Title / Note Name</label>
+          <input id="pdf-title-input" type="text" placeholder="e.g. NCERT Notes, Short Formula Sheet, PYQ PDF"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload PDF File (Local / Offline)</label>
+          <input id="pdf-file-input" type="file" accept=".pdf,application/pdf"
+            class="w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer border border-dashed border-slate-300 rounded-xl p-2 bg-slate-50" />
+        </div>
+        <div class="relative flex items-center py-0.5">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="shrink mx-3 text-[10px] font-extrabold uppercase text-slate-400">OR PASTE PDF LINK</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">PDF URL (Google Drive / Direct Link)</label>
+          <input id="pdf-url-input" type="url" placeholder="https://drive.google.com/file/d/..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-pdf-modal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Cancel</button>
+          <button type="button" id="btn-save-pdf-entry" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-sm">Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. BUILT-IN PDF VIEWER MODAL ==================== -->
+  <div id="pdf-viewer-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-xs flex flex-col p-3 sm:p-5">
+    <div class="bg-slate-900 text-white rounded-t-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 border border-slate-700">
+      <div class="min-w-0">
+        <div class="text-sm font-extrabold truncate" id="pdf-viewer-title">PDF Preview</div>
+        <div class="text-[11px] text-slate-400 truncate" id="pdf-viewer-subtitle"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a id="pdf-viewer-download" href="#" download class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">Download</a>
+        <a id="pdf-viewer-open-tab" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Open New Tab</a>
+        <button type="button" id="btn-close-pdf-viewer" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">Close</button>
+      </div>
+    </div>
+    <iframe id="pdf-viewer-frame" src="" class="flex-1 w-full bg-white rounded-b-2xl border-x border-b border-slate-700"></iframe>
+  </div>
 
   <!-- Custom Non-blocking Toast / Confirm Modal -->
   <div id="custom-dialog" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -808,10 +810,27 @@
       return list;
     }
 
+    const MIX_TESTS_KEY = "NEET_CBT_CUSTOM_MIX_TESTS_V1";
+
+    function loadMixTests() {
+      try {
+        const p = JSON.parse(localStorage.getItem(MIX_TESTS_KEY) || "[]");
+        return Array.isArray(p) ? p : [];
+      } catch { return []; }
+    }
+
+    function saveMixTests(list) {
+      localStorage.setItem(MIX_TESTS_KEY, JSON.stringify(list));
+    }
+
     function getTestById(id) {
       if (typeof id === "string" && id.startsWith("WRONG_FOLDER__") && currentUser) {
         const subj = id.replace("WRONG_FOLDER__", "");
         if (PCB_SUBJECTS.includes(subj)) return buildWrongQuizTest(currentUser.phone, subj);
+      }
+      if (typeof id === "string" && id.startsWith("CUSTOM_MIX__")) {
+        const found = loadMixTests().find(t => t.id === id);
+        if (found) return found;
       }
       return getAllTestsList().find(t => t.id === id || t.legacyId === id) || null;
     }
@@ -994,7 +1013,9 @@
           "NEW LIGHT": active ? "bg-gradient-to-r from-sky-600 to-cyan-600 text-white shadow-sm" : "bg-sky-50 border border-sky-200 text-sky-900 hover:bg-sky-100",
           "AKASH TEST": active ? "bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-sm" : "bg-rose-50 border border-rose-200 text-rose-900 hover:bg-rose-100",
           "ALLEN TEST": active ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm" : "bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-100",
-          "Topic Wise Test": active ? "bg-indigo-600 text-white shadow-sm" : "bg-white border border-slate-300 text-slate-800 hover:bg-indigo-50 hover:border-indigo-300"
+          "Topic Wise Test": active ? "bg-indigo-600 text-white shadow-sm" : "bg-white border border-slate-300 text-slate-800 hover:bg-indigo-50 hover:border-indigo-300",
+          "Chapter PDFs": active ? "bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm" : "bg-teal-50 border border-teal-200 text-teal-900 hover:bg-teal-100",
+          "Chapter Mix Test": active ? "bg-gradient-to-r from-fuchsia-600 to-purple-700 text-white shadow-sm" : "bg-fuchsia-50 border border-fuchsia-200 text-fuchsia-950 hover:bg-fuchsia-100"
         };
         btn.className = `main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 ${
           map[tab] || (active ? "bg-slate-900 text-white shadow-sm" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-100")
@@ -1086,6 +1107,35 @@
           btn.addEventListener("click", () => { activeAkashSeries = ser; openHub(); });
           secCtrl.appendChild(btn);
         });
+      } else if (navSection === "Chapter Mix Test") {
+        secCtrl.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-800 mr-1">Chapter Mix Builder:</span>
+          <span class="px-3 py-1 rounded-lg text-xs font-bold bg-fuchsia-50 border border-fuchsia-200 text-fuchsia-950">All Saved Tests Pool • 45 / 90 / 180 Qs Mix</span>`;
+        level2Bar.classList.remove("hidden");
+        level2Bar.className = "flex flex-wrap items-center justify-between gap-2 bg-fuchsia-50/80 px-3.5 py-2 rounded-xl border border-fuchsia-200";
+        tertCtrl.innerHTML = `<span class="text-xs font-bold text-fuchsia-950">Chapter name likhein ya bolen (Voice Mic), 45 / 90 / 180 questions chunein, aur ek alag full test generate karein.</span>`;
+        trailEl.textContent = "Chapter Mix Test › Custom Full Test Builder";
+      } else if (navSection === "Chapter PDFs") {
+        secCtrl.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800 mr-1">Inside Chapter PDFs → Class:</span>`;
+        ["ALL", "Class 11", "Class 12"].forEach(clsOpt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition ${activePdfClass === clsOpt ? "bg-teal-600 text-white shadow-2xs" : "bg-teal-50 border border-teal-200 text-teal-950 hover:bg-teal-100"}`;
+          btn.textContent = clsOpt === "ALL" ? "All (11 & 12)" : clsOpt;
+          btn.addEventListener("click", () => { activePdfClass = clsOpt; openHub(); });
+          secCtrl.appendChild(btn);
+        });
+        level2Bar.classList.remove("hidden");
+        level2Bar.className = "flex flex-wrap items-center justify-between gap-2 bg-teal-50/80 px-3.5 py-2 rounded-xl border border-teal-200";
+        tertCtrl.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mr-1">Subject (NCERT PCB):</span>`;
+        ["ALL", "Biology", "Chemistry", "Physics"].forEach(subj => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-3 py-1 rounded-lg text-xs font-extrabold transition ${activePdfSubject === subj ? "bg-slate-900 text-white shadow-2xs" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-100"}`;
+          btn.textContent = subj === "ALL" ? "All PCB" : subj;
+          btn.addEventListener("click", () => { activePdfSubject = subj; openHub(); });
+          tertCtrl.appendChild(btn);
+        });
+        trailEl.textContent = `Chapter PDFs › ${activePdfClass === "ALL" ? "Class 11 & 12" : activePdfClass} › ${activePdfSubject === "ALL" ? "PCB" : activePdfSubject}`;
       } else if (navSection === "ALLEN TEST") {
         secCtrl.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 mr-1">Inside ALLEN TEST (T1–T20) → Series:</span>`;
         ["ALL", ...SYLLABUS_DATA["ALLEN TEST"]["Major & Minor Test Series"]].forEach(ser => {
@@ -1205,6 +1255,16 @@
       const query = (document.getElementById("chapter-search").value || "").trim().toLowerCase();
       if (navSection === "Wrong Quiz") {
         renderWrongQuizFoldersHub(query);
+        showScreen(hubScreen);
+        return;
+      }
+      if (navSection === "Chapter Mix Test") {
+        renderChapterMixHub(query);
+        showScreen(hubScreen);
+        return;
+      }
+      if (navSection === "Chapter PDFs") {
+        renderChapterPdfsHub(query);
         showScreen(hubScreen);
         return;
       }
@@ -1419,7 +1479,6 @@
       document.getElementById("hdr-name").textContent = currentUser.name;
       document.getElementById("hdr-phone").textContent = currentUser.phone;
       showScreen(cbtScreen);
-      applyPaletteCfg();
       renderQuestion(currentIdx);
       startTimer();
     }
@@ -1558,7 +1617,14 @@
       const sel = document.getElementById("analytics-filter");
       const testsWithAttempts = allTests.filter(t => allAttempts.some(a => a.testId === t.id || (t.legacyId && a.testId === t.legacyId)));
       const wrongAtts = allAttempts.filter(a => String(a.testId || "").startsWith("WRONG_FOLDER__"));
+      const mixAtts = allAttempts.filter(a => String(a.testId || "").startsWith("CUSTOM_MIX__"));
+      const mixIds = Array.from(new Set(mixAtts.map(a => a.testId)));
       sel.innerHTML = `<option value="ALL">All Tests (${allAttempts.length})</option>` +
+        mixIds.map(mid => {
+          const mObj = getTestById(mid);
+          const cnt = mixAtts.filter(a => a.testId === mid).length;
+          return `<option value="${mid}">Mix Test • ${escapeHtml(mObj?.title || mid)} (${cnt})</option>`;
+        }).join("") +
         PCB_SUBJECTS.map(subj => {
           const wid = `WRONG_FOLDER__${subj}`;
           const cnt = wrongAtts.filter(a => a.testId === wid).length;
@@ -1568,7 +1634,7 @@
           const cnt = allAttempts.filter(a => a.testId === t.id || (t.legacyId && a.testId === t.legacyId)).length;
           return `<option value="${t.id}">${escapeHtml(t.className)} • ${escapeHtml(t.subject)} #${t.chapterNumber} ${t.slot} (${cnt})</option>`;
         }).join("");
-      const validIds = new Set(["ALL", ...PCB_SUBJECTS.map(s => `WRONG_FOLDER__${s}`), ...testsWithAttempts.map(t => t.id)]);
+      const validIds = new Set(["ALL", ...mixIds, ...PCB_SUBJECTS.map(s => `WRONG_FOLDER__${s}`), ...testsWithAttempts.map(t => t.id)]);
       sel.value = validIds.has(analyticsFilterTestId) ? analyticsFilterTestId : "ALL";
       const selectedTestObj = sel.value === "ALL" ? null : getTestById(sel.value);
       const filtered = sel.value === "ALL" ? allAttempts : allAttempts.filter(a => a.testId === sel.value || (selectedTestObj?.legacyId && a.testId === selectedTestObj.legacyId));
@@ -1759,7 +1825,7 @@
 
     function openAiDrawer(mode = "doubt") { switchAiMode(mode); aiDrawer.classList.remove("hidden"); }
     document.getElementById("btn-open-ai-hub").addEventListener("click", () => openAiDrawer("doubt"));
-    document.getElementById("btn-cbt-ai")?.addEventListener("click", () => openAiDrawer("doubt"));
+    document.getElementById("btn-cbt-ai").addEventListener("click", () => openAiDrawer("doubt"));
     document.getElementById("btn-res-ai-analyze").addEventListener("click", () => openAiDrawer("mistakes"));
     document.getElementById("btn-close-ai").addEventListener("click", () => aiDrawer.classList.add("hidden"));
     document.querySelectorAll(".ai-mode-btn").forEach(b => b.addEventListener("click", () => switchAiMode(b.dataset.aiMode)));
@@ -1885,110 +1951,733 @@
       } catch (err) { showNotice("Invalid JSON in AI output: " + err.message, "Cannot Load"); }
     });
 
-    // ==================== QUESTION PALETTE SHOW/HIDE & CUSTOMIZE ====================
-    const PALETTE_CFG_KEY = "NEET_CBT_PALETTE_CFG_V1";
+    // ==================== CHAPTER PDFs SECTION (NCERT PCB SUB-TOPICS + INDEXEDDB) ====================
+    let activePdfClass = "ALL";
+    let activePdfSubject = "Biology";
+    let currentPdfModalTarget = null;
+    let currentViewerBlobUrl = null;
 
-    function loadPaletteCfg() {
-      try { return JSON.parse(localStorage.getItem(PALETTE_CFG_KEY) || "{}"); }
-      catch { return {}; }
+    const NCERT_SUBTOPICS = {
+      // ---------- CLASS 11 PHYSICS ----------
+      "class_11_physics_ch01": ["Introduction", "The international system of units", "Significant figures", "Dimensions of physical quantities", "Dimensional formulae and dimensional equations", "Dimensional analysis and its applications"],
+      "class_11_physics_ch02": ["Introduction", "Instantaneous velocity and speed", "Acceleration", "Kinematic equations for uniformly accelerated motion"],
+      "class_11_physics_ch03": ["Introduction", "Scalars and vectors", "Multiplication of vectors by real numbers", "Addition and subtraction of vectors (graphical)", "Resolution of vectors", "Vector addition (analytical)", "Motion in a plane", "Motion in a plane with constant acceleration", "Projectile motion", "Uniform circular motion"],
+      "class_11_physics_ch04": ["Introduction", "Aristotle's fallacy", "The law of inertia", "Newton's first law of motion", "Newton's second law of motion", "Newton's third law of motion", "Conservation of momentum", "Equilibrium of a particle", "Common forces in mechanics & Friction", "Circular motion", "Solving problems in mechanics"],
+      "class_11_physics_ch05": ["Introduction", "Notions of work and kinetic energy", "Work & Kinetic energy", "Work done by a variable force", "The work-energy theorem", "Concept of potential energy", "Conservation of mechanical energy", "Potential energy of a spring", "Power", "Collisions (elastic & inelastic)"],
+      "class_11_physics_ch06": ["Introduction", "Centre of mass", "Motion of centre of mass", "Linear momentum of a system of particles", "Vector product of two vectors", "Angular velocity and linear velocity", "Torque and angular momentum", "Equilibrium of a rigid body", "Moment of inertia", "Theorems of perpendicular & parallel axes", "Kinematics & Dynamics of rotational motion", "Angular momentum in case of rotations"],
+      "class_11_physics_ch07": ["Introduction", "Kepler's laws", "Universal law of gravitation", "The gravitational constant", "Acceleration due to gravity (surface, below & above)", "Gravitational potential energy", "Escape speed", "Earth satellites", "Energy of an orbiting satellite"],
+      "class_11_physics_ch08": ["Introduction", "Stress and strain", "Hooke's law", "Stress-strain curve", "Elastic moduli (Young's, Shear, Bulk)", "Applications of elastic behaviour"],
+      "class_11_physics_ch09": ["Introduction", "Pressure & Pascal's law", "Streamline flow & Bernoulli's principle", "Viscosity & Stokes' law", "Surface tension, angle of contact & capillarity"],
+      "class_11_physics_ch10": ["Introduction", "Temperature and heat", "Measurement of temperature", "Ideal-gas equation & absolute temperature", "Thermal expansion", "Specific heat capacity & Calorimetry", "Change of state", "Heat transfer (conduction, convection, radiation)", "Newton's law of cooling"],
+      "class_11_physics_ch11": ["Introduction", "Thermal equilibrium & Zeroth law", "Heat, internal energy and work", "First law of thermodynamics", "Specific heat capacity", "Thermodynamic state variables & equation of state", "Thermodynamic processes", "Second law of thermodynamics", "Reversible and irreversible processes", "Carnot engine"],
+      "class_11_physics_ch12": ["Introduction", "Molecular nature of matter", "Behaviour of gases", "Kinetic theory of an ideal gas", "Law of equipartition of energy", "Specific heat capacity", "Mean free path"],
+      "class_11_physics_ch13": ["Introduction", "Periodic and oscillatory motions", "Simple harmonic motion (SHM)", "SHM and uniform circular motion", "Velocity and acceleration in SHM", "Force law for SHM", "Energy in simple harmonic motion", "The simple pendulum"],
+      "class_11_physics_ch14": ["Introduction", "Transverse and longitudinal waves", "Displacement relation in a progressive wave", "Speed of a travelling wave", "Principle of superposition of waves", "Reflection of waves", "Standing waves & organ pipes", "Beats"],
+
+      // ---------- CLASS 12 PHYSICS ----------
+      "class_12_physics_ch01": ["Electric charges & conductors/insulators", "Basic properties of electric charge", "Coulomb's law", "Forces between multiple charges", "Electric field & field lines", "Electric flux", "Electric dipole", "Dipole in a uniform external field", "Continuous charge distribution", "Gauss's law & its applications"],
+      "class_12_physics_ch02": ["Electrostatic potential", "Potential due to point charge, dipole & system of charges", "Equipotential surfaces", "Potential energy of a system of charges", "Potential energy in an external field", "Electrostatics of conductors", "Dielectrics and polarisation", "Capacitors and capacitance", "Parallel plate capacitor & effect of dielectric", "Combination of capacitors", "Energy stored in a capacitor"],
+      "class_12_physics_ch03": ["Electric current & currents in conductors", "Ohm's law", "Drift of electrons & origin of resistivity", "Limitations of Ohm's law", "Resistivity of various materials & temperature dependence", "Electrical energy, power", "Cells, emf, internal resistance", "Cells in series and in parallel", "Kirchhoff's rules", "Wheatstone bridge"],
+      "class_12_physics_ch04": ["Magnetic force & Lorentz force", "Motion in a magnetic field", "Magnetic field due to a current element (Biot-Savart law)", "Magnetic field on the axis of a circular current loop", "Ampere's circuital law", "The solenoid", "Force between two parallel currents (Ampere)", "Torque on current loop & magnetic dipole", "Moving coil galvanometer"],
+      "class_12_physics_ch05": ["The bar magnet & magnetic field lines", "Bar magnet as an equivalent solenoid", "Dipole in a uniform magnetic field", "Magnetism and Gauss's law", "Magnetisation and magnetic intensity", "Magnetic properties of materials (Dia, Para, Ferro)"],
+      "class_12_physics_ch06": ["Experiments of Faraday and Henry", "Magnetic flux", "Faraday's law of induction", "Lenz's law and conservation of energy", "Motional electromotive force", "Inductance (Self & Mutual)", "AC generator"],
+      "class_12_physics_ch07": ["AC voltage applied to a resistor", "Phasor representation", "AC voltage applied to an inductor", "AC voltage applied to a capacitor", "AC voltage applied to a series LCR circuit", "Resonance", "Power in AC circuit & Power factor", "Transformers"],
+      "class_12_physics_ch08": ["Displacement current", "Electromagnetic waves & their characteristics", "Electromagnetic spectrum (Radio to Gamma rays)"],
+      "class_12_physics_ch09": ["Reflection by spherical mirrors", "Refraction & Snell's law", "Total internal reflection", "Refraction at spherical surfaces & lenses", "Lens maker's formula & power", "Combination of thin lenses", "Refraction through a prism", "Optical instruments (Microscope & Telescope)"],
+      "class_12_physics_ch10": ["Huygens principle", "Refraction & reflection of plane waves using Huygens", "Coherent & incoherent addition of waves", "Interference & Young's double slit experiment (YDSE)", "Diffraction (single slit)", "Polarisation"],
+      "class_12_physics_ch11": ["Electron emission", "Photoelectric effect & experimental study", "Einstein's photoelectric equation", "Particle nature of light: The photon", "Wave nature of matter (de Broglie wavelength)"],
+      "class_12_physics_ch12": ["Alpha-particle scattering & Rutherford's model", "Atomic spectra", "Bohr model of the hydrogen atom", "Line spectra of hydrogen atom", "de Broglie's explanation of Bohr's second postulate"],
+      "class_12_physics_ch13": ["Atomic masses & composition of nucleus", "Size of the nucleus", "Mass-energy & nuclear binding energy", "Nuclear force", "Radioactivity (basic concept)", "Nuclear energy (fission & fusion)"],
+      "class_12_physics_ch14": ["Classification of metals, conductors & semiconductors", "Intrinsic & Extrinsic semiconductors (p-type, n-type)", "p-n junction", "Semiconductor diode (forward & reverse bias)", "Application of junction diode as a rectifier", "Logic gates (OR, AND, NOT, NAND, NOR)"],
+
+      // ---------- CLASS 11 CHEMISTRY ----------
+      "class_11_chemistry_ch01": ["Importance & nature of matter", "Properties of matter & measurement", "Uncertainty in measurement & significant figures", "Laws of chemical combinations", "Dalton's atomic theory", "Atomic and molecular masses", "Mole concept and molar masses", "Percentage composition, empirical & molecular formula", "Stoichiometry, limiting reagent & concentration terms"],
+      "class_11_chemistry_ch02": ["Discovery of sub-atomic particles", "Atomic models (Thomson, Rutherford)", "Developments leading to Bohr's model", "Bohr's model for hydrogen atom", "Quantum mechanical model of atom", "de Broglie & Heisenberg uncertainty principle", "Quantum numbers & shapes of orbitals", "Electronic configuration (Aufbau, Pauli, Hund)"],
+      "class_11_chemistry_ch03": ["Genesis of periodic classification", "Modern periodic law & present form", "Nomenclature of elements (Z > 100)", "Electronic configurations & s, p, d, f blocks", "Periodic trends in physical properties (radii, IE, EGE, EN)", "Periodic trends in chemical properties (oxidation states, anomalous behaviour)"],
+      "class_11_chemistry_ch04": ["Kossel-Lewis approach & Octet rule", "Ionic or electrovalent bond", "Bond parameters (length, angle, enthalpy, order)", "VSEPR theory", "Valence Bond Theory (VBT) & overlapping", "Hybridisation (sp, sp2, sp3, sp3d, sp3d2)", "Molecular Orbital Theory (MOT)", "Hydrogen bonding"],
+      "class_11_chemistry_ch05": ["Thermodynamic terms & systems", "First law: Internal energy, work & heat", "Enthalpy (H) & heat capacity", "Measurement of ΔU and ΔH (Calorimetry)", "Enthalpy changes of reactions & Hess's law", "Bond enthalpy & lattice enthalpy", "Spontaneity & Entropy (ΔS)", "Gibbs energy (ΔG) & equilibrium constant"],
+      "class_11_chemistry_ch06": ["Equilibrium in physical & chemical processes", "Law of chemical equilibrium & Kc, Kp", "Homogeneous & heterogeneous equilibria", "Applications of equilibrium constants & Qc", "Le Chatelier's principle", "Ionic equilibrium: Acids, bases & salts", "Ionization of acids & bases (Ka, Kb, pH)", "Polyprotic acids & Hydrolysis of salts", "Buffer solutions & Henderson equation", "Solubility equilibria & Ksp"],
+      "class_11_chemistry_ch07": ["Classical & electronic concept of redox", "Oxidation number & rules", "Types of redox reactions (incl. disproportionation)", "Balancing of redox reactions", "Redox reactions & electrode processes"],
+      "class_11_chemistry_ch08": ["Tetravalence of carbon & shapes", "Structural representations", "Classification & IUPAC nomenclature", "Isomerism (structural & stereoisomerism)", "Fundamental concepts in reaction mechanism", "Electron displacement effects (Inductive, Resonance, Electromeric, Hyperconjugation)", "Purification methods & qualitative/quantitative analysis"],
+      "class_11_chemistry_ch09": ["Classification of hydrocarbons", "Alkanes (preparation, properties, conformations)", "Alkenes (isomerism, preparation, Markovnikov, ozonolysis)", "Alkynes (preparation, acidity, addition reactions)", "Aromatic hydrocarbons (benzene, Huckel rule, EAS)"],
+
+      // ---------- CLASS 12 CHEMISTRY ----------
+      "class_12_chemistry_ch01": ["Types of solutions & concentration terms", "Solubility (gas in liquid, Henry's law)", "Vapour pressure & Raoult's law", "Ideal and non-ideal solutions", "Colligative properties (RLVP, ΔTb, ΔTf, Osmotic pressure)", "Abnormal molar masses & van't Hoff factor (i)"],
+      "class_12_chemistry_ch02": ["Electrochemical cells & Galvanic cells", "Nernst equation & equilibrium constant", "Conductance, molar conductivity & Kohlrausch's law", "Electrolytic cells & Faraday's laws of electrolysis", "Batteries, Fuel cells & Corrosion"],
+      "class_12_chemistry_ch03": ["Rate of a chemical reaction", "Factors influencing rate & Rate law", "Order and molecularity of a reaction", "Integrated rate equations (Zero & First order, half-life)", "Temperature dependence & Arrhenius equation", "Collision theory"],
+      "class_12_chemistry_ch04": ["Position & electronic configurations", "General properties of transition elements (d-block)", "Oxidation states, colour, magnetic properties, catalysis", "Important compounds: K2Cr2O7 & KMnO4", "Lanthanoids & Actinoids (lanthanoid contraction)"],
+      "class_12_chemistry_ch05": ["Werner's theory & basic definitions", "IUPAC nomenclature of coordination compounds", "Isomerism in coordination compounds", "Valence Bond Theory (VBT)", "Crystal Field Theory (CFT) & spectrochemical series", "Bonding in metal carbonyls & importance"],
+      "class_12_chemistry_ch06": ["Classification & IUPAC nomenclature", "Nature of C-X bond & methods of preparation", "Physical & chemical properties (SN1, SN2, elimination)", "Optical rotation & stereochemical aspects", "Haloarenes (EAS, nucleophilic substitution)", "Polyhalogen compounds"],
+      "class_12_chemistry_ch07": ["Classification & nomenclature", "Structures of functional groups", "Preparation of alcohols & phenols", "Physical & chemical properties (acidity, Reimer-Tiemann, Kolbe)", "Commercially important alcohols", "Ethers: preparation, properties & Williamson synthesis"],
+      "class_12_chemistry_ch08": ["Nomenclature & structure of carbonyl group", "Preparation of aldehydes & ketones", "Physical & chemical reactions (Nucleophilic addition, Aldol, Cannizzaro)", "Distinguishing tests (Tollens, Fehling, Iodoform)", "Carboxylic acids: nomenclature, preparation & acidity", "Chemical reactions of carboxylic acids"],
+      "class_12_chemistry_ch09": ["Structure, classification & nomenclature", "Preparation of amines (Gabriel phthalimide, Hofmann bromamide)", "Physical properties & basic character", "Chemical reactions (carbylamine, Hinsberg test)", "Diazonium salts: preparation & synthetic applications"],
+      "class_12_chemistry_ch10": ["Carbohydrates (glucose, fructose, disaccharides, polysaccharides)", "Proteins (amino acids, peptide bond, structure, denaturation)", "Enzymes & Vitamins", "Nucleic acids (DNA, RNA, nucleotides)", "Hormones (overview)"],
+
+      // ---------- CLASS 11 BIOLOGY ----------
+      "class_11_biology_ch01": ["Diversity in the living world", "Binomial nomenclature & rules", "Taxonomic categories (Species to Kingdom)"],
+      "class_11_biology_ch02": ["Five kingdom classification", "Kingdom Monera (Archaebacteria, Eubacteria)", "Kingdom Protista (Chrysophytes, Dinoflagellates, Euglenoids, Slime moulds, Protozoans)", "Kingdom Fungi (Phyco, Asco, Basidio, Deuteromycetes)", "Kingdom Plantae & Animalia overview", "Viruses, Viroids, Prions & Lichens"],
+      "class_11_biology_ch03": ["Algae (Chlorophyceae, Phaeophyceae, Rhodophyceae)", "Bryophytes (Liverworts & Mosses)", "Pteridophytes", "Gymnosperms", "Angiosperms overview"],
+      "class_11_biology_ch04": ["Basis of classification", "Porifera, Coelenterata & Ctenophora", "Platyhelminthes & Aschelminthes", "Annelida, Arthropoda & Mollusca", "Echinodermata & Hemichordata", "Chordata (Uro, Cephalo, Vertebrata)", "Cyclostomata, Pisces, Amphibia, Reptilia, Aves, Mammalia"],
+      "class_11_biology_ch05": ["The Root & its modifications", "The Stem", "The Leaf & venation/phyllotaxy", "The Inflorescence", "The Flower (aestivation, placentation)", "The Fruit & The Seed", "Description of important families (Fabaceae/Solanaceae/Liliaceae/Brassicaceae)"],
+      "class_11_biology_ch06": ["The Tissue System (Epidermal, Ground, Vascular)", "Anatomy of Dicotyledonous and Monocotyledonous plants (Root, Stem, Leaf)"],
+      "class_11_biology_ch07": ["Organ and organ system", "Frogs: Morphology & Anatomy (digestive, respiratory, circulatory, nervous, reproductive)"],
+      "class_11_biology_ch08": ["What is a cell & Cell theory", "Overview of cell", "Prokaryotic cells (cell envelope, ribosomes, inclusion bodies)", "Eukaryotic cells: Cell membrane & Cell wall", "Endomembrane system (ER, Golgi, Lysosomes, Vacuoles)", "Mitochondria & Plastids", "Ribosomes, Cytoskeleton, Cilia & Flagella", "Centrosome, Centrioles, Nucleus & Microbodies"],
+      "class_11_biology_ch09": ["How to analyse chemical composition", "Primary & Secondary metabolites", "Biomacromolecules (Proteins, Polysaccharides, Nucleic acids, Lipids)", "Structure of proteins", "Enzymes (properties, mechanism, classification, factors, inhibition)"],
+      "class_11_biology_ch10": ["Cell cycle & Interphase (G1, S, G2)", "M Phase (Mitosis: Prophase, Metaphase, Anaphase, Telophase)", "Cytokinesis & Significance of mitosis", "Meiosis I & II (Prophase I substages)", "Significance of meiosis"],
+      "class_11_biology_ch11": ["What do we know & early experiments", "Where does photosynthesis take place & pigments", "What is light reaction & electron transport", "Photophosphorylation (cyclic, non-cyclic & chemiosmosis)", "Calvin cycle (C3 pathway)", "The C4 pathway (Hatch-Slack)", "Photorespiration", "Factors affecting photosynthesis (Blackman's law)"],
+      "class_11_biology_ch12": ["Do plants breathe", "Glycolysis", "Fermentation", "Aerobic respiration: Krebs cycle (TCA)", "Electron transport system (ETS) & oxidative phosphorylation", "Respiratory balance sheet & Amphibolic pathway", "Respiratory quotient (RQ)"],
+      "class_11_biology_ch13": ["Growth, phases & growth rates", "Differentiation, dedifferentiation & redifferentiation", "Development & plasticity", "Plant growth regulators (Auxin, Gibberellin, Cytokinin, Ethylene, ABA)"],
+      "class_11_biology_ch14": ["Respiratory organs & Human respiratory system", "Mechanism of breathing & pulmonary volumes/capacities", "Exchange of gases", "Transport of gases (O2 dissociation curve, CO2 transport)", "Regulation of respiration", "Disorders of respiratory system"],
+      "class_11_biology_ch15": ["Blood (formed elements, blood groups, coagulation)", "Lymph (tissue fluid)", "Circulatory pathways & Human heart", "Cardiac cycle & ECG", "Double circulation", "Regulation of cardiac activity & disorders"],
+      "class_11_biology_ch16": ["Human excretory system & Nephron", "Urine formation", "Function of the tubules (PCT, Loop of Henle, DCT, Collecting duct)", "Mechanism of concentration of filtrate (counter-current)", "Regulation of kidney function (RAAS, ADH, ANF)", "Micturition, role of other organs & disorders"],
+      "class_11_biology_ch17": ["Types of movement", "Muscle & mechanism of muscle contraction (sliding filament)", "Skeletal system (axial & appendicular)", "Joints & disorders of muscular/skeletal system"],
+      "class_11_biology_ch18": ["Neural system & Human neural system", "Neuron as structural & functional unit", "Generation & conduction of nerve impulse", "Transmission of impulses (synapse)", "Central neural system (Brain: fore, mid, hind)"],
+      "class_11_biology_ch19": ["Endocrine glands & hormones", "Human endocrine system (Hypothalamus, Pituitary, Pineal, Thyroid, Parathyroid, Thymus, Adrenal, Pancreas, Testis, Ovary)", "Hormones of heart, kidney & GI tract", "Mechanism of hormone action"],
+
+      // ---------- CLASS 12 BIOLOGY ----------
+      "class_12_biology_ch01": ["Flower: structure & pre-fertilisation events", "Stamen, microsporangium & pollen grain", "Pistil, megasporangium & embryo sac", "Pollination (types, agents, outbreeding devices)", "Pollen-pistil interaction & double fertilisation", "Post-fertilisation: endosperm, embryo, seed & fruit", "Apomixis and polyembryony"],
+      "class_12_biology_ch02": ["The male reproductive system", "The female reproductive system", "Gametogenesis (spermatogenesis & oogenesis)", "Menstrual cycle", "Fertilisation and implantation", "Pregnancy and embryonic development", "Parturition and lactation"],
+      "class_12_biology_ch03": ["Reproductive health: problems & strategies", "Population stabilisation & birth control (contraception)", "Medical termination of pregnancy (MTP)", "Sexually transmitted infections (STIs)", "Infertility & Assisted reproductive technologies (ART)"],
+      "class_12_biology_ch04": ["Mendel's laws of inheritance", "Inheritance of one gene & two genes", "Incomplete dominance, co-dominance & multiple alleles", "Chromosomal theory of inheritance", "Linkage and recombination", "Polygenic inheritance & Pleiotropy", "Sex determination & Mutation", "Genetic disorders (Pedigree, Mendelian & Chromosomal)"],
+      "class_12_biology_ch05": ["The DNA & packaging", "The search for genetic material (Griffith, Hershey-Chase)", "RNA world & DNA replication (Meselson-Stahl)", "Transcription (prokaryotes & eukaryotes)", "Genetic code & tRNA", "Translation", "Regulation of gene expression (Lac operon)", "Human genome project (HGP) & DNA fingerprinting"],
+      "class_12_biology_ch06": ["Origin of life", "Evolution of life forms & evidences", "Adaptive radiation & Biological evolution", "Mechanism of evolution (mutation & Hardy-Weinberg)", "Brief account of evolution", "Origin and evolution of man"],
+      "class_12_biology_ch07": ["Common diseases in humans", "Immunity (innate, acquired, active/passive, vaccination, allergy, autoimmunity)", "AIDS", "Cancer", "Drugs and alcohol abuse"],
+      "class_12_biology_ch08": ["Microbes in household products", "Microbes in industrial products", "Microbes in sewage treatment", "Microbes in production of biogas", "Microbes as biocontrol agents & biofertilisers"],
+      "class_12_biology_ch09": ["Principles of biotechnology", "Tools of recombinant DNA technology (restriction enzymes, vectors, host)", "Processes of rDNA technology (isolation, PCR, ligation, bioreactors, downstream processing)"],
+      "class_12_biology_ch10": ["Biotechnological applications in agriculture (Bt cotton, RNAi)", "Biotechnological applications in medicine (insulin, gene therapy, molecular diagnosis)", "Transgenic animals", "Ethical issues (biopiracy, GEAC)"],
+      "class_12_biology_ch11": ["Populations: attributes & growth (exponential, logistic)", "Life history variation", "Population interactions (mutualism, competition, predation, parasitism, commensalism, amensalism)"],
+      "class_12_biology_ch12": ["Ecosystem: structure & function", "Productivity (GPP, NPP)", "Decomposition", "Energy flow & food chains/webs", "Ecological pyramids"],
+      "class_12_biology_ch13": ["Biodiversity: levels & patterns (species-area relationship)", "Loss of biodiversity & Evil Quartet", "Biodiversity conservation (in-situ & ex-situ)"]
+    };
+
+    const PDF_DB_NAME = "NEET_CBT_CHAPTER_PDFS_DB_V1";
+    const PDF_STORE_NAME = "pdfs";
+
+    function openPdfDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(PDF_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(PDF_STORE_NAME)) {
+            db.createObjectStore(PDF_STORE_NAME, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
     }
 
-    function savePaletteCfg(cfg) {
-      localStorage.setItem(PALETTE_CFG_KEY, JSON.stringify(cfg));
+    async function savePdfEntry(entry) {
+      const db = await openPdfDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PDF_STORE_NAME, "readwrite");
+        tx.objectStore(PDF_STORE_NAME).put(entry);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
     }
 
-    function applyPaletteCfg() {
-      const cfg = Object.assign({
-        hidden: false,
-        cols: "6",
-        maxHeight: "420px",
-        showLegend: true,
-        compact: false
-      }, loadPaletteCfg());
+    async function getAllPdfEntries() {
+      const db = await openPdfDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PDF_STORE_NAME, "readonly");
+        const req = tx.objectStore(PDF_STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
 
-      const aside = document.getElementById("palette-aside");
-      const mainCol = document.getElementById("cbt-main-col");
-      const content = document.getElementById("palette-content");
-      const legend = document.getElementById("palette-legend");
-      const grid = document.getElementById("question-palette");
-      const toggleBtn = document.getElementById("btn-toggle-palette");
+    async function getPdfEntryById(id) {
+      const db = await openPdfDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PDF_STORE_NAME, "readonly");
+        const req = tx.objectStore(PDF_STORE_NAME).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
 
-      if (content) content.classList.toggle("palette-hidden", !!cfg.hidden);
-      if (mainCol) mainCol.classList.toggle("lg:col-span-12", !!cfg.hidden);
-      if (aside) aside.classList.toggle("lg:col-span-4", !cfg.hidden);
-      if (toggleBtn) toggleBtn.textContent = cfg.hidden ? "Show" : "Hide";
+    async function deletePdfEntry(id) {
+      const db = await openPdfDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PDF_STORE_NAME, "readwrite");
+        tx.objectStore(PDF_STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
 
-      if (legend) legend.classList.toggle("palette-hidden", !cfg.showLegend);
-      if (aside) aside.classList.toggle("palette-compact", !!cfg.compact);
+    function openPdfAddModal(chapObj, subtopicName) {
+      currentPdfModalTarget = { chapterKey: chapObj.key, className: chapObj.className, subject: chapObj.subject, chapterTitle: chapObj.title, chapterNumber: chapObj.number, subtopic: subtopicName };
+      document.getElementById("pdf-modal-chap-info").textContent = `${chapObj.className} • ${chapObj.subject} — Ch ${chapObj.number}: ${chapObj.title}`;
+      document.getElementById("pdf-modal-subtopic-info").textContent = `Target: ${subtopicName === "__FULL__" ? "Full Chapter PDF" : subtopicName}`;
+      document.getElementById("pdf-title-input").value = "";
+      document.getElementById("pdf-file-input").value = "";
+      document.getElementById("pdf-url-input").value = "";
+      document.getElementById("pdf-add-modal").classList.remove("hidden");
+    }
 
-      if (grid) {
-        grid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
-        grid.style.maxHeight = cfg.maxHeight === "none" ? "none" : cfg.maxHeight;
+    function closePdfAddModal() {
+      document.getElementById("pdf-add-modal").classList.add("hidden");
+      currentPdfModalTarget = null;
+    }
+
+    document.getElementById("btn-close-pdf-modal").addEventListener("click", closePdfAddModal);
+    document.getElementById("btn-cancel-pdf-modal").addEventListener("click", closePdfAddModal);
+
+    document.getElementById("btn-save-pdf-entry").addEventListener("click", async () => {
+      if (!currentPdfModalTarget) return;
+      const titleInput = document.getElementById("pdf-title-input").value.trim();
+      const fileInput = document.getElementById("pdf-file-input");
+      const urlInput = document.getElementById("pdf-url-input").value.trim();
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!file && !urlInput) {
+        showNotice("Please select a PDF file OR paste a PDF URL.", "PDF Missing");
+        return;
       }
 
-      const colsSel = document.getElementById("palette-cols-select");
-      const hSel = document.getElementById("palette-height-select");
-      const legChk = document.getElementById("palette-legend-toggle");
-      const cmpChk = document.getElementById("palette-compact-toggle");
-      if (colsSel) colsSel.value = cfg.cols;
-      if (hSel) hSel.value = cfg.maxHeight;
-      if (legChk) legChk.checked = !!cfg.showLegend;
-      if (cmpChk) cmpChk.checked = !!cfg.compact;
+      const id = "pdf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      const entry = {
+        id,
+        chapterKey: currentPdfModalTarget.chapterKey,
+        className: currentPdfModalTarget.className,
+        subject: currentPdfModalTarget.subject,
+        chapterTitle: currentPdfModalTarget.chapterTitle,
+        subtopic: currentPdfModalTarget.subtopic,
+        title: titleInput || (file ? file.name.replace(/\.pdf$/i, "") : "Linked PDF"),
+        addedAt: new Date().toISOString()
+      };
+
+      try {
+        if (file) {
+          entry.type = "file";
+          entry.fileName = file.name;
+          entry.fileSize = file.size;
+          entry.blob = file;
+        } else {
+          entry.type = "url";
+          entry.url = urlInput;
+        }
+        await savePdfEntry(entry);
+        closePdfAddModal();
+        showNotice(`"${entry.title}" saved successfully!`, "PDF Added");
+        if (currentUser && navSection === "Chapter PDFs") renderChapterPdfsHub((document.getElementById("chapter-search").value || "").trim().toLowerCase());
+      } catch (err) {
+        showNotice("Failed to save PDF: " + err.message, "Storage Error");
+      }
+    });
+
+    async function openPdfViewer(id) {
+      const entry = await getPdfEntryById(id);
+      if (!entry) { showNotice("PDF not found.", "Error"); return; }
+      const modalEl = document.getElementById("pdf-viewer-modal");
+      const frame = document.getElementById("pdf-viewer-frame");
+      const dlBtn = document.getElementById("pdf-viewer-download");
+      const tabBtn = document.getElementById("pdf-viewer-open-tab");
+
+      if (currentViewerBlobUrl) { URL.revokeObjectURL(currentViewerBlobUrl); currentViewerBlobUrl = null; }
+
+      document.getElementById("pdf-viewer-title").textContent = entry.title;
+      document.getElementById("pdf-viewer-subtitle").textContent = `${entry.className} • ${entry.subject} • ${entry.chapterTitle} • ${entry.subtopic === "__FULL__" ? "Full Chapter" : entry.subtopic}`;
+
+      if (entry.type === "file" && entry.blob) {
+        const blobUrl = URL.createObjectURL(entry.blob);
+        currentViewerBlobUrl = blobUrl;
+        frame.src = blobUrl;
+        dlBtn.href = blobUrl;
+        dlBtn.download = entry.fileName || (entry.title + ".pdf");
+        dlBtn.classList.remove("hidden");
+        tabBtn.href = blobUrl;
+      } else {
+        frame.src = entry.url;
+        dlBtn.classList.add("hidden");
+        tabBtn.href = entry.url;
+      }
+      modalEl.classList.remove("hidden");
     }
 
-    document.getElementById("btn-toggle-palette")?.addEventListener("click", () => {
-      const cfg = loadPaletteCfg();
-      cfg.hidden = !cfg.hidden;
-      savePaletteCfg(cfg);
-      applyPaletteCfg();
+    document.getElementById("btn-close-pdf-viewer").addEventListener("click", () => {
+      document.getElementById("pdf-viewer-modal").classList.add("hidden");
+      document.getElementById("pdf-viewer-frame").src = "";
+      if (currentViewerBlobUrl) { URL.revokeObjectURL(currentViewerBlobUrl); currentViewerBlobUrl = null; }
     });
 
-    document.getElementById("btn-palette-custom")?.addEventListener("click", () => {
-      document.getElementById("palette-custom-panel")?.classList.toggle("hidden");
-    });
+    async function renderChapterPdfsHub(query) {
+      const listEl = document.getElementById("chapters-list");
+      listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs font-bold text-slate-500">Loading NCERT Chapters &amp; PDFs...</div>`;
 
-    document.getElementById("palette-cols-select")?.addEventListener("change", (e) => {
-      const cfg = loadPaletteCfg(); cfg.cols = e.target.value; savePaletteCfg(cfg); applyPaletteCfg();
-    });
+      let allPdfs = [];
+      try { allPdfs = await getAllPdfEntries(); } catch (e) { allPdfs = []; }
 
-    document.getElementById("palette-height-select")?.addEventListener("change", (e) => {
-      const cfg = loadPaletteCfg(); cfg.maxHeight = e.target.value; savePaletteCfg(cfg); applyPaletteCfg();
-    });
+      const chapters = CHAPTER_CATALOG.filter(ch => {
+        if (ch.className !== "Class 11" && ch.className !== "Class 12") return false;
+        if (activePdfClass !== "ALL" && ch.className !== activePdfClass) return false;
+        if (activePdfSubject !== "ALL" && ch.subject !== activePdfSubject) return false;
+        if (!query) return true;
+        const subs = NCERT_SUBTOPICS[ch.key] || [];
+        return `${ch.className} ${ch.subject} ${ch.number} ${ch.title} ${subs.join(" ")}`.toLowerCase().includes(query);
+      });
 
-    document.getElementById("palette-legend-toggle")?.addEventListener("change", (e) => {
-      const cfg = loadPaletteCfg(); cfg.showLegend = e.target.checked; savePaletteCfg(cfg); applyPaletteCfg();
-    });
+      const relevantPdfCount = allPdfs.filter(p => chapters.some(c => c.key === p.chapterKey)).length;
+      document.getElementById("section-summary-badge").textContent = `${chapters.length} Chapters • ${relevantPdfCount} Saved PDFs`;
 
-    document.getElementById("palette-compact-toggle")?.addEventListener("change", (e) => {
-      const cfg = loadPaletteCfg(); cfg.compact = e.target.checked; savePaletteCfg(cfg); applyPaletteCfg();
-    });
+      listEl.innerHTML = "";
+      if (!chapters.length) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No NCERT chapters or sub-topics matched your search.</div>`;
+        return;
+      }
 
-    // ==================== QUESTION PAPER SIZE CUSTOMIZATION ====================
-    const PAPER_SIZE_KEY = "NEET_CBT_PAPER_SIZE_V1";
-    function applyPaperSize(pct) {
-      const clamped = Math.min(160, Math.max(80, Number(pct) || 100));
-      const rem = (clamped / 100).toFixed(2);
-      document.documentElement.style.setProperty("--paper-font-size", `${rem}rem`);
-      const lh = clamped >= 130 ? "1.75" : (clamped <= 90 ? "1.45" : "1.6");
-      document.documentElement.style.setProperty("--paper-line-height", lh);
-      const lbl = document.getElementById("paper-size-label");
-      const rng = document.getElementById("paper-size-range");
-      if (lbl) lbl.textContent = `${clamped}%`;
-      if (rng) rng.value = String(clamped);
-      localStorage.setItem(PAPER_SIZE_KEY, String(clamped));
+      chapters.forEach(ch => {
+        const subtopics = NCERT_SUBTOPICS[ch.key] || ["NCERT Core Concepts & Summary"];
+        const chapPdfs = allPdfs.filter(p => p.chapterKey === ch.key);
+        const fullChapPdfs = chapPdfs.filter(p => p.subtopic === "__FULL__");
+
+        const details = document.createElement("details");
+        details.className = "bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden";
+        if (query) details.open = true;
+
+        let tagColor = "text-teal-700 bg-teal-50 border-teal-200";
+        if (ch.subject === "Biology") tagColor = "text-emerald-700 bg-emerald-50 border-emerald-200";
+        else if (ch.subject === "Chemistry") tagColor = "text-purple-700 bg-purple-50 border-purple-200";
+        else if (ch.subject === "Physics") tagColor = "text-blue-700 bg-blue-50 border-blue-200";
+
+        const summary = document.createElement("summary");
+        summary.className = "cursor-pointer px-5 py-4 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/90 select-none list-none";
+        summary.innerHTML = `
+          <div class="flex items-start sm:items-center gap-3">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 border ${tagColor}">${ch.number}</span>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border ${tagColor}">${escapeHtml(ch.className)} • ${escapeHtml(ch.subject)}</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Chapter ${ch.number}: ${escapeHtml(ch.title)}</h3>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">${subtopics.length} Sub-topics</span>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${chapPdfs.length ? "bg-teal-100 text-teal-800" : "bg-slate-100 text-slate-500"}">📄 ${chapPdfs.length} PDF${chapPdfs.length === 1 ? "" : "s"}</span>
+            <span class="chevron-icon text-slate-500 text-xs font-extrabold bg-slate-100 w-7 h-7 rounded-lg flex items-center justify-center">▾</span>
+          </div>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "p-4 pt-3 border-t border-slate-100 bg-slate-50/60 space-y-3";
+
+        // Full Chapter PDF Box
+        const fullBox = document.createElement("div");
+        fullBox.className = "p-3.5 rounded-xl bg-white border border-teal-200 flex flex-col gap-2";
+        fullBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-teal-900">📚 Full Chapter PDFs (${fullChapPdfs.length})</span>
+            <button type="button" data-add-pdf="${ch.key}" data-sub="__FULL__" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-extrabold">+ Add Chapter PDF</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${fullChapPdfs.length ? fullChapPdfs.map(p => `
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-[11px] font-bold text-teal-950">
+                <button type="button" data-view-pdf="${p.id}" class="hover:underline flex items-center gap-1">📄 ${escapeHtml(p.title)}</button>
+                <button type="button" data-del-pdf="${p.id}" class="text-rose-500 hover:text-rose-700 ml-1 font-extrabold" title="Delete">&times;</button>
+              </div>
+            `).join("") : `<span class="text-[11px] text-slate-400">Abhi koi full chapter PDF add nahi hua hai.</span>`}
+          </div>
+        `;
+        body.appendChild(fullBox);
+
+        // Sub-topics Grid
+        const subWrap = document.createElement("div");
+        subWrap.className = "grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5";
+        subtopics.forEach((sub, sIdx) => {
+          const subPdfs = chapPdfs.filter(p => p.subtopic === sub);
+          const subCard = document.createElement("div");
+          subCard.className = "rounded-xl bg-white border border-slate-200 p-3 flex flex-col justify-between gap-2 shadow-2xs";
+          subCard.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-xs font-bold text-slate-800 leading-snug"><span class="text-slate-400 font-mono mr-1">${ch.number}.${sIdx + 1}</span>${escapeHtml(sub)}</div>
+              <button type="button" data-add-pdf="${ch.key}" data-sub="${escapeHtml(sub)}" class="shrink-0 px-2 py-1 rounded-md bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 text-[10px] font-extrabold transition" title="Add PDF to this sub-topic">+ PDF</button>
+            </div>
+            ${subPdfs.length ? `<div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100">
+              ${subPdfs.map(p => `
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-900">
+                  <button type="button" data-view-pdf="${p.id}" class="hover:underline truncate max-w-[140px]">📄 ${escapeHtml(p.title)}</button>
+                  <button type="button" data-del-pdf="${p.id}" class="text-rose-500 hover:text-rose-700 font-extrabold">&times;</button>
+                </div>
+              `).join("")}
+            </div>` : ""}
+          `;
+          subWrap.appendChild(subCard);
+        });
+        body.appendChild(subWrap);
+
+        details.appendChild(summary);
+        details.appendChild(body);
+        listEl.appendChild(details);
+      });
+
+      listEl.querySelectorAll("[data-add-pdf]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chObj = CHAPTER_CATALOG.find(c => c.key === btn.dataset.addPdf);
+          if (chObj) openPdfAddModal(chObj, btn.dataset.sub);
+        });
+      });
+
+      listEl.querySelectorAll("[data-view-pdf]").forEach(btn => {
+        btn.addEventListener("click", () => openPdfViewer(btn.dataset.viewPdf));
+      });
+
+      listEl.querySelectorAll("[data-del-pdf]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delPdf;
+          showConfirmDialog("Is PDF ko delete karein?", async () => {
+            await deletePdfEntry(id);
+            renderChapterPdfsHub((document.getElementById("chapter-search").value || "").trim().toLowerCase());
+          }, "Delete PDF");
+        });
+      });
     }
 
-    document.getElementById("btn-paper-size-dec")?.addEventListener("click", () => {
-      applyPaperSize((Number(localStorage.getItem(PAPER_SIZE_KEY)) || 100) - 10);
-    });
-    document.getElementById("btn-paper-size-reset")?.addEventListener("click", () => applyPaperSize(100));
-    document.getElementById("btn-paper-size-inc")?.addEventListener("click", () => {
-      applyPaperSize((Number(localStorage.getItem(PAPER_SIZE_KEY)) || 100) + 10);
-    });
-    document.getElementById("paper-size-range")?.addEventListener("input", (e) => applyPaperSize(e.target.value));
 
-    applyPaperSize(localStorage.getItem(PAPER_SIZE_KEY) || 100);
-    applyPaletteCfg();
+    // ==================== CHAPTER MIX FULL TEST SECTION ====================
+    let mixSelectedChapterKeys = new Set();
+    let mixQuestionCount = 90;
+    let mixAvoidDuplicates = true;
+    let mixVoiceRecognition = null;
+
+    function collectPoolQuestionsForChapters(chapterKeys, queryFilter = "") {
+      const allTests = getAllTestsList();
+      const keySet = new Set(chapterKeys || []);
+      const qLower = String(queryFilter || "").trim().toLowerCase();
+      const pool = [];
+
+      allTests.forEach(t => {
+        if (!Array.isArray(t.questions) || !t.questions.length) return;
+        const matchesChap = keySet.size > 0
+          ? keySet.has(t.chapterKey)
+          : (!qLower || `${t.chapterTitle} ${t.subject} ${t.className} ${t.title}`.toLowerCase().includes(qLower));
+        if (!matchesChap) return;
+
+        t.questions.forEach((q, idx) => {
+          const subj = inferPcbSubject(q, t);
+          pool.push({
+            sig: makeQuestionSignature(q),
+            pdfQNo: `Q.${pool.length + 1}`,
+            subject: `${subj} • ${t.chapterTitle} (${t.slot})`,
+            sourceTest: `${t.className} • ${t.slot}`,
+            chapterKey: t.chapterKey,
+            chapterTitle: t.chapterTitle,
+            question: q.question,
+            diagram: q.diagram || "",
+            options: Array.isArray(q.options) ? q.options.slice() : [],
+            correct: q.correct,
+            explanation: q.explanation || ""
+          });
+        });
+      });
+      return pool;
+    }
+
+    function matchChaptersByPhrase(phrase) {
+      const raw = String(phrase || "").toLowerCase().trim();
+      if (!raw) return [];
+      // Extract spoken/typed count if present (45, 90, 180)
+      const countMatch = raw.match(/\b(180|90|45)\b/);
+      if (countMatch) mixQuestionCount = Number(countMatch[1]);
+
+      const cleaned = raw
+        .replace(/\b(180|90|45)\b/g, " ")
+        .replace(/\b(questions?|ques|q|mix|chapter|chapur|test|full|ka|ke|ki|se|aur|and|bolo|bolu|dena|de|do|uthaye|lo)\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      const parts = cleaned.split(/[,;&]+/).map(s => s.trim()).filter(Boolean);
+      const matchedKeys = new Set();
+
+      const searchTerms = parts.length ? parts : [cleaned];
+      CHAPTER_CATALOG.forEach(ch => {
+        const hay = `${ch.title} ${ch.subject} ${ch.className}`.toLowerCase();
+        const tokens = hay.split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+        const hit = searchTerms.some(term => {
+          if (!term) return false;
+          if (hay.includes(term)) return true;
+          const termWords = term.split(/\s+/).filter(w => w.length >= 3);
+          return termWords.length > 0 && termWords.every(w => hay.includes(w));
+        }) || tokens.some(tok => cleaned.includes(tok) && tok.length >= 6);
+        if (hit) matchedKeys.add(ch.key);
+      });
+      return Array.from(matchedKeys);
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildAndSaveMixTest(chapterKeys, targetCount, customTitle) {
+      const pool = collectPoolQuestionsForChapters(chapterKeys);
+      if (!pool.length) {
+        showNotice("Selected chapters ke saved tests mein koi questions nahi mile. Pehle kisi slot mein test JSON add karein ya All Tests pool use karein.", "No Questions Found");
+        return null;
+      }
+
+      let candidates = shuffleArray(pool);
+      if (mixAvoidDuplicates) {
+        const seen = new Set();
+        const unique = [];
+        candidates.forEach(q => {
+          if (!seen.has(q.sig)) { seen.add(q.sig); unique.push(q); }
+        });
+        candidates = unique;
+      }
+
+      const selected = [];
+      const limit = Math.max(1, Number(targetCount) || 45);
+      for (let i = 0; i < limit; i++) {
+        const base = candidates[i % candidates.length];
+        selected.push({
+          ...base,
+          pdfQNo: `Q.${i + 1}`
+        });
+      }
+
+      const chapNames = Array.from(new Set(selected.map(q => q.chapterTitle))).slice(0, 4);
+      const id = "CUSTOM_MIX__" + Date.now();
+      const mixTest = {
+        id,
+        legacyId: null,
+        chapterKey: "custom_mix",
+        className: "Chapter Mix Test",
+        subject: "Mixed PCB",
+        chapterNumber: 0,
+        chapterTitle: chapNames.length ? chapNames.join(", ") : "Custom Chapter Mix",
+        slot: `${selected.length}Q`,
+        title: customTitle || `Mix Test (${selected.length} Qs) — ${chapNames.join(", ") || "All Chapters"}`,
+        durationMinutes: selected.length >= 180 ? 200 : (selected.length >= 90 ? 105 : 55),
+        isCustomMixTest: true,
+        createdAt: new Date().toISOString(),
+        questions: selected
+      };
+
+      const saved = loadMixTests();
+      saved.unshift(mixTest);
+      saveMixTests(saved.slice(0, 30));
+      return mixTest;
+    }
+
+    function startVoiceChapterCapture(inputEl, statusEl) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showNotice("Is browser mein Voice Mic supported nahi hai. Aap chapter name type karke bhi test bana sakte hain.", "Voice Not Supported");
+        return;
+      }
+      if (mixVoiceRecognition) {
+        try { mixVoiceRecognition.stop(); } catch (e) {}
+      }
+      const rec = new SR();
+      mixVoiceRecognition = rec;
+      rec.lang = "hi-IN";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      if (statusEl) statusEl.textContent = "🎤 Sun raha hoon... Chapter name aur 45/90/180 bolein";
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || "";
+        if (inputEl) {
+          inputEl.value = inputEl.value ? `${inputEl.value}, ${transcript}` : transcript;
+        }
+        const matched = matchChaptersByPhrase(inputEl ? inputEl.value : transcript);
+        if (matched.length) {
+          matched.forEach(k => mixSelectedChapterKeys.add(k));
+        }
+        if (statusEl) statusEl.textContent = `Heard: "${transcript}" (${matched.length} chapter matched)`;
+        renderChapterMixHub((document.getElementById("chapter-search").value || "").trim().toLowerCase());
+      };
+      rec.onerror = (ev) => {
+        if (statusEl) statusEl.textContent = `Mic error: ${ev.error || "try again"}`;
+      };
+      rec.onend = () => {
+        mixVoiceRecognition = null;
+      };
+      rec.start();
+    }
+
+    function renderChapterMixHub(query) {
+      const listEl = document.getElementById("chapters-list");
+      const savedMixes = loadMixTests();
+      const allTests = getAllTestsList();
+      const readyChaptersMap = new Map();
+      allTests.forEach(t => {
+        if (t.questions && t.questions.length) {
+          readyChaptersMap.set(t.chapterKey, (readyChaptersMap.get(t.chapterKey) || 0) + t.questions.length);
+        }
+      });
+
+      const totalPoolQs = Array.from(readyChaptersMap.values()).reduce((a, b) => a + b, 0);
+      document.getElementById("section-summary-badge").textContent = `${savedMixes.length} Mix Tests • ${totalPoolQs} Pool Qs`;
+
+      const selectedPool = collectPoolQuestionsForChapters(Array.from(mixSelectedChapterKeys));
+
+      const filteredChapters = CHAPTER_CATALOG.filter(ch => {
+        if (!query) return true;
+        return `${ch.className} ${ch.subject} ${ch.number} ${ch.title}`.toLowerCase().includes(query);
+      });
+
+      listEl.innerHTML = `
+        <div class="bg-white rounded-2xl border border-fuchsia-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-900 text-[11px] font-extrabold">NEW SECTION • CHAPTER MIX FULL TEST</span>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-1">Chapter Name Bolo / Likho + Questions Chuno → Alag Full Test</h2>
+              <p class="text-xs text-slate-500">Saare ready tests se questions utha kar <strong>45</strong>, <strong>90</strong>, ya <strong>180</strong> questions ka alag CBT full test banata hai.</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs font-extrabold text-fuchsia-800">Selected Pool: ${mixSelectedChapterKeys.size ? selectedPool.length : totalPoolQs} Qs</div>
+              <div class="text-[11px] text-slate-500">${mixSelectedChapterKeys.size ? `${mixSelectedChapterKeys.size} chapters selected` : "All chapters pool"}</div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-3">
+            <div class="md:col-span-7 space-y-2">
+              <label class="block text-[11px] font-extrabold uppercase text-slate-600">Chapter Name (Voice Mic ya Type — e.g. "Thermodynamics, Cell Cycle, 90")</label>
+              <div class="flex gap-2">
+                <input id="mix-chapter-input" type="text" placeholder="Chapter name likhein ya mic dabayein..."
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold outline-none focus:ring-2 focus:ring-fuchsia-500" />
+                <button type="button" id="btn-mix-voice" class="px-4 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-extrabold shrink-0">🎤 Bolen</button>
+                <button type="button" id="btn-mix-match" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shrink-0">Match</button>
+              </div>
+              <div id="mix-voice-status" class="text-[11px] font-semibold text-fuchsia-700"></div>
+            </div>
+
+            <div class="md:col-span-5 space-y-2">
+              <label class="block text-[11px] font-extrabold uppercase text-slate-600">Number of Questions</label>
+              <div class="grid grid-cols-3 gap-2">
+                ${[45, 90, 180].map(cnt => `
+                  <button type="button" data-mix-count="${cnt}" class="py-2.5 rounded-xl text-xs font-extrabold border transition ${mixQuestionCount === cnt ? "bg-fuchsia-600 text-white border-fuchsia-600 shadow-xs" : "bg-slate-50 text-slate-800 border-slate-300 hover:bg-fuchsia-50"}">${cnt} Qs</button>
+                `).join("")}
+              </div>
+              <label class="inline-flex items-center gap-2 text-[11px] font-bold text-slate-700 pt-1 cursor-pointer">
+                <input id="mix-dedup-check" type="checkbox" ${mixAvoidDuplicates ? "checked" : ""} class="rounded border-slate-300 text-fuchsia-600" />
+                Duplicate questions avoid karein (agar pool kam ho to repeat allow)
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-mix-select-ready" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">Select All Ready Chapters</button>
+              <button type="button" id="btn-mix-clear-chaps" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Clear Selection</button>
+            </div>
+            <button type="button" id="btn-mix-create-start" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 hover:from-fuchsia-700 hover:to-purple-800 text-white text-xs font-extrabold shadow-sm">
+              Generate &amp; Start Full Test (${mixQuestionCount} Qs) →
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">Saved Custom Full Tests (${savedMixes.length})</h3>
+          ${savedMixes.length ? `
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${savedMixes.map(m => `
+                <div class="rounded-xl border border-fuchsia-200 bg-fuchsia-50/40 p-3.5 flex flex-col justify-between gap-2.5">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded bg-fuchsia-600 text-white text-[10px] font-extrabold">${m.questions.length} Qs</span>
+                      <span class="text-[10px] font-semibold text-slate-500">${m.durationMinutes} min</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-900 mt-2 line-clamp-2">${escapeHtml(m.title)}</div>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <button type="button" data-start-mix="${m.id}" class="flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold">Start Test</button>
+                    <button type="button" data-del-mix="${m.id}" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-rose-50 text-rose-600 text-[11px] font-extrabold">Delete</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : `<p class="text-xs text-slate-400">Abhi koi custom full mix test save nahi hai.</p>`}
+        </div>
+
+        <details class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden" open>
+          <summary class="cursor-pointer px-5 py-3.5 text-sm font-extrabold text-slate-900 hover:bg-slate-50 list-none">
+            Chapters Picker (${filteredChapters.length} chapters — click to toggle)
+          </summary>
+          <div class="p-4 border-t border-slate-100 grid sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-y-auto">
+            ${filteredChapters.map(ch => {
+              const checked = mixSelectedChapterKeys.has(ch.key);
+              const qCnt = readyChaptersMap.get(ch.key) || 0;
+              return `
+                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border text-xs cursor-pointer ${checked ? "border-fuchsia-500 bg-fuchsia-50 font-bold text-fuchsia-950" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <input type="checkbox" data-mix-chap="${ch.key}" ${checked ? "checked" : ""} class="rounded border-slate-300 text-fuchsia-600" />
+                    <span class="truncate">${escapeHtml(ch.className)} • ${escapeHtml(ch.subject)} — ${escapeHtml(ch.title)}</span>
+                  </span>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-extrabold ${qCnt ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-400"}">${qCnt}Q</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </details>
+      `;
+
+      const inp = document.getElementById("mix-chapter-input");
+      const statusEl = document.getElementById("mix-voice-status");
+
+      document.getElementById("btn-mix-voice").addEventListener("click", () => startVoiceChapterCapture(inp, statusEl));
+      document.getElementById("btn-mix-match").addEventListener("click", () => {
+        const matched = matchChaptersByPhrase(inp.value);
+        matched.forEach(k => mixSelectedChapterKeys.add(k));
+        statusEl.textContent = matched.length ? `${matched.length} chapter(s) matched & selected.` : "Koi exact chapter match nahi hua; neeche list se tick karein.";
+        renderChapterMixHub(query);
+      });
+
+      listEl.querySelectorAll("[data-mix-count]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          mixQuestionCount = Number(btn.dataset.mixCount);
+          renderChapterMixHub(query);
+        });
+      });
+
+      document.getElementById("mix-dedup-check").addEventListener("change", (e) => {
+        mixAvoidDuplicates = e.target.checked;
+      });
+
+      document.getElementById("btn-mix-select-ready").addEventListener("click", () => {
+        readyChaptersMap.forEach((_, k) => mixSelectedChapterKeys.add(k));
+        renderChapterMixHub(query);
+      });
+
+      document.getElementById("btn-mix-clear-chaps").addEventListener("click", () => {
+        mixSelectedChapterKeys.clear();
+        renderChapterMixHub(query);
+      });
+
+      listEl.querySelectorAll("[data-mix-chap]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) mixSelectedChapterKeys.add(cb.dataset.mixChap);
+          else mixSelectedChapterKeys.delete(cb.dataset.mixChap);
+          renderChapterMixHub(query);
+        });
+      });
+
+      document.getElementById("btn-mix-create-start").addEventListener("click", () => {
+        const keys = mixSelectedChapterKeys.size > 0 ? Array.from(mixSelectedChapterKeys) : Array.from(readyChaptersMap.keys());
+        const mixTest = buildAndSaveMixTest(keys, mixQuestionCount, inp.value.trim() || null);
+        if (mixTest) startTestById(mixTest.id, false);
+      });
+
+      listEl.querySelectorAll("[data-start-mix]").forEach(btn => {
+        btn.addEventListener("click", () => startTestById(btn.dataset.startMix, false));
+      });
+
+      listEl.querySelectorAll("[data-del-mix]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delMix;
+          showConfirmDialog("Is custom mix test ko delete karein?", () => {
+            saveMixTests(loadMixTests().filter(x => x.id !== id));
+            renderChapterMixHub(query);
+          }, "Delete Mix Test");
+        });
+      });
+    }
+
     checkLoginPreview();
   </script>
 </body>
