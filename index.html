@@ -118,6 +118,7 @@
             <div class="flex items-center gap-2">
               <span class="text-base sm:text-lg font-extrabold text-slate-900" id="hub-name">Student</span>
               <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200" id="hub-phone"></span>
+              <span id="firebase-sync-status" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">Connecting...</span>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">
               Ready Tests: <strong id="hub-ready-count" class="text-emerald-700">0</strong> •
@@ -569,7 +570,133 @@
     </div>
   </div>
 
+  <!-- ==================== FIREBASE CLOUD SYNC (AUTH + FIRESTORE + STORAGE) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCyAFFbB22dvQxMYuZkTiF4Sl8dZoiKf94",
+      authDomain: "neet-app-backyp.firebaseapp.com",
+      projectId: "neet-app-backyp",
+      storageBucket: "neet-app-backyp.firebasestorage.app",
+      messagingSenderId: "626317781272",
+      appId: "1:626317781272:web:3757e7690371e95570966d",
+      measurementId: "G-L0YMDM3F52"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    let analytics = null;
+    try { analytics = getAnalytics(app); } catch (e) {}
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    let authReadyPromise = null;
+    function ensureFirebaseAuth() {
+      if (auth.currentUser) return Promise.resolve(auth.currentUser);
+      if (!authReadyPromise) {
+        authReadyPromise = signInAnonymously(auth)
+          .then(cred => cred.user)
+          .catch(err => {
+            authReadyPromise = null;
+            throw err;
+          });
+      }
+      return authReadyPromise;
+    }
+
+    function setCloudBadge(text, tone = "idle") {
+      const el = document.getElementById("firebase-sync-status");
+      if (!el) return;
+      el.textContent = text;
+      el.className = "text-[11px] font-mono px-2 py-0.5 rounded-md border " + (
+        tone === "ok"
+          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+          : tone === "err"
+          ? "bg-rose-50 text-rose-700 border-rose-200"
+          : "bg-slate-100 text-slate-600 border-slate-200"
+      );
+    }
+
+    async function pullUserCloud(phone) {
+      if (!/^\d{10}$/.test(String(phone || ""))) return null;
+      setCloudBadge("Syncing...", "idle");
+      await ensureFirebaseAuth();
+      const snap = await getDoc(doc(db, "neet_profiles", phone));
+      setCloudBadge("Cloud Ready", "ok");
+      return snap.exists() ? snap.data() : null;
+    }
+
+    async function pushUserCloud(phone, payload) {
+      if (!/^\d{10}$/.test(String(phone || ""))) return;
+      setCloudBadge("Saving...", "idle");
+      try {
+        await ensureFirebaseAuth();
+        await setDoc(
+          doc(db, "neet_profiles", phone),
+          {
+            ...payload,
+            phone,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        setCloudBadge("Synced ✓", "ok");
+      } catch (err) {
+        console.warn("Firebase push failed:", err);
+        setCloudBadge("Offline / Local", "err");
+      }
+    }
+
+    async function uploadPdfCloud(phone, testId, blob, fileName) {
+      if (!/^\d{10}$/.test(String(phone || "")) || !blob) return null;
+      await ensureFirebaseAuth();
+      const path = `users/${phone}/pdfs/${testId}.pdf`;
+      const storageRef = ref(storage, path);
+      await uploadBytes(storageRef, blob, {
+        contentType: "application/pdf",
+        customMetadata: { fileName: fileName || `${testId}.pdf` }
+      });
+      const url = await getDownloadURL(storageRef);
+      return { path, url, name: fileName || `${testId}.pdf`, updatedAt: Date.now() };
+    }
+
+    async function deletePdfCloud(phone, testId) {
+      if (!/^\d{10}$/.test(String(phone || ""))) return;
+      await ensureFirebaseAuth();
+      await deleteObject(ref(storage, `users/${phone}/pdfs/${testId}.pdf`)).catch(() => {});
+    }
+
+    window.FirebaseBridge = {
+      app,
+      analytics,
+      auth,
+      db,
+      storage,
+      ensureFirebaseAuth,
+      pullUserCloud,
+      pushUserCloud,
+      uploadPdfCloud,
+      deletePdfCloud,
+      setCloudBadge
+    };
+
+    onAuthStateChanged(auth, (u) => {
+      if (u) setCloudBadge("Cloud Ready", "ok");
+    });
+    ensureFirebaseAuth().catch(() => setCloudBadge("Offline / Local", "err"));
+  </script>
+
   <script>
+    function logNeetAnalyticsEvent(eventName, params = {}) {
+      try {
+        if (typeof gtag === "function") gtag("event", eventName, params);
+      } catch (e) {}
+    }
     function showNotice(message, title = "Notice") {
       const dlg = document.getElementById("custom-dialog");
       document.getElementById("dialog-title").textContent = title;
@@ -850,6 +977,53 @@
       try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY_ALL) || "{}"); return p && typeof p === "object" ? p : {}; } catch { return {}; }
     }
     function saveAllUsersDB(db) { localStorage.setItem(STORAGE_KEY_ALL, JSON.stringify(db)); }
+
+    function mergeCloudDataIntoLocal(phone, cloudData) {
+      if (!cloudData || !/^\d{10}$/.test(phone)) return;
+      if (cloudData.customTests && typeof cloudData.customTests === "object") {
+        saveCustomTests({ ...loadCustomTests(), ...cloudData.customTests });
+      }
+      if (cloudData.wrongBank && typeof cloudData.wrongBank === "object") {
+        const curBank = loadWrongBankAll();
+        const cur = curBank[phone] || { Physics: [], Chemistry: [], Biology: [] };
+        PCB_SUBJECTS.forEach(subj => {
+          const map = new Map((cur[subj] || []).map(x => [x.sig, x]));
+          ((cloudData.wrongBank[subj]) || []).forEach(x => map.set(x.sig, x));
+          cur[subj] = Array.from(map.values());
+        });
+        curBank[phone] = cur;
+        saveWrongBankAll(curBank);
+      }
+      if (cloudData.userRecord && typeof cloudData.userRecord === "object") {
+        const db = loadAllUsersDB();
+        const tgt = ensureUserRecord(db, phone, cloudData.name || cloudData.userRecord.name || "Student");
+        const seen = new Set(tgt.attempts.map(a => a.attemptId));
+        (cloudData.userRecord.attempts || []).forEach(a => {
+          if (!a.attemptId || !seen.has(a.attemptId)) tgt.attempts.push(a);
+        });
+        if (!tgt.activeSession && cloudData.userRecord.activeSession) {
+          tgt.activeSession = cloudData.userRecord.activeSession;
+        }
+        saveAllUsersDB(db);
+      }
+    }
+
+    async function syncCurrentUserToFirebase(extra = {}) {
+      if (!currentUser || !window.FirebaseBridge) return;
+      const phone = currentUser.phone;
+      const db = loadAllUsersDB();
+      const userRecord = db[phone] || { name: currentUser.name, attempts: [], activeSession: null };
+      const wrongBank = getUserWrongFolders(phone);
+      const customTests = loadCustomTests();
+      await window.FirebaseBridge.pushUserCloud(phone, {
+        name: currentUser.name,
+        userRecord,
+        wrongBank,
+        customTests,
+        ...extra
+      });
+    }
+
     function ensureUserRecord(db, phone, name) {
       if (!db[phone]) db[phone] = { name: name || "Student", attempts: [], activeSession: null };
       else if (name) db[phone].name = name;
@@ -959,7 +1133,7 @@
       currentUser = { phone, name: rec.name };
       openResultsScreen(null, "ALL");
     });
-    document.getElementById("login-form").addEventListener("submit", (e) => {
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = nameInput.value.trim();
       const phone = phoneInput.value.trim();
@@ -969,6 +1143,20 @@
       saveAllUsersDB(db);
       currentUser = { phone, name: rec.name };
       openHub();
+      if (window.FirebaseBridge) {
+        try {
+          const cloudData = await window.FirebaseBridge.pullUserCloud(phone);
+          if (cloudData) {
+            mergeCloudDataIntoLocal(phone, cloudData);
+            const updatedDb = loadAllUsersDB();
+            currentUser = { phone, name: updatedDb[phone]?.name || name };
+            openHub();
+          }
+          await syncCurrentUserToFirebase();
+        } catch (err) {
+          console.warn("Firebase login sync skipped:", err);
+        }
+      }
     });
 
     function renderNavigationUI() {
@@ -1328,10 +1516,24 @@
       const isSpecial = !["Class 11", "Class 12"].includes(mClass.value);
       custom[id] = { title: document.getElementById("modal-title").value.trim() || (isSpecial ? `${mSlot.value} — ${mClass.value} (${mSubj.value})` : mSlot.value), durationMinutes: Math.max(5, Number(document.getElementById("modal-duration").value) || 45), questions: qs };
       saveCustomTests(custom);
+      let cloudPdfMeta = null;
       if (pendingModalPdfFile) {
-        await saveTestPdf(id, pendingModalPdfFile, pendingModalPdfFile.name).catch(() => {});
+        const pdfFileToUpload = pendingModalPdfFile;
+        await saveTestPdf(id, pdfFileToUpload, pdfFileToUpload.name).catch(() => {});
+        if (currentUser && window.FirebaseBridge) {
+          try {
+            cloudPdfMeta = await window.FirebaseBridge.uploadPdfCloud(currentUser.phone, id, pdfFileToUpload, pdfFileToUpload.name);
+          } catch (err) {
+            console.warn("Storage upload skipped:", err);
+          }
+        }
         pendingModalPdfFile = null;
         if (loadedPdfTestId && loadedPdfTestId.startsWith(id)) { loadedPdfTestId = null; loadedPdfDoc = null; pdfPageTextCache = []; cleanupPdfObjectUrl(); }
+      }
+      if (currentUser) {
+        const extra = {};
+        if (cloudPdfMeta) extra.pdfMeta = { [id]: cloudPdfMeta };
+        syncCurrentUserToFirebase(extra);
       }
       modal.classList.add("hidden");
       showNotice(`Saved ${qs.length} question(s) into ${mClass.value} • ${mSubj.value} • ${mSlot.value}!`, "Test Saved");
@@ -1357,6 +1559,7 @@
       document.getElementById("hdr-name").textContent = currentUser.name;
       document.getElementById("hdr-phone").textContent = currentUser.phone;
       showScreen(cbtScreen);
+      logNeetAnalyticsEvent("cbt_test_started", { test_id: test.id, slot: test.slot, subject: test.subject });
       applyPaletteCfg();
       renderQuestion(currentIdx);
       startTimer();
@@ -1473,6 +1676,8 @@
       const db = loadAllUsersDB();
       const rec = ensureUserRecord(db, currentUser.phone, currentUser.name);
       rec.attempts.push(record); rec.activeSession = null; saveAllUsersDB(db);
+      syncCurrentUserToFirebase();
+      logNeetAnalyticsEvent("cbt_test_submitted", { test_id: activeTest.id, score, accuracy, auto_submitted: autoSubmitted });
       openResultsScreen(record, activeTest.id);
     }
 
@@ -1971,6 +2176,9 @@
       const id = slotTestId(mChap.value, mSlot.value);
       pendingModalPdfFile = null; if (modalPdfInput) modalPdfInput.value = "";
       await deleteTestPdf(id).catch(() => {});
+      if (currentUser && window.FirebaseBridge) {
+        window.FirebaseBridge.deletePdfCloud(currentUser.phone, id).catch(() => {});
+      }
       if (loadedPdfTestId && loadedPdfTestId.startsWith(id)) { loadedPdfTestId = null; loadedPdfDoc = null; pdfPageTextCache = []; cleanupPdfObjectUrl(); }
       modalPdfStatus.textContent = "PDF removed from this slot."; modalRemovePdfBtn.classList.add("hidden");
     });
