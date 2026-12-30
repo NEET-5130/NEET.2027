@@ -30,6 +30,35 @@
     .palette-hidden { display: none !important; }
     .palette-compact #question-palette { gap: 0.25rem; }
     .palette-compact .palette-btn { height: 1.85rem; font-size: 0.6875rem; }
+
+    /* Split-screen mode so PDF never hides the active question */
+    body.pdf-open-split #cbt-screen {
+      margin-right: 45vw;
+      transition: margin-right 0.2s ease;
+    }
+    @media (max-width: 1024px) {
+      body.pdf-open-split #cbt-screen {
+        margin-right: 0;
+        padding-bottom: 50vh;
+      }
+      body.pdf-open-split #pdf-drawer {
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 48vh !important;
+        border-left: none !important;
+        border-top: 2px solid #475569 !important;
+      }
+    }
+    @media (min-width: 1025px) {
+      #pdf-drawer {
+        width: 45vw;
+        max-width: 45vw;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-100/90 text-slate-900 min-h-screen selection:bg-indigo-100 selection:text-indigo-900">
@@ -180,7 +209,7 @@
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div class="flex items-center gap-2">
               <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-xs font-extrabold" id="q-number-badge">Q.1</span>
-              <button type="button" id="btn-q-open-pdf" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold">View in PDF</button>
+              <button type="button" id="btn-q-open-pdf" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold" title="Open exact same question in PDF side-by-side">View in PDF</button>
             </div>
             <span class="text-xs font-semibold text-slate-500" id="q-tag-badge"></span>
           </div>
@@ -503,26 +532,26 @@
     </div>
   </aside>
 
-  <!-- ==================== 7. FULL PDF VIEWER DRAWER ==================== -->
-  <aside id="pdf-drawer" class="hidden fixed inset-y-0 right-0 z-[65] w-full max-w-3xl bg-slate-900 text-slate-100 border-l border-slate-700 shadow-2xl flex flex-col">
+  <!-- ==================== 7. SPLIT-SCREEN PDF VIEWER DRAWER ==================== -->
+  <aside id="pdf-drawer" class="hidden fixed inset-y-0 right-0 z-[65] w-full bg-slate-900 text-slate-100 border-l-2 border-slate-700 shadow-2xl flex flex-col">
     <div class="px-4 py-3 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2 bg-slate-950">
       <div class="flex items-center gap-2 min-w-0">
         <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold">PDF</span>
         <span id="pdf-drawer-title" class="text-xs sm:text-sm font-extrabold truncate">Test PDF Viewer</span>
         <span id="pdf-match-badge" class="hidden px-2 py-0.5 rounded bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold"></span>
       </div>
-      <div class="flex items-center gap-2">
-        <button type="button" id="btn-pdf-prev-page" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">←</button>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="btn-pdf-prev-page" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">←</button>
         <span class="text-xs font-mono">
-          Page <input id="pdf-page-input" type="number" min="1" value="1" class="w-12 px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-center text-xs font-bold" /> / <span id="pdf-page-count">0</span>
+          P <input id="pdf-page-input" type="number" min="1" value="1" class="w-11 px-1 py-0.5 rounded bg-slate-800 border border-slate-600 text-center text-xs font-bold" />/<span id="pdf-page-count">0</span>
         </span>
-        <button type="button" id="btn-pdf-next-page" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">→</button>
-        <button type="button" id="btn-pdf-zoom-out" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">−</button>
-        <button type="button" id="btn-pdf-zoom-in" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">+</button>
-        <button type="button" id="btn-hide-pdf" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Hide PDF</button>
+        <button type="button" id="btn-pdf-next-page" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">→</button>
+        <button type="button" id="btn-pdf-zoom-out" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">−</button>
+        <button type="button" id="btn-pdf-zoom-in" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">+</button>
+        <button type="button" id="btn-hide-pdf" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Hide</button>
       </div>
     </div>
-    <div id="pdf-scroll-container" class="flex-1 overflow-y-auto bg-slate-800 p-4 space-y-4">
+    <div id="pdf-scroll-container" class="flex-1 overflow-y-auto bg-slate-800 p-3 space-y-4">
       <div id="pdf-status-msg" class="text-center text-xs text-slate-300 py-8">Loading PDF...</div>
       <div id="pdf-pages-wrapper" class="flex flex-col items-center gap-4"></div>
     </div>
@@ -857,6 +886,7 @@
       [loginScreen, hubScreen, cbtScreen, resultScreen].forEach(s => { s.classList.add("hidden"); s.classList.remove("flex"); });
       el.classList.remove("hidden");
       if (el === hubScreen || el === cbtScreen) el.classList.add("flex");
+      if (el !== cbtScreen) closePdfDrawer();
     }
 
     function escapeHtml(s) {
@@ -1774,9 +1804,9 @@
     document.getElementById("palette-legend-toggle")?.addEventListener("change", (e) => { const cfg = loadPaletteCfg(); cfg.showLegend = e.target.checked; savePaletteCfg(cfg); applyPaletteCfg(); });
     document.getElementById("palette-compact-toggle")?.addEventListener("change", (e) => { const cfg = loadPaletteCfg(); cfg.compact = e.target.checked; savePaletteCfg(cfg); applyPaletteCfg(); });
 
-    // ==================== PDF STORAGE (IndexedDB) & SAME-QUESTION VIEWER ====================
+    // ==================== PDF STORAGE (IndexedDB) & SPLIT-SCREEN SAME-QUESTION VIEWER ====================
     if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = "[https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js](https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js)";
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
     const PDF_DB_NAME = "NEET_CBT_PDF_STORE_V1";
     const PDF_STORE_NAME = "pdfs";
@@ -1865,13 +1895,19 @@
     const pdfPageCountEl = document.getElementById("pdf-page-count");
     const pdfMatchBadge = document.getElementById("pdf-match-badge");
 
-    function renderNativePdfFallback(blob, reasonText) {
+    function closePdfDrawer() {
+      pdfRenderToken++;
+      pdfDrawer.classList.add("hidden");
+      document.body.classList.remove("pdf-open-split");
+    }
+
+    function renderNativePdfFallback(blob, reasonText, targetPage = 1) {
       cleanupPdfObjectUrl();
       currentPdfObjectUrl = URL.createObjectURL(blob);
       pdfPageCountEl.textContent = "?";
       pdfStatusMsg.classList.remove("hidden");
       pdfStatusMsg.textContent = reasonText || "Showing built-in PDF viewer.";
-      pdfPagesWrapper.innerHTML = `<div class="w-full h-[78vh] bg-slate-900 rounded-xl overflow-hidden border border-slate-700"><iframe src="${currentPdfObjectUrl}#page=1" class="w-full h-full" title="Test PDF"></iframe></div>`;
+      pdfPagesWrapper.innerHTML = `<div class="w-full h-[78vh] bg-slate-900 rounded-xl overflow-hidden border border-slate-700"><iframe src="${currentPdfObjectUrl}#page=${targetPage}" class="w-full h-full" title="Test PDF"></iframe></div>`;
     }
 
     async function getTestPdfSmart(testObj) {
@@ -1899,13 +1935,36 @@
 
     function findBestPageForQuestion(qObj, qIdx, totalQs) {
       if (!loadedPdfDoc) return 1;
-      if (qObj && Number(qObj.pdfPage) >= 1 && Number(qObj.pdfPage) <= loadedPdfDoc.numPages) return Number(qObj.pdfPage);
+      // 1. Exact page specified in JSON
+      if (qObj && Number(qObj.pdfPage) >= 1 && Number(qObj.pdfPage) <= loadedPdfDoc.numPages) {
+        return Number(qObj.pdfPage);
+      }
+      // 2. Match question number patterns like Q.12, Q12, 12., 12)
       const qNumMatch = String(qObj?.pdfQNo || "").match(/\d+/);
       const qNum = qNumMatch ? Number(qNumMatch[0]) : (qIdx + 1);
-      const patterns = [new RegExp(`\\bQ\\.?\\s*${qNum}\\b`, "i"), new RegExp(`(?:^|\\s)${qNum}\\s*[\\.)\\-]`, "i")];
+      const patterns = [
+        new RegExp(`\\bQ\\.?\\s*${qNum}\\b`, "i"),
+        new RegExp(`(?:^|\\s)${qNum}\\s*[\\.)\\-]\\s`, "i")
+      ];
       for (let i = 0; i < pdfPageTextCache.length; i++) {
         if (patterns.some(rx => rx.test(pdfPageTextCache[i]))) return i + 1;
       }
+      // 3. Fallback: match unique snippet from question text
+      const plainQ = String(qObj?.question || "").replace(/<[^>]+>/g, " ").replace(/[^a-zA-Z0-9\s]/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+      const words = plainQ.split(" ").filter(w => w.length > 4);
+      if (words.length >= 2) {
+        let bestP = -1, bestScore = 0;
+        for (let i = 0; i < pdfPageTextCache.length; i++) {
+          const pageLower = pdfPageTextCache[i].toLowerCase();
+          let score = 0;
+          for (const w of words.slice(0, 8)) {
+            if (pageLower.includes(w)) score++;
+          }
+          if (score > bestScore) { bestScore = score; bestP = i + 1; }
+        }
+        if (bestScore >= 2 && bestP > 0) return bestP;
+      }
+      // 4. Proportional fallback
       return Math.min(loadedPdfDoc.numPages, Math.max(1, Math.ceil(((qIdx + 1) / Math.max(1, totalQs)) * loadedPdfDoc.numPages)));
     }
 
@@ -1914,7 +1973,12 @@
       currentPdfPage = Math.min(loadedPdfDoc.numPages, Math.max(1, pageNum));
       pdfPageInput.value = String(currentPdfPage);
       const el = document.getElementById(`pdf-page-wrap-${currentPdfPage}`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        // Brief highlight border so user immediately spots the matched page
+        el.classList.add("ring-4", "ring-amber-400");
+        setTimeout(() => el.classList.remove("ring-4", "ring-amber-400"), 1800);
+      }
     }
 
     async function renderPdfPagesProgressive(doc, targetPage = 1, token = pdfRenderToken) {
@@ -1927,7 +1991,7 @@
         const viewport = page.getViewport({ scale: pdfScale });
         const wrap = document.createElement("div");
         wrap.id = `pdf-page-wrap-${p}`;
-        wrap.className = "bg-white rounded shadow-lg overflow-hidden relative";
+        wrap.className = "bg-white rounded shadow-lg overflow-hidden relative transition-all";
         wrap.innerHTML = `<div class="absolute top-1.5 right-2 px-2 py-0.5 rounded bg-slate-900/75 text-white text-[10px] font-bold">Page ${p}</div>`;
         const canvas = document.createElement("canvas");
         canvas.width = viewport.width; canvas.height = viewport.height; canvas.className = "block max-w-full h-auto";
@@ -1943,6 +2007,7 @@
       if (!activeTest) return;
       const token = ++pdfRenderToken;
       pdfDrawer.classList.remove("hidden");
+      document.body.classList.add("pdf-open-split");
       document.getElementById("pdf-drawer-title").textContent = `${activeTest.slot} • ${activeTest.chapterTitle}`;
       pdfMatchBadge.classList.add("hidden");
 
@@ -1963,7 +2028,7 @@
       if (loadedPdfTestId !== cacheKey) {
         pdfStatusMsg.classList.remove("hidden"); pdfStatusMsg.textContent = "Loading PDF pages...";
         pdfPagesWrapper.innerHTML = ""; pdfPageTextCache = []; cleanupPdfObjectUrl();
-        if (!window.pdfjsLib) { renderNativePdfFallback(rec.blob, "PDF.js load nahi hua — browser viewer open hai."); return; }
+        if (!window.pdfjsLib) { renderNativePdfFallback(rec.blob, "PDF.js load nahi hua — browser viewer open hai.", 1); return; }
 
         try {
           const buf = await rec.blob.arrayBuffer();
@@ -1984,7 +2049,7 @@
         } catch (err) {
           if (token !== pdfRenderToken) return;
           loadedPdfTestId = null; loadedPdfDoc = null; pdfPageTextCache = [];
-          renderNativePdfFallback(rec.blob, `PDF.js error (${err.message}) — fallback viewer active.`);
+          renderNativePdfFallback(rec.blob, `PDF.js error (${err.message}) — fallback viewer active.`, 1);
           return;
         }
       }
@@ -1999,13 +2064,13 @@
 
     document.getElementById("btn-cbt-pdf")?.addEventListener("click", openPdfForCurrentQuestion);
     document.getElementById("btn-q-open-pdf")?.addEventListener("click", openPdfForCurrentQuestion);
-    document.getElementById("btn-hide-pdf")?.addEventListener("click", () => { pdfRenderToken++; pdfDrawer.classList.add("hidden"); });
+    document.getElementById("btn-hide-pdf")?.addEventListener("click", closePdfDrawer);
     document.getElementById("btn-pdf-prev-page")?.addEventListener("click", () => scrollToPdfPage(currentPdfPage - 1));
     document.getElementById("btn-pdf-next-page")?.addEventListener("click", () => scrollToPdfPage(currentPdfPage + 1));
     pdfPageInput?.addEventListener("change", (e) => scrollToPdfPage(Number(e.target.value) || 1));
     document.getElementById("btn-pdf-zoom-in")?.addEventListener("click", async () => { if (!loadedPdfDoc) return; pdfScale = Math.min(2.5, pdfScale + 0.2); await renderPdfPagesProgressive(loadedPdfDoc, currentPdfPage, ++pdfRenderToken); });
     document.getElementById("btn-pdf-zoom-out")?.addEventListener("click", async () => { if (!loadedPdfDoc) return; pdfScale = Math.max(0.7, pdfScale - 0.2); await renderPdfPagesProgressive(loadedPdfDoc, currentPdfPage, ++pdfRenderToken); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pdfDrawer.classList.contains("hidden")) { pdfRenderToken++; pdfDrawer.classList.add("hidden"); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pdfDrawer.classList.contains("hidden")) closePdfDrawer(); });
 
     applyPaletteCfg();
     checkLoginPreview();
