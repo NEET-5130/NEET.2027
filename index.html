@@ -1,3 +1,144 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+NEET CBT JSON Backup
+NEET UG NCERT PCB CBT Hub + AI (Split-Screen PDF Viewer & Direct Question Jump) DESCRIPTION: This update upgrades the PDF viewing system inside
+PDF Download Issue
+Dilution Law Applicability
+NEET BAMS OBC Cutoff
+Missing Summary Document
+Missing Document Summary
+यूपी निःशुल्क बोरिंग योजना
+Hydrogen Ion Concentration
+आधार कार्ड दस्तावेज़
+APAAR ID Overview
+New Aadhar Card
+Perfume Bottle Identification
+जियो 4G अनलिमिटेड?
+PAN Card Signature Upload
+पीएम किसान किस्त
+PDF Split करना
+Solubility Product Calculation
+Ek Din Ka PM
+Calculating Equilibrium Constants
+Stock Market Holiday
+चीनी की मात्रा
+शाहरुख खान की मूवी
+Conversation with Gemini
+es pdf me modified kro ki question ke time jo pdf open hota hai vo questions ko hide na kre question ko jo show ho rha hai , aur screen jo question number ke bagal me jo pdf ka option hai us option ko touch krte hi directly same question number open ho pdf me screen pe
+
+Your modified HTML file is ready
+
+HTML icon
+oooooo_modified
+ HTML 
+oooooo.html mein ye do main updates kar diye gaye hain:
+
+Split-Screen PDF Viewer (Question hide nahi hoga): Jab aap View in PDF ya header wala PDF button dabate hain, to screen split-view mein open hoti hai—laptop/desktop par PDF right side (45%) mein open hogi aur aapka active question left side par poora visible rahega; mobile/tablet par PDF neeche wale half mein open hogi taaki upar ka question hide na ho.
+
+Exact Same Question Auto-Jump (PDF Worker Bug Fix + Better Matching):
+
+pdfjsLib.GlobalWorkerOptions.workerSrc mein pehle markdown brackets wala broken URL tha, jisko fix karke valid CDN link set kar diya gaya hai taaki PDF.js properly load ho sake.
+
+Question number ke bagal wale View in PDF button ko touch karte hi app sabse pehle pdfPage, phir question number (Q.12, 12., 12)), aur uske baad question ke text keywords se PDF scan karke directly usi question ke page par scroll karegi aur us page ko briefly amber border se highlight karegi.
+
+Auto-Close on Screen Switch: Hub ya Result screen par wapas jaane par PDF drawer aur split-screen margin automatically close ho jayega.
+
+
+oooooo.html
+es app ko kisi ko deta hoo ya gighub link deta do question nhi jata bacupt import krna pdta hai vo direct link open kre to question bh i dikhe
+
+Abhi aapke NEET_PCB_CBT_App_T1_to_T10.html app mein questions localStorage ya JSON backup slots (T1–T10) mein store hote hain, isliye jab aap GitHub Pages ka link bhejte hain to doosre bande ko empty app dikhta hai aur usse manually JSON import karna padta hai.
+
+Direct link open hote hi questions dikhane ke liye 3 practical tarike hain (sabse aasan se shuru):
+
+1. Sabse aasan: Ek "Preloaded / Shared" HTML copy banao (No backend)
+Aapke single-file HTML mein ek default data object/array add kar sakte hain (jaise DEFAULT_QUESTIONS ya SHARED_TEST_DATA).
+
+Kaise kaam karega: App load hote hi check karega ki kya localStorage mein questions hain; agar nahi (ya ?test=shared / default mode), to embedded questions automatically load kar dega.
+
+Fayda: Zero server cost, instant open, koi import nahi.
+
+Dhyan: Agar test bada (200+ questions + images) hai to HTML file heavy ho sakti hai.
+
+2. GitHub Repo mein questions/ ya tests/ JSON files rakho + URL parameter
+GitHub Pages par hi ek folder banao, jaise:
+
+tests/test1.json
+
+tests/test2.json
+
+Aur link aisa bhejo:
+https://<username>.github.io/<repo>/NEET_PCB_CBT_App_T1_to_T10.html?test=test1
+
+Kaise kaam karega: JS new URLSearchParams(location.search).get('test') padh kar fetch('./tests/test1.json') karega aur seedha CBT screen khol dega.
+
+Fayda: Main app file clean rehti hai, naye mock tests add karna aasan hota hai, alag-alag dosto ko alag-alag test link de sakte ho.
+
+3. Chhote tests ke liye URL Hash / Base64 (Sirf chhote sets ke liye)
+Agar sirf 5–20 text questions share karne hain to JSON ko compress/encode karke #data=... mein daal sakte hain. Par NEET ke full mocks ke liye Option 2 (GitHub JSON + ?test=) sabse reliable hai.
+
+Quick JS snippet (Option 2 ke liye)
+Aapke app ke init function mein ye logic daal sakte hain:
+
+JavaScript
+async function loadSharedTestIfRequested() {
+  const params = new URLSearchParams(window.location.search);
+  const testId = params.get('test');
+  if (!testId) return;
+
+  const safeId = testId.replace(/[^a-zA-Z0-9_-]/g, '');
+  const res = await fetch(`./tests/${safeId}.json`, { cache: 'no-store' });
+  if (!res.ok) return;
+
+  const payload = await res.json();
+  // Apne app ke state / localStorage slot (e.g. T1) mein set karo:
+  // loadQuestionsIntoApp(payload);
+}
+Ek zaroori baat (Privacy / Attempt data)
+Agar aap JSON mein sirf questions + options + answer key rakhte hain (aur apna personal attempt history nahi), to doosre log apna fresh test de sakenge bina aapke purane marks mix hue.
+
+Agar aap chaho to main aapke NEET_PCB_CBT_App_T1_to_T10.html ke structure ke hisaab se exact fetch('./tests/...') + fallback-to-localStorage patch likh doon—bas batana ki aapke JSON export ka format kaisa hai (ya file/snippet share kar dena).
+
+app me ye add kro ki questions ke sath pdf ka bhi bacupt le import aur exaport me
+
+Your updated HTML file is ready
+
+HTML icon
+oooooo_modified_pdf_backup
+ HTML 
+Aapke app mein Export Backup aur Import Backup ke saath ab IndexedDB (NEET_CBT_PDF_STORE_V1) mein attached PDFs bhi base64 ke roop mein export/import honge.
+
+Kya add kiya gaya hai
+Export Backup (btn-export-data): users, customTests, aur wrongBank ke saath-saath pdfs object bhi JSON mein save hota hai (neet_pcb_cbt_backup_with_pdfs_YYYY-MM-DD.json), aur kitne PDFs export hue iska notice dikhta hai.
+
+Import Backup (import-json-input): JSON import karte waqt data.pdfs ke har testId ka PDF wapas IndexedDB mein restore hota hai, cached PDF viewer state reset hota hai, aur kitne PDFs restore hue uska notice aata hai.
+
+Backward compatible: Purane JSON backups (jinmein pdfs nahi hai) bhi bina kisi error ke import ho jayenge.
+
+Note
+Agar aapke paas bahut bade PDFs (e.g. 50–100+ MB) hain to single JSON backup file ka size kaafi bada ho sakta hai aur browser memory par load aa sakta hai; chhote-medium test PDFs ke liye ye smoothly kaam karega.
+
+
+Limit reached. Resets 5:10 PM
+Limit reached · Resets 5:10 PM
+See usage
+Upgrade
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1592,17 +1733,104 @@
     document.getElementById("btn-logout").addEventListener("click", logout);
     document.getElementById("btn-switch-user").addEventListener("click", logout);
 
-    document.getElementById("btn-export-data").addEventListener("click", () => {
-      const payload = { users: loadAllUsersDB(), customTests: loadCustomTests(), wrongBank: loadWrongBankAll() };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `neet_pcb_cbt_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+
+    async function getAllTestPdfs() {
+      const db = await openPdfDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PDF_STORE_NAME, "readonly");
+        const store = tx.objectStore(PDF_STORE_NAME);
+        const result = {};
+        if (store.getAllKeys && store.getAll) {
+          const keysReq = store.getAllKeys();
+          const valsReq = store.getAll();
+          tx.oncomplete = () => {
+            const keys = keysReq.result || [];
+            const vals = valsReq.result || [];
+            keys.forEach((k, i) => { result[String(k)] = vals[i]; });
+            resolve(result);
+          };
+          tx.onerror = () => reject(tx.error);
+        } else {
+          const req = store.openCursor();
+          req.onsuccess = (e) => {
+            const cur = e.target.result;
+            if (cur) { result[String(cur.key)] = cur.value; cur.continue(); }
+            else resolve(result);
+          };
+          req.onerror = () => reject(req.error);
+        }
+      });
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          const comma = res.indexOf(",");
+          resolve(comma >= 0 ? res.slice(comma + 1) : res);
+        };
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function base64ToBlob(b64, mime = "application/pdf") {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mime || "application/pdf" });
+    }
+
+    document.getElementById("btn-export-data").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-export-data");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Exporting...";
+      try {
+        const pdfRecords = await getAllTestPdfs().catch(() => ({}));
+        const pdfsExport = {};
+        let pdfCount = 0;
+        for (const [testId, rec] of Object.entries(pdfRecords || {})) {
+          if (rec && rec.blob) {
+            pdfsExport[testId] = {
+              name: rec.name || `${testId}.pdf`,
+              mime: rec.blob.type || "application/pdf",
+              updatedAt: rec.updatedAt || Date.now(),
+              base64: await blobToBase64(rec.blob)
+            };
+            pdfCount++;
+          }
+        }
+        const payload = {
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          users: loadAllUsersDB(),
+          customTests: loadCustomTests(),
+          wrongBank: loadWrongBankAll(),
+          pdfs: pdfsExport
+        };
+        const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `neet_pcb_cbt_backup_with_pdfs_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showNotice(`Backup exported with ${pdfCount} PDF(s) attached!`, "Export Complete");
+      } catch (err) {
+        showNotice("Export error: " + err.message, "Export Failed");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
     });
 
     document.getElementById("import-json-input").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const data = JSON.parse(reader.result);
           if (data.customTests && typeof data.customTests === "object") saveCustomTests({ ...loadCustomTests(), ...data.customTests });
@@ -1629,7 +1857,19 @@
             });
             saveAllUsersDB(db);
           }
-          showNotice("Backup imported successfully!", "Import Complete");
+          let importedPdfs = 0;
+          if (data.pdfs && typeof data.pdfs === "object") {
+            for (const [testId, pdfObj] of Object.entries(data.pdfs)) {
+              if (!pdfObj || !pdfObj.base64) continue;
+              const pdfBlob = base64ToBlob(pdfObj.base64, pdfObj.mime || "application/pdf");
+              await saveTestPdf(testId, pdfBlob, pdfObj.name || `${testId}.pdf`);
+              if (loadedPdfTestId && loadedPdfTestId.startsWith(testId)) {
+                loadedPdfTestId = null; loadedPdfDoc = null; pdfPageTextCache = []; cleanupPdfObjectUrl();
+              }
+              importedPdfs++;
+            }
+          }
+          showNotice(`Backup imported successfully! (${importedPdfs} PDF(s) restored)`, "Import Complete");
           if (currentUser) openHub(); else checkLoginPreview();
         } catch (err) { showNotice("Import error: " + err.message, "Import Failed"); }
         e.target.value = "";
@@ -2077,3 +2317,5 @@
   </script>
 </body>
 </html>
+oooooo_modified_pdf_backup.html
+Displaying oooooo_modified_pdf_backup.html.
