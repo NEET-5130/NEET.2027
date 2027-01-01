@@ -99,6 +99,16 @@
           <input id="student-phone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number"
             class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm font-mono transition" />
         </div>
+        <div class="rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2">
+          <div class="text-xs font-extrabold text-indigo-900">Phone verification (OTP)</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-send-otp" class="flex-1 py-2.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Send OTP</button>
+            <input id="student-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP" class="min-w-0 w-28 px-3 py-2 rounded-lg border border-indigo-200 text-sm font-mono" />
+            <button type="button" id="btn-verify-otp" class="flex-1 py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Verify</button>
+          </div>
+          <div id="phone-verified-status" class="text-[11px] text-slate-600">OTP verify करने के बाद ही लॉगिन होगा।</div>
+          <div id="phone-recaptcha"></div>
+        </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label id="password-label" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Create Password / Password</label>
@@ -173,6 +183,7 @@
             Side by Side ↔
           </button>
           <button id="btn-open-add-test" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">+ Add / Paste Test JSON</button>
+          <button type="button" id="btn-copy-admin-uid" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold transition">Admin UID</button>
           <button id="btn-hub-all-analytics" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">Analytics</button>
           <button id="btn-export-data" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Export Backup</button>
           <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
@@ -654,8 +665,8 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const firebaseConfig = {
@@ -674,13 +685,25 @@
     const db = getFirestore(app);
     const storage = getStorage(app);
 
-    let authReadyPromise = null;
-    function ensureFirebaseAuth() {
-      if (auth.currentUser) return Promise.resolve(auth.currentUser);
-      if (!authReadyPromise) {
-        authReadyPromise = signInAnonymously(auth).then(c => c.user).catch(err => { authReadyPromise = null; throw err; });
-      }
+    let authReadyPromise = null, phoneConfirmation = null, recaptchaVerifier = null;
+    async function ensureFirebaseAuth() {
+      if (auth.currentUser) return auth.currentUser;
+      if (!authReadyPromise) authReadyPromise = setPersistence(auth, browserLocalPersistence).then(() => signInAnonymously(auth)).then(c => c.user).catch(err => { authReadyPromise = null; throw err; });
       return authReadyPromise;
+    }
+    async function sendPhoneOtp(phone10) {
+      const phone = `+91${String(phone10 || "").replace(/\D/g, "")}`;
+      if (!/^\+91[6-9]\d{9}$/.test(phone)) throw new Error("Valid Indian mobile number required.");
+      await setPersistence(auth, browserLocalPersistence);
+      if (!recaptchaVerifier) recaptchaVerifier = new RecaptchaVerifier(auth, "phone-recaptcha", { size: "normal" });
+      phoneConfirmation = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+      return true;
+    }
+    async function verifyPhoneOtp(code) {
+      if (!phoneConfirmation) throw new Error("First request an OTP.");
+      const credential = await phoneConfirmation.confirm(String(code || "").trim());
+      phoneConfirmation = null; authReadyPromise = Promise.resolve(credential.user);
+      return { uid: credential.user.uid, phoneNumber: credential.user.phoneNumber };
     }
 
     function setCloudBadge(text, tone = "idle") {
@@ -713,6 +736,7 @@
       } catch (err) {
         console.warn("Firebase push failed:", err);
         setCloudBadge("Offline / Local", "err");
+        throw err;
       }
     }
 
@@ -732,7 +756,66 @@
       await deleteObject(ref(storage, `users/${phone}/pdfs/${testId}.pdf`)).catch(() => {});
     }
 
-    window.FirebaseBridge = { app, auth, db, storage, ensureFirebaseAuth, pullUserCloud, pushUserCloud, uploadPdfCloud, deletePdfCloud, setCloudBadge };
+    // Shared test distribution: every student's app reads the same published_tests collection.
+    async function publishTest(testId, testData, publisherPhone) {
+      if (!testId || !testId.length || !testData || !Array.isArray(testData.questions) || testData.questions.length === 0) {
+        throw new Error("Test ID and at least one question are required.");
+      }
+      if (JSON.stringify(testData.questions).length > 850000) {
+        throw new Error("This test is too large for one Firestore document. Split it into smaller tests.");
+      }
+      await ensureFirebaseAuth();
+      await setDoc(doc(db, "published_tests", String(testId)), {
+        testId: String(testId),
+        title: String(testData.title || testId),
+        durationMinutes: Number(testData.durationMinutes) || 45,
+        questions: testData.questions,
+        publisherPhone: String(publisherPhone || ""),
+        published: true,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      return true;
+    }
+
+    async function getFirebaseUid() {
+      const user = await ensureFirebaseAuth();
+      return user.uid;
+    }
+
+    function subscribePublishedTests(onTests, onError) {
+      let stopped = false;
+      let unsubscribe = null;
+      ensureFirebaseAuth().then(() => {
+        if (stopped) return;
+        unsubscribe = onSnapshot(collection(db, "published_tests"), (snapshot) => {
+          const tests = {};
+          snapshot.forEach((item) => {
+            const data = item.data();
+            if (data && data.published === true && Array.isArray(data.questions)) {
+              tests[data.testId || item.id] = {
+                title: data.title || item.id,
+                durationMinutes: Number(data.durationMinutes) || 45,
+                questions: data.questions,
+                published: true
+              };
+            }
+          });
+          onTests(tests);
+          setCloudBadge("Shared tests synced ✓", "ok");
+        }, (err) => {
+          console.warn("Published tests listener failed:", err);
+          setCloudBadge("Test sync error", "err");
+          if (onError) onError(err);
+        });
+      }).catch((err) => {
+        console.warn("Published tests auth failed:", err);
+        setCloudBadge("Offline / Local", "err");
+        if (onError) onError(err);
+      });
+      return () => { stopped = true; if (unsubscribe) unsubscribe(); };
+    }
+
+    window.FirebaseBridge = { app, auth, db, storage, ensureFirebaseAuth, sendPhoneOtp, verifyPhoneOtp, getFirebaseUid, pullUserCloud, pushUserCloud, uploadPdfCloud, deletePdfCloud, publishTest, subscribePublishedTests, setCloudBadge };
     onAuthStateChanged(auth, (u) => { if (u) setCloudBadge("Cloud Ready", "ok"); });
     ensureFirebaseAuth().catch(() => setCloudBadge("Offline / Local", "err"));
   </script>
@@ -867,7 +950,7 @@
     function loadCustomTests() {
       try { const p = JSON.parse(localStorage.getItem(CUSTOM_TESTS_KEY) || "{}"); return p && typeof p === "object" ? p : {}; } catch { return {}; }
     }
-    function saveCustomTests(map) { localStorage.setItem(CUSTOM_TESTS_KEY, JSON.stringify(map)); }
+    function saveCustomTests(map) { localStorage.setItem(CUSTOM_TESTS_KEY, JSON.stringify(map)); scheduleCloudSync(); }
     function slotTestId(chapKey, slot) { return `${chapKey}__${slot}`; }
 
     function getAllTestsList() {
@@ -914,6 +997,7 @@
       const bank = loadWrongBankAll();
       bank[phone] = folders;
       saveWrongBankAll(bank);
+      if (currentUser?.phone === phone) scheduleCloudSync();
     }
     function inferPcbSubject(q, t) {
       const raw = `${q?.subject || ""} ${t?.subject || ""} ${t?.chapterTitle || ""} ${t?.className || ""}`.toLowerCase();
@@ -1002,7 +1086,7 @@
     function loadAllUsersDB() {
       try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY_ALL) || "{}"); return p && typeof p === "object" ? p : {}; } catch { return {}; }
     }
-    function saveAllUsersDB(db) { localStorage.setItem(STORAGE_KEY_ALL, JSON.stringify(db)); }
+    function saveAllUsersDB(db) { localStorage.setItem(STORAGE_KEY_ALL, JSON.stringify(db)); if (currentUser) scheduleCloudSync(); }
     function ensureUserRecord(db, phone, name, password) {
       if (!db[phone]) db[phone] = { name: name || phone || "Student", password: password || "", attempts: [], activeSession: null };
       else {
@@ -1051,6 +1135,16 @@
 
     // ==================== APP STATE ====================
     let currentUser = null;
+    let stopPublishedTestsSync = null;
+    document.getElementById("btn-copy-admin-uid")?.addEventListener("click", async () => {
+      try {
+        const uid = await window.FirebaseBridge.getFirebaseUid();
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(uid);
+        showNotice("इस Firebase UID को कॉपी करें और Firestore Rules में ADMIN_UID की जगह डालें:\\n\\n" + uid, "Admin Device UID");
+      } catch (err) {
+        showNotice("Firebase UID नहीं मिल पाया: " + (err.message || err), "Firebase Error");
+      }
+    });
     let topHubTab = "Test"; // "Test" | "DPP" | "Calendar"
     let testSubTab = "Topic Wise Test";
     let activeClass = "Class 11";
@@ -1174,6 +1268,7 @@
       const store = loadCalendarStore();
       store[phone] = map;
       saveCalendarStore(store);
+      if (currentUser?.phone === phone) scheduleCloudSync();
     }
 
     function createDefaultDayEntry(dateKey) {
@@ -1766,6 +1861,26 @@
     const forgotResetBox = document.getElementById("forgot-reset-box");
     const loginErrorMsg = document.getElementById("login-error-msg");
     const loginSubmitBtn = document.getElementById("btn-login-submit");
+    let verifiedPhoneForLogin = "";
+    document.getElementById("btn-send-otp").addEventListener("click", async () => {
+      const phone = phoneInput.value.trim();
+      if (!/^[6-9]\d{9}$/.test(phone)) { showLoginError("Valid 10-digit Indian mobile number डालें।"); return; }
+      try {
+        document.getElementById("phone-verified-status").textContent = "OTP भेजा जा रहा है…";
+        await window.FirebaseBridge.sendPhoneOtp(phone); verifiedPhoneForLogin = "";
+        document.getElementById("phone-verified-status").textContent = "+91 " + phone + " पर OTP भेज दिया गया है।"; showLoginError("");
+      } catch (err) { console.error(err); showLoginError(err.message || "OTP भेजने में समस्या हुई।"); }
+    });
+    document.getElementById("btn-verify-otp").addEventListener("click", async () => {
+      const phone = phoneInput.value.trim(), code = document.getElementById("student-otp").value.trim();
+      if (!/^[6-9]\d{9}$/.test(phone) || !/^\d{6}$/.test(code)) { showLoginError("फोन नंबर और 6 अंकों का OTP जाँचें।"); return; }
+      try {
+        const result = await window.FirebaseBridge.verifyPhoneOtp(code);
+        if (result.phoneNumber !== "+91" + phone) throw new Error("Verified phone number does not match.");
+        verifiedPhoneForLogin = phone; document.getElementById("phone-verified-status").textContent = "✓ Phone verified: +91 " + phone; showLoginError("");
+      } catch (err) { verifiedPhoneForLogin = ""; showLoginError(err.message || "OTP गलत या expire हो गया है।"); }
+    });
+    phoneInput.addEventListener("input", () => { if (verifiedPhoneForLogin && verifiedPhoneForLogin !== phoneInput.value.trim()) { verifiedPhoneForLogin = ""; document.getElementById("phone-verified-status").textContent = "नए नंबर के लिए OTP दोबारा verify करें।"; } });
 
     function showLoginError(msg) {
       if (!msg) { loginErrorMsg.classList.add("hidden"); loginErrorMsg.textContent = ""; return; }
@@ -1882,11 +1997,20 @@
       }
     }
 
+    let cloudSyncTimer = null;
+    function scheduleCloudSync() {
+      if (!currentUser || !window.FirebaseBridge) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => syncCurrentUserToFirebase().catch(err => { console.warn("Automatic cloud sync failed", err); window.FirebaseBridge?.setCloudBadge("Save failed", "err"); }), 700);
+    }
+
     async function syncCurrentUserToFirebase(extra = {}) {
       if (!currentUser || !window.FirebaseBridge) return;
       const phone = currentUser.phone;
       const db = loadAllUsersDB();
-      const userRecord = db[phone] || { name: currentUser.name, attempts: [], activeSession: null };
+      const sourceRecord = db[phone] || { name: currentUser.name, attempts: [], activeSession: null };
+      // Never upload the legacy local password field to Firestore.
+      const { password: _localOnlyPassword, ...userRecord } = sourceRecord;
       await window.FirebaseBridge.pushUserCloud(phone, {
         name: currentUser.name,
         userRecord,
@@ -1902,6 +2026,7 @@
       const phone = phoneInput.value.trim();
       const pass = passwordInput.value;
       if (!/^\d{10}$/.test(phone)) { showLoginError("Enter a valid 10-digit phone number."); return; }
+      if (verifiedPhoneForLogin !== phone || !window.FirebaseBridge?.auth?.currentUser?.phoneNumber) { showLoginError("पहले Send OTP दबाकर अपने फोन नंबर को Verify करें।"); return; }
       if (!pass || pass.length < 4) { showLoginError("Password must be at least 4 characters."); return; }
       const db = loadAllUsersDB();
       const existing = db[phone];
@@ -1922,6 +2047,23 @@
       openHub();
       if (window.FirebaseBridge) {
         try {
+          if (stopPublishedTestsSync) stopPublishedTestsSync();
+          stopPublishedTestsSync = window.FirebaseBridge.subscribePublishedTests((remoteTests) => {
+            const localTests = loadCustomTests();
+            let changed = false;
+            Object.entries(remoteTests || {}).forEach(([testId, testData]) => {
+              const old = localTests[testId];
+              const remoteStamp = testData.updatedAt || 0;
+              if (!old || old.published !== true || JSON.stringify(old) !== JSON.stringify(testData)) {
+                localTests[testId] = { ...(old || {}), ...testData, published: true };
+                changed = true;
+              }
+            });
+            if (changed) {
+              saveCustomTests(localTests);
+              if (currentUser && currentUser.phone === phone) openHub();
+            }
+          }, (err) => console.warn("Shared test sync unavailable:", err));
           const cloudData = await window.FirebaseBridge.pullUserCloud(phone);
           if (cloudData) { mergeCloudDataIntoLocal(phone, cloudData); openHub(); }
           await syncCurrentUserToFirebase();
@@ -2009,6 +2151,18 @@
         questions: qs
       };
       saveCustomTests(custom);
+      let sharedPublished = false;
+      if (currentUser && window.FirebaseBridge) {
+        try {
+          await window.FirebaseBridge.publishTest(id, custom[id], currentUser.phone);
+          custom[id].published = true;
+          saveCustomTests(custom);
+          sharedPublished = true;
+        } catch (err) {
+          console.warn("Shared test publish failed:", err);
+          showNotice("Test आपके फोन में सेव हो गया है, लेकिन सभी विद्यार्थियों तक Publish नहीं हुआ। Firebase Firestore Rules में published_tests के read/write access की अनुमति जरूरी है।", "Cloud Publish Failed");
+        }
+      }
       if (pendingModalPdfFile) {
         await saveTestPdf(id, pendingModalPdfFile, pendingModalPdfFile.name).catch(() => {});
         if (currentUser && window.FirebaseBridge) {
@@ -2018,7 +2172,10 @@
       }
       if (currentUser) syncCurrentUserToFirebase();
       modal.classList.add("hidden");
-      showNotice(`Saved ${qs.length} question(s) into ${mSlot.value}!`, "Saved");
+      showNotice(sharedPublished
+        ? `Saved and published ${qs.length} question(s) in ${mSlot.value}. All connected students will receive it automatically.`
+        : `Saved ${qs.length} question(s) into ${mSlot.value}. Cloud publishing needs Firebase Rules setup.`,
+        sharedPublished ? "Published to All Students" : "Saved Locally");
       if (currentUser) openHub();
     });
 
@@ -2251,7 +2408,7 @@
     document.getElementById("analytics-filter").addEventListener("change", e => openResultsScreen(null, e.target.value));
     document.getElementById("btn-hub-all-analytics").addEventListener("click", () => openResultsScreen(null, "ALL"));
     document.getElementById("btn-back-to-hub").addEventListener("click", openHub);
-    function logout() { clearInterval(timerInterval); currentUser = null; activeTest = null; showScreen(loginScreen); checkLoginPreview(); }
+    function logout() { clearInterval(timerInterval); if (stopPublishedTestsSync) { stopPublishedTestsSync(); stopPublishedTestsSync = null; } currentUser = null; activeTest = null; showScreen(loginScreen); checkLoginPreview(); }
     document.getElementById("btn-logout").addEventListener("click", logout);
     document.getElementById("btn-switch-user").addEventListener("click", logout);
 
