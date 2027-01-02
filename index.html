@@ -424,6 +424,7 @@
             Side by Side ↔
           </button>
           <button id="btn-open-add-test" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">+ Add / Paste Test JSON</button>
+          <button type="button" id="btn-open-premium-studio" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 text-white text-xs font-extrabold shadow-lg shadow-violet-500/20 transition">✦ Premium Studio</button>
           <button id="btn-hub-all-analytics" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">Analytics</button>
           <button id="btn-export-data" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Export Backup</button>
           <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
@@ -1026,6 +1027,78 @@
     ensureFirebaseAuth().catch(() => setCloudBadge("Offline / Local", "err"));
   </script>
 
+
+
+  <!-- ==================== PREMIUM STUDY STUDIO ==================== -->
+  <section id="premium-studio" class="hidden fixed inset-0 z-[90] overflow-y-auto bg-slate-950/75 backdrop-blur-md p-3 sm:p-6">
+    <div class="premium-shell mx-auto my-2 max-w-6xl overflow-hidden rounded-[2rem] border border-violet-300/20 bg-[#0b1224] text-white shadow-2xl">
+      <div class="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-indigo-950 via-slate-900 to-cyan-950 px-5 py-6 sm:px-8">
+        <div class="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-violet-500/15 blur-3xl"></div>
+        <div class="relative flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-[10px] font-black uppercase tracking-[.22em] text-cyan-200">✦ NEET performance suite</div>
+            <h2 class="text-2xl font-black tracking-tight sm:text-3xl">Premium Study Studio</h2>
+            <p class="mt-1 max-w-xl text-sm text-slate-300">Apni preparation ko track karo, daily target set karo aur next best step choose karo.</p>
+          </div>
+          <button id="btn-close-premium-studio" class="rounded-xl border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold hover:bg-white/15">Close ✕</button>
+        </div>
+        <div class="relative mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div class="premium-stat"><span>Total attempts</span><strong id="premium-attempts">0</strong><small>Saved test attempts</small></div>
+          <div class="premium-stat"><span>Average accuracy</span><strong id="premium-accuracy">—</strong><small>Across available attempts</small></div>
+          <div class="premium-stat"><span>Best accuracy</span><strong id="premium-best">—</strong><small>Your personal best</small></div>
+          <div class="premium-stat"><span>Study streak</span><strong id="premium-streak">0 days</strong><small>Based on attempt dates</small></div>
+        </div>
+      </div>
+
+      <div class="grid gap-4 p-4 sm:p-6 lg:grid-cols-[1.15fr_.85fr]">
+        <div class="space-y-4">
+          <article class="premium-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div><p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Daily mission</p><h3 class="mt-1 text-lg font-extrabold">Aaj ka study target</h3></div>
+              <span id="premium-goal-percent" class="rounded-full bg-cyan-300/10 px-3 py-1 text-sm font-black text-cyan-200">0%</span>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <label class="text-xs font-semibold text-slate-300">Target questions
+                <input id="premium-goal-target" type="number" min="1" max="500" value="90" class="premium-input mt-1 w-full">
+              </label>
+              <label class="text-xs font-semibold text-slate-300">Questions completed today
+                <input id="premium-goal-done" type="number" min="0" max="500" value="0" class="premium-input mt-1 w-full">
+              </label>
+            </div>
+            <div class="mt-4 h-3 overflow-hidden rounded-full bg-slate-700/70"><div id="premium-goal-bar" class="h-full rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-300 transition-all" style="width:0%"></div></div>
+            <p id="premium-goal-message" class="mt-2 text-xs text-slate-400">Set a realistic target and keep moving.</p>
+            <button id="premium-goal-save" class="mt-4 rounded-xl bg-cyan-300 px-4 py-2 text-xs font-black text-slate-950 hover:bg-cyan-200">Save today’s target</button>
+          </article>
+
+          <article class="premium-card">
+            <div class="flex items-center justify-between gap-2"><div><p class="text-xs font-bold uppercase tracking-widest text-violet-300">Performance feed</p><h3 class="mt-1 text-lg font-extrabold">Recent test attempts</h3></div><span class="text-xs text-slate-400">Latest first</span></div>
+            <div id="premium-recent-attempts" class="mt-3 space-y-2"><p class="text-sm text-slate-400">Attempt data will appear here.</p></div>
+          </article>
+        </div>
+
+        <div class="space-y-4">
+          <article class="premium-card">
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-300">Smart next step</p>
+            <h3 class="mt-1 text-lg font-extrabold">Your focus plan</h3>
+            <div id="premium-focus-plan" class="mt-3 space-y-3 text-sm text-slate-300">
+              <div class="rounded-xl border border-white/10 bg-white/[.04] p-3">Complete a test to unlock a performance-based focus suggestion.</div>
+            </div>
+          </article>
+          <article class="premium-card">
+            <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Quick actions</p>
+            <h3 class="mt-1 text-lg font-extrabold">Study faster</h3>
+            <div class="mt-3 grid gap-2">
+              <button id="premium-open-analytics" class="premium-action">▥ Open full analytics <span>→</span></button>
+              <button id="premium-open-bookmarks" class="premium-action">★ Revise bookmarked questions <span>→</span></button>
+              <button id="premium-open-question-bank" class="premium-action">⌕ Explore question bank <span>→</span></button>
+            </div>
+          </article>
+          <p class="px-1 text-[11px] leading-relaxed text-slate-500">Stats are calculated from attempts saved in this app. The daily mission is stored on this device for the current student profile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== MAIN APPLICATION LOGIC ==================== -->
   <script>
@@ -2297,7 +2370,272 @@
       #q-options > button > span:last-child { font-size: 12px !important; }
     }
 
-  </style></head><body><h1>NEET Study Report</h1><p>Student: ${escapeHtml(currentUser?.name||"Student")} • Generated: ${new Date().toLocaleString()}</p><p>Total attempts: ${attempts.length}</p><table><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>${rows||"<tr><td colspan='6'>No test attempts yet.</td></tr>"}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+  
+
+/* ===== NEET CBT Hub: complete visual & layout refinement ===== */
+:root{
+ --app-bg:#070b19;--app-panel:#101a31;--app-panel2:#131f3b;
+ --app-line:rgba(148,163,184,.19);--app-text:#eaf1ff;--app-muted:#9aa9c5;
+ --app-cyan:#22d3ee;--app-violet:#9b8cff;--app-green:#34d399;
+}
+html{scroll-behavior:smooth}
+body{
+ background:radial-gradient(ellipse at 8% 0%,rgba(79,70,229,.17),transparent 34rem),
+ radial-gradient(ellipse at 95% 10%,rgba(6,182,212,.12),transparent 30rem),#070b19!important;
+ color:var(--app-text)!important;
+}
+#login-screen{
+ background:radial-gradient(circle at 15% 15%,rgba(34,211,238,.18),transparent 25rem),
+ radial-gradient(circle at 90% 80%,rgba(168,85,247,.22),transparent 26rem),
+ linear-gradient(145deg,#050918,#101a38 60%,#102b3a)!important;
+}
+#login-screen>div{
+ border:1px solid rgba(129,140,248,.28)!important;border-radius:25px!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.48)!important;overflow:hidden;
+}
+#login-screen input,#login-screen button{border-radius:12px!important;min-height:46px}
+#hub-screen{background:transparent!important}
+#hub-screen>header{
+ background:linear-gradient(110deg,#0b1430,#171b45 60%,#06434b)!important;
+ border-bottom:1px solid rgba(34,211,238,.2)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.24)!important;
+}
+#hub-screen>header>div:nth-child(2){
+ background:rgba(5,12,29,.55)!important;border-color:rgba(148,163,184,.14)!important;
+}
+#hub-screen main{
+ width:min(100% - 30px,1450px)!important;margin-inline:auto!important;
+ padding-top:25px!important;padding-bottom:50px!important;
+}
+#neet-welcome-hero{
+ border:1px solid rgba(129,140,248,.26)!important;border-radius:25px!important;
+ background:radial-gradient(circle at 80% 15%,rgba(34,211,238,.16),transparent 18rem),
+ linear-gradient(120deg,#101a38,#29236b 62%,#07545a)!important;
+ box-shadow:0 18px 50px rgba(0,0,0,.24)!important;
+}
+#hub-screen main h1,#hub-screen main h2,#hub-screen main h3{color:#f1f5ff!important;letter-spacing:-.025em}
+#hub-screen main p{color:#b8c5df}
+#hub-screen main .slot-card,
+#hub-screen main [class*="rounded-2xl"][class*="bg-white"],
+#hub-screen main [class*="rounded-xl"][class*="bg-white"]{
+ background:linear-gradient(145deg,#111d37,#0d172d)!important;
+ color:#eaf1ff!important;border:1px solid var(--app-line)!important;
+ border-radius:18px!important;box-shadow:0 10px 30px rgba(0,0,0,.16)!important;
+}
+#hub-screen main .slot-card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.42)!important;box-shadow:0 16px 36px rgba(0,0,0,.28)!important}
+#hub-screen main button,#hub-screen header button{
+ border-radius:11px!important;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+#hub-screen main button:hover{filter:brightness(1.12)}
+#hub-screen main input,#hub-screen main select,#hub-screen main textarea,
+#feature-panel input,#feature-panel select,#feature-panel textarea{
+ background:#0b1530!important;color:#edf4ff!important;border:1px solid rgba(148,163,184,.28)!important;
+ border-radius:11px!important;
+}
+#hub-screen main input::placeholder,#hub-screen main textarea::placeholder{color:#7182a3!important}
+#hub-screen main input:focus,#hub-screen main select:focus,#hub-screen main textarea:focus{
+ outline:none!important;border-color:#22d3ee!important;box-shadow:0 0 0 3px rgba(34,211,238,.12)!important;
+}
+#feature-panel{backdrop-filter:blur(8px)}
+#feature-panel>div{
+ background:linear-gradient(145deg,#111d37,#0b1429)!important;color:#edf4ff!important;
+ border:1px solid rgba(129,140,248,.3)!important;border-radius:22px!important;
+ box-shadow:0 25px 80px rgba(0,0,0,.5)!important;
+}
+#feature-panel h2,#feature-panel h3{color:#f8fafc!important}
+#feature-panel p,#feature-panel label{color:#bdc9df}
+#feature-panel-content [class*="bg-white"]{background:#14213d!important;color:#edf4ff!important;border-color:var(--app-line)!important}
+#cbt-screen{background:#070b19!important;color:#edf4ff!important}
+#cbt-screen>header{
+ background:linear-gradient(105deg,#0b1430,#1c2050 65%,#06434b)!important;
+ border-bottom:1px solid rgba(34,211,238,.25)!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.28)!important;
+}
+#cbt-main-col,#palette-aside{
+ background:linear-gradient(145deg,#111d37,#0b1429)!important;color:#edf4ff!important;
+ border:1px solid rgba(129,140,248,.25)!important;border-radius:20px!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.2)!important;
+}
+#q-text{color:#f8fbff!important;line-height:1.65!important}
+#q-options>button{
+ background:#14213d!important;color:#edf4ff!important;border:1px solid rgba(129,140,248,.3)!important;
+ border-radius:13px!important;padding:12px!important;
+}
+#q-options>button:hover{background:#1b2b4d!important;border-color:#22d3ee!important}
+#question-palette{background:#091329!important;border:1px solid rgba(129,140,248,.2)!important}
+#question-palette button{border-radius:9px!important}
+#pdf-drawer{background:#0b1429!important;color:#edf4ff!important;border-color:rgba(34,211,238,.3)!important}
+#pdf-drawer h2,#pdf-drawer h3{color:#f8fafc!important}
+#pdf-drawer button{border-radius:9px!important}
+#hub-screen table,#feature-panel table{color:#e7efff!important}
+#hub-screen th,#feature-panel th{background:#172747!important;color:#dbeafe!important}
+#hub-screen td,#feature-panel td{border-color:rgba(148,163,184,.18)!important}
+#hub-screen main [class*="text-slate-500"],#hub-screen main [class*="text-gray-500"]{color:#9aabc8!important}
+#hub-screen main [class*="bg-slate-50"],#hub-screen main [class*="bg-gray-50"]{background:#0d1932!important}
+#hub-screen main [class*="border-slate-200"],#hub-screen main [class*="border-gray-200"]{border-color:rgba(148,163,184,.2)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid #22d3ee!important;outline-offset:3px!important;
+}
+@media(max-width:700px){
+ #hub-screen main{width:100%!important;padding:14px 11px 34px!important}
+ #hub-screen>header{position:sticky!important;top:0;z-index:50}
+ #hub-screen>header>div:first-child{gap:8px!important;flex-wrap:wrap}
+ #hub-screen>header>div:nth-child(2){overflow-x:auto!important;scrollbar-width:none}
+ #hub-screen>header>div:nth-child(2)::-webkit-scrollbar{display:none}
+ #neet-welcome-hero{padding:20px 16px!important;border-radius:19px!important;min-height:0!important}
+ #neet-welcome-hero h1{font-size:clamp(24px,7vw,34px)!important;line-height:1.12!important}
+ #hub-screen main .grid{gap:11px!important}
+ #hub-screen main .slot-card{padding:13px!important}
+ #feature-panel{padding:10px!important;align-items:flex-end!important}
+ #feature-panel>div{width:100%!important;max-height:91dvh!important;overflow-y:auto!important;border-radius:20px 20px 14px 14px!important}
+ #cbt-main-col{padding:12px!important}
+ #q-text{font-size:15px!important}
+ #q-options>button{padding:10px!important;min-height:44px!important}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+    /* Premium Study Studio */
+    .premium-shell { box-shadow: 0 30px 100px rgba(0,0,0,.55), 0 0 0 1px rgba(103,232,249,.06); }
+    .premium-stat { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.07); border-radius:1rem; padding:.9rem; backdrop-filter:blur(12px); min-width:0; }
+    .premium-stat span { display:block; color:#a5b4fc; font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.09em; }
+    .premium-stat strong { display:block; margin-top:.35rem; color:white; font-size:clamp(1.35rem,3vw,2rem); font-weight:900; letter-spacing:-.04em; }
+    .premium-stat small { display:block; margin-top:.15rem; color:#94a3b8; font-size:.65rem; }
+    .premium-card { border:1px solid rgba(148,163,184,.17); border-radius:1.35rem; background:linear-gradient(145deg,rgba(30,41,59,.88),rgba(15,23,42,.92)); padding:1.1rem; box-shadow:0 12px 35px rgba(0,0,0,.14); }
+    .premium-input { border:1px solid rgba(148,163,184,.3); border-radius:.75rem; background:#0b1326; color:white; padding:.65rem .75rem; outline:none; }
+    .premium-input:focus { border-color:#67e8f9; box-shadow:0 0 0 3px rgba(34,211,238,.12); }
+    .premium-action { display:flex; align-items:center; justify-content:space-between; gap:.7rem; width:100%; border:1px solid rgba(148,163,184,.17); border-radius:.85rem; background:rgba(255,255,255,.045); padding:.8rem .9rem; color:#e2e8f0; font-size:.8rem; font-weight:800; text-align:left; transition:.18s ease; }
+    .premium-action:hover { border-color:rgba(103,232,249,.45); background:rgba(34,211,238,.08); transform:translateY(-1px); }
+    .premium-attempt { display:flex; align-items:center; justify-content:space-between; gap:1rem; border:1px solid rgba(148,163,184,.12); border-radius:.85rem; background:rgba(2,6,23,.25); padding:.7rem .8rem; }
+    @media(max-width:480px) { #premium-studio { padding:.4rem; } .premium-card { padding:.9rem; border-radius:1rem; } .premium-stat { padding:.7rem; } }
+</style></head><body><h1>NEET Study Report</h1><p>Student: ${escapeHtml(currentUser?.name||"Student")} • Generated: ${new Date().toLocaleString()}</p><p>Total attempts: ${attempts.length}</p><table><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>${rows||"<tr><td colspan='6'>No test attempts yet.</td></tr>"}</tbody></table><script>window.onload=()=>window.print()<\/script>
+<style id="mobile-fullscreen-cbt-upgrade">
+@media (max-width: 700px) {
+  html, body { min-height:100%; }
+  body.mobile-cbt-active { overflow:hidden !important; }
+  body.mobile-cbt-active #cbt-screen {
+    height:100dvh !important; min-height:100dvh !important; max-height:100dvh !important;
+    overflow:hidden !important; display:flex !important; flex-direction:column !important;
+  }
+  body.mobile-cbt-active #cbt-screen > header {
+    position:relative !important; top:auto !important; flex:0 0 auto !important;
+    padding:6px 8px !important; z-index:40;
+  }
+  body.mobile-cbt-active #cbt-screen > header > div {
+    gap:5px !important; flex-wrap:nowrap !important;
+  }
+  body.mobile-cbt-active #cbt-screen #cbt-breadcrumb { font-size:9px !important; }
+  body.mobile-cbt-active #cbt-screen #cbt-test-title {
+    font-size:11px !important; line-height:1.15 !important; max-width:31vw;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  body.mobile-cbt-active #cbt-screen #timer-display {
+    padding:4px 7px !important; font-size:12px !important; white-space:nowrap;
+  }
+  body.mobile-cbt-active #cbt-screen #btn-toggle-layout-cbt,
+  body.mobile-cbt-active #cbt-screen #btn-cbt-pdf,
+  body.mobile-cbt-active #cbt-screen #btn-cbt-hub,
+  body.mobile-cbt-active #cbt-screen #btn-submit-test,
+  body.mobile-cbt-active #cbt-screen #btn-mobile-fullscreen {
+    padding:5px 7px !important; font-size:10px !important; white-space:nowrap;
+  }
+  body.mobile-cbt-active #cbt-screen .stackable-grid {
+    display:flex !important; flex:1 1 auto !important; min-height:0 !important;
+    height:auto !important; width:100% !important; max-width:none !important;
+    overflow:hidden !important; padding:6px !important; gap:0 !important;
+  }
+  body.mobile-cbt-active #cbt-main-col {
+    width:100% !important; min-width:0 !important; height:100% !important;
+    min-height:0 !important; max-height:100% !important; overflow:hidden !important;
+    padding:9px !important; border-radius:13px !important; gap:6px !important;
+    display:flex !important; flex-direction:column !important; justify-content:space-between !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:first-child {
+    min-height:0 !important; flex:1 1 auto !important; overflow:hidden !important;
+    display:flex !important; flex-direction:column !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:first-child > .flex:first-child {
+    flex:0 0 auto !important; padding-bottom:5px !important;
+  }
+  body.mobile-cbt-active #q-text {
+    margin-top:7px !important; font-size:clamp(12px, 3.45vw, 15px) !important;
+    line-height:1.28 !important; overflow:hidden !important; flex:0 1 auto !important;
+  }
+  body.mobile-cbt-active #btn-bookmark-current {
+    padding:4px 7px !important; font-size:10px !important;
+  }
+  body.mobile-cbt-active #q-diagram { margin-top:5px !important; max-height:16vh !important; overflow:hidden !important; }
+  body.mobile-cbt-active #q-diagram img { max-height:15vh !important; width:auto !important; max-width:100% !important; object-fit:contain !important; }
+  body.mobile-cbt-active #q-options {
+    margin-top:7px !important; display:grid !important; grid-template-columns:1fr !important;
+    gap:5px !important; min-height:0 !important; overflow:hidden !important;
+  }
+  body.mobile-cbt-active #q-options > * {
+    padding:7px 8px !important; margin:0 !important; border-radius:9px !important;
+    font-size:clamp(11px, 3.1vw, 13px) !important; line-height:1.22 !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:last-child {
+    flex:0 0 auto !important; padding-top:6px !important; gap:5px !important;
+    display:flex !important; flex-direction:column !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:last-child > div {
+    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:5px !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:last-child > div:last-child {
+    grid-template-columns:1fr 1fr !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:last-child button {
+    min-width:0 !important; padding:7px 4px !important; font-size:10px !important;
+    line-height:1.15 !important; border-radius:8px !important;
+  }
+  body.mobile-cbt-active #palette-aside { display:none !important; }
+  body.mobile-cbt-active #cbt-screen.cbt-question-flash #cbt-main-col { animation:cbtQuestionIn .18s ease-out; }
+  @keyframes cbtQuestionIn { from { opacity:.78; transform:translateX(5px); } to { opacity:1; transform:translateX(0); } }
+  body.mobile-cbt-active #q-text img,
+  body.mobile-cbt-active #q-options img { max-width:100% !important; max-height:12vh !important; object-fit:contain !important; }
+}
+</style>
+<script id="mobile-fullscreen-cbt-controller">
+(function(){
+  const screen = document.getElementById('cbt-screen');
+  if (!screen) return;
+  const headerTools = screen.querySelector('#timer-display')?.parentElement;
+  if (headerTools && !document.getElementById('btn-mobile-fullscreen')) {
+    const b = document.createElement('button');
+    b.type='button'; b.id='btn-mobile-fullscreen'; b.textContent='⛶ Full';
+    b.className='px-2 py-1 rounded-lg bg-cyan-600 text-white text-xs font-extrabold';
+    b.title='Enter or exit phone full-screen mode';
+    headerTools.insertBefore(b, document.getElementById('btn-cbt-hub'));
+    b.addEventListener('click', async()=>{
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
+        else await document.exitFullscreen?.();
+      } catch(e) { b.textContent='⛶ Full'; }
+    });
+    document.addEventListener('fullscreenchange',()=>{
+      b.textContent=document.fullscreenElement?'⛶ Exit':'⛶ Full';
+    });
+  }
+  function syncMode(){
+    const active = window.matchMedia('(max-width: 700px)').matches && !screen.classList.contains('hidden');
+    document.body.classList.toggle('mobile-cbt-active', active);
+  }
+  const observer = new MutationObserver(syncMode);
+  observer.observe(screen,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',syncMode);
+  syncMode();
+  ['btn-save-next','btn-prev','btn-next','btn-mark-review'].forEach(id=>{
+    document.getElementById(id)?.addEventListener('click',()=>{
+      screen.classList.remove('cbt-question-flash');
+      void screen.offsetWidth;
+      screen.classList.add('cbt-question-flash');
+      setTimeout(()=>screen.classList.remove('cbt-question-flash'),220);
+    });
+  });
+})();
+</script>
+
+</body></html>`);w.document.close();
     });
 
     applyLayoutMode();
@@ -3744,6 +4082,237 @@
     applyLayoutMode();
     applyPaletteCfg();
     checkLoginPreview();
+
+    // Premium Study Studio: derives insights from the app's existing saved attempts.
+    (() => {
+      const panel = document.getElementById("premium-studio");
+      const openBtn = document.getElementById("btn-open-premium-studio");
+      const closeBtn = document.getElementById("btn-close-premium-studio");
+      if (!panel || !openBtn || !closeBtn) return;
+
+      const byId = id => document.getElementById(id);
+      const safeText = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+      const profileKey = () => `neet-premium-goal-${currentUser?.phone || "guest"}`;
+      const todayKey = () => new Date().toISOString().slice(0,10);
+
+      function getAttempts() {
+        try {
+          const db = loadAllUsersDB();
+          const list = db?.[currentUser?.phone]?.attempts;
+          return Array.isArray(list) ? list : [];
+        } catch (_) { return []; }
+      }
+      function accuracyOf(a) {
+        const n = Number(a?.accuracy ?? a?.percentage ?? a?.scorePercent);
+        return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : null;
+      }
+      function dateOf(a) {
+        const raw = a?.submittedAt ?? a?.completedAt ?? a?.date ?? a?.timestamp ?? a?.createdAt;
+        if (!raw) return null;
+        const d = typeof raw === "number" ? new Date(raw) : new Date(raw);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+      function streakCount(attempts) {
+        const days = new Set(attempts.map(dateOf).filter(Boolean).map(d => {
+          const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+        }));
+        let cursor = new Date(); cursor.setHours(0,0,0,0);
+        const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+        if (!days.has(key(cursor))) cursor.setDate(cursor.getDate()-1);
+        let count = 0;
+        while (days.has(key(cursor)) && count < 365) { count++; cursor.setDate(cursor.getDate()-1); }
+        return count;
+      }
+      function loadGoal() {
+        try {
+          const all = JSON.parse(localStorage.getItem(profileKey()) || "{}");
+          return all?.[todayKey()] || { target:90, done:0 };
+        } catch (_) { return { target:90, done:0 }; }
+      }
+      function saveGoal(goal) {
+        let all = {};
+        try { all = JSON.parse(localStorage.getItem(profileKey()) || "{}") || {}; } catch (_) {}
+        all[todayKey()] = goal;
+        localStorage.setItem(profileKey(), JSON.stringify(all));
+      }
+      function renderGoal() {
+        const g = loadGoal(), target = Math.max(1, Number(g.target)||90), done = Math.max(0, Number(g.done)||0);
+        byId("premium-goal-target").value = target;
+        byId("premium-goal-done").value = done;
+        const pct = Math.min(100, Math.round(done/target*100));
+        byId("premium-goal-percent").textContent = `${pct}%`;
+        byId("premium-goal-bar").style.width = `${pct}%`;
+        byId("premium-goal-message").textContent = done >= target ? "Target complete! Great work — maintain the momentum." : `${Math.max(0,target-done)} questions left to complete today's target.`;
+      }
+      function render() {
+        const attempts = getAttempts();
+        const values = attempts.map(accuracyOf).filter(v => v !== null);
+        byId("premium-attempts").textContent = attempts.length;
+        byId("premium-accuracy").textContent = values.length ? `${Math.round(values.reduce((a,b)=>a+b,0)/values.length)}%` : "—";
+        byId("premium-best").textContent = values.length ? `${Math.round(Math.max(...values))}%` : "—";
+        byId("premium-streak").textContent = `${streakCount(attempts)} days`;
+        const recent = [...attempts].sort((a,b) => (dateOf(b)?.getTime()||0)-(dateOf(a)?.getTime()||0)).slice(0,5);
+        byId("premium-recent-attempts").innerHTML = recent.length ? recent.map(a => {
+          const name = a.testTitle || a.title || a.testName || a.chapterTitle || a.testId || "Practice attempt";
+          const acc = accuracyOf(a);
+          const d = dateOf(a);
+          return `<div class="premium-attempt"><div class="min-w-0"><div class="truncate text-xs font-bold text-slate-100">${safeText(name)}</div><div class="mt-1 text-[10px] text-slate-500">${d ? d.toLocaleDateString() : "Date unavailable"}</div></div><strong class="shrink-0 text-sm ${acc !== null && acc >= 70 ? "text-emerald-300" : "text-amber-300"}">${acc === null ? "—" : `${Math.round(acc)}%`}</strong></div>`;
+        }).join("") : '<p class="rounded-xl border border-white/10 bg-white/[.03] p-3 text-sm text-slate-400">Abhi koi saved attempt nahi mila. Ek practice test complete karo, phir yahan progress dikhegi.</p>';
+        const avg = values.length ? values.reduce((a,b)=>a+b,0)/values.length : null;
+        let advice = avg === null
+          ? ["Start here","Ek chapter-wise MCQ set ya DPP attempt karo. Aapka first result aane ke baad yeh panel performance insight dikhayega."]
+          : avg < 50
+            ? ["Accuracy first","Abhi speed badhane ke bajay NCERT revision + untimed practice par focus karo. Har wrong answer ka concept revise karo."]
+            : avg < 75
+              ? ["Build consistency","Mixed practice karo aur galat questions ko 24 hours ke andar dobara solve karo."]
+              : ["Exam temperament","Timed full-length tests do. Silly mistakes aur time distribution ko review karo."];
+        byId("premium-focus-plan").innerHTML = `<div class="rounded-xl border border-cyan-300/15 bg-cyan-300/[.06] p-3"><div class="text-xs font-black text-cyan-200">${advice[0]}</div><p class="mt-1 leading-relaxed">${advice[1]}</p></div><div class="rounded-xl border border-white/10 bg-white/[.035] p-3"><div class="text-xs font-black text-violet-200">Suggested routine</div><p class="mt-1 leading-relaxed">NCERT revision → 30–45 MCQs → error review → short recap.</p></div>`;
+        renderGoal();
+      }
+      function open() { render(); panel.classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+      function close() { panel.classList.add("hidden"); document.body.style.overflow = ""; }
+      openBtn.addEventListener("click", open);
+      closeBtn.addEventListener("click", close);
+      panel.addEventListener("click", e => { if (e.target === panel) close(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.classList.contains("hidden")) close(); });
+      byId("premium-goal-save").addEventListener("click", () => {
+        const target = Math.max(1, Math.min(500, Number(byId("premium-goal-target").value)||90));
+        const done = Math.max(0, Math.min(500, Number(byId("premium-goal-done").value)||0));
+        saveGoal({ target, done }); renderGoal();
+        if (typeof showNotice === "function") showNotice("Today's study target has been saved on this device.", "Daily target saved");
+      });
+      byId("premium-open-analytics").addEventListener("click", () => { close(); byId("btn-hub-all-analytics")?.click(); });
+      byId("premium-open-bookmarks").addEventListener("click", () => { close(); byId("btn-open-bookmarks")?.click(); });
+      byId("premium-open-question-bank").addEventListener("click", () => { close(); byId("btn-open-question-bank")?.click(); });
+    })();
+
   </script>
+
+<style id="mobile-fullscreen-cbt-upgrade">
+@media (max-width: 700px) {
+  html, body { min-height:100%; }
+  body.mobile-cbt-active { overflow:hidden !important; }
+  body.mobile-cbt-active #cbt-screen {
+    height:100dvh !important; min-height:100dvh !important; max-height:100dvh !important;
+    overflow:hidden !important; display:flex !important; flex-direction:column !important;
+  }
+  body.mobile-cbt-active #cbt-screen > header {
+    position:relative !important; top:auto !important; flex:0 0 auto !important;
+    padding:6px 8px !important; z-index:40;
+  }
+  body.mobile-cbt-active #cbt-screen > header > div {
+    gap:5px !important; flex-wrap:nowrap !important;
+  }
+  body.mobile-cbt-active #cbt-screen #cbt-breadcrumb { font-size:9px !important; }
+  body.mobile-cbt-active #cbt-screen #cbt-test-title {
+    font-size:11px !important; line-height:1.15 !important; max-width:31vw;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  body.mobile-cbt-active #cbt-screen #timer-display {
+    padding:4px 7px !important; font-size:12px !important; white-space:nowrap;
+  }
+  body.mobile-cbt-active #cbt-screen #btn-toggle-layout-cbt,
+  body.mobile-cbt-active #cbt-screen #btn-cbt-pdf,
+  body.mobile-cbt-active #cbt-screen #btn-cbt-hub,
+  body.mobile-cbt-active #cbt-screen #btn-submit-test,
+  body.mobile-cbt-active #cbt-screen #btn-mobile-fullscreen {
+    padding:5px 7px !important; font-size:10px !important; white-space:nowrap;
+  }
+  body.mobile-cbt-active #cbt-screen .stackable-grid {
+    display:flex !important; flex:1 1 auto !important; min-height:0 !important;
+    height:auto !important; width:100% !important; max-width:none !important;
+    overflow:hidden !important; padding:6px !important; gap:0 !important;
+  }
+  body.mobile-cbt-active #cbt-main-col {
+    width:100% !important; min-width:0 !important; height:100% !important;
+    min-height:0 !important; max-height:100% !important; overflow:hidden !important;
+    padding:9px !important; border-radius:13px !important; gap:6px !important;
+    display:flex !important; flex-direction:column !important; justify-content:space-between !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:first-child {
+    min-height:0 !important; flex:1 1 auto !important; overflow:hidden !important;
+    display:flex !important; flex-direction:column !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:first-child > .flex:first-child {
+    flex:0 0 auto !important; padding-bottom:5px !important;
+  }
+  body.mobile-cbt-active #q-text {
+    margin-top:7px !important; font-size:clamp(12px, 3.45vw, 15px) !important;
+    line-height:1.28 !important; overflow:hidden !important; flex:0 1 auto !important;
+  }
+  body.mobile-cbt-active #btn-bookmark-current {
+    padding:4px 7px !important; font-size:10px !important;
+  }
+  body.mobile-cbt-active #q-diagram { margin-top:5px !important; max-height:16vh !important; overflow:hidden !important; }
+  body.mobile-cbt-active #q-diagram img { max-height:15vh !important; width:auto !important; max-width:100% !important; object-fit:contain !important; }
+  body.mobile-cbt-active #q-options {
+    margin-top:7px !important; display:grid !important; grid-template-columns:1fr !important;
+    gap:5px !important; min-height:0 !important; overflow:hidden !important;
+  }
+  body.mobile-cbt-active #q-options > * {
+    padding:7px 8px !important; margin:0 !important; border-radius:9px !important;
+    font-size:clamp(11px, 3.1vw, 13px) !important; line-height:1.22 !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:last-child {
+    flex:0 0 auto !important; padding-top:6px !important; gap:5px !important;
+    display:flex !important; flex-direction:column !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:last-child > div {
+    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:5px !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:last-child > div:last-child {
+    grid-template-columns:1fr 1fr !important;
+  }
+  body.mobile-cbt-active #cbt-main-col > div:last-child button {
+    min-width:0 !important; padding:7px 4px !important; font-size:10px !important;
+    line-height:1.15 !important; border-radius:8px !important;
+  }
+  body.mobile-cbt-active #palette-aside { display:none !important; }
+  body.mobile-cbt-active #cbt-screen.cbt-question-flash #cbt-main-col { animation:cbtQuestionIn .18s ease-out; }
+  @keyframes cbtQuestionIn { from { opacity:.78; transform:translateX(5px); } to { opacity:1; transform:translateX(0); } }
+  body.mobile-cbt-active #q-text img,
+  body.mobile-cbt-active #q-options img { max-width:100% !important; max-height:12vh !important; object-fit:contain !important; }
+}
+</style>
+<script id="mobile-fullscreen-cbt-controller">
+(function(){
+  const screen = document.getElementById('cbt-screen');
+  if (!screen) return;
+  const headerTools = screen.querySelector('#timer-display')?.parentElement;
+  if (headerTools && !document.getElementById('btn-mobile-fullscreen')) {
+    const b = document.createElement('button');
+    b.type='button'; b.id='btn-mobile-fullscreen'; b.textContent='⛶ Full';
+    b.className='px-2 py-1 rounded-lg bg-cyan-600 text-white text-xs font-extrabold';
+    b.title='Enter or exit phone full-screen mode';
+    headerTools.insertBefore(b, document.getElementById('btn-cbt-hub'));
+    b.addEventListener('click', async()=>{
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
+        else await document.exitFullscreen?.();
+      } catch(e) { b.textContent='⛶ Full'; }
+    });
+    document.addEventListener('fullscreenchange',()=>{
+      b.textContent=document.fullscreenElement?'⛶ Exit':'⛶ Full';
+    });
+  }
+  function syncMode(){
+    const active = window.matchMedia('(max-width: 700px)').matches && !screen.classList.contains('hidden');
+    document.body.classList.toggle('mobile-cbt-active', active);
+  }
+  const observer = new MutationObserver(syncMode);
+  observer.observe(screen,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',syncMode);
+  syncMode();
+  ['btn-save-next','btn-prev','btn-next','btn-mark-review'].forEach(id=>{
+    document.getElementById(id)?.addEventListener('click',()=>{
+      screen.classList.remove('cbt-question-flash');
+      void screen.offsetWidth;
+      screen.classList.add('cbt-question-flash');
+      setTimeout(()=>screen.classList.remove('cbt-question-flash'),220);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
