@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEET UG NCERT PCB CBT Hub v4 — [Test], [DPP] &amp; Calendar (2027)</title>
+  <title>NEET UG NCERT PCB CBT Hub v7 — Expanded Study Tools (No OTP)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -76,6 +76,255 @@
     @media (min-width: 1025px) {
       #pdf-drawer { width: 45vw; max-width: 45vw; }
     }
+  
+    /* ===== NEET HUB v7 visual refresh: presentation-only overrides ===== */
+    :root {
+      color-scheme: light;
+      --hub-ink: #172554;
+      --hub-muted: #64748b;
+      --hub-line: #e2e8f0;
+      --hub-accent: #4f46e5;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(99,102,241,.10), transparent 32rem),
+        radial-gradient(ellipse at 95% 12%, rgba(16,185,129,.08), transparent 28rem),
+        #f5f7fc !important;
+      color: #172033;
+    }
+    #login-screen {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(99,102,241,.35), transparent 28rem),
+        radial-gradient(circle at 90% 85%, rgba(16,185,129,.20), transparent 25rem),
+        linear-gradient(135deg,#0b1228 0%,#172554 52%,#102b35 100%) !important;
+    }
+    #login-screen > div {
+      border: 1px solid rgba(255,255,255,.55) !important;
+      box-shadow: 0 28px 80px rgba(2,6,23,.35) !important;
+    }
+    #login-screen form { padding: clamp(1.2rem, 4vw, 2rem) !important; }
+    #login-screen input, #forgot-reset-box input {
+      min-height: 48px;
+      background: #fbfdff;
+      border-color: #d8e0ee !important;
+    }
+    #login-screen input:focus {
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(99,102,241,.13) !important;
+    }
+    button {
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    }
+    button:not(:disabled):hover { filter: brightness(1.035); }
+    button:not(:disabled):active { transform: translateY(1px) scale(.99); }
+    #hub-screen > header {
+      background: rgba(255,255,255,.92) !important;
+      border-bottom-color: #dce4f0 !important;
+      box-shadow: 0 8px 28px rgba(15,23,42,.055) !important;
+      backdrop-filter: blur(14px);
+    }
+    #hub-screen > header > div { max-width: 1440px; }
+    #hub-name { letter-spacing: -.025em; }
+    #firebase-sync-status { border-radius: 999px !important; }
+    #neet-countdown-box {
+      box-shadow: 0 8px 22px rgba(30,41,59,.18) !important;
+      border-radius: 14px !important;
+    }
+    .slot-card {
+      border: 1px solid #e1e8f2 !important;
+      border-radius: 18px !important;
+      background: rgba(255,255,255,.96) !important;
+      box-shadow: 0 5px 18px rgba(15,23,42,.045);
+    }
+    .slot-card:hover {
+      border-color: #c7d2fe !important;
+      box-shadow: 0 14px 30px rgba(49,46,129,.10) !important;
+    }
+    #hub-screen main, #hub-screen .max-w-7xl { scroll-margin-top: 90px; }
+    #hub-screen section, #hub-screen article {
+      scroll-margin-top: 90px;
+    }
+    .main-nav-tab {
+      border-radius: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: -.01em;
+    }
+    .main-nav-tab:hover { box-shadow: 0 5px 14px rgba(15,23,42,.07); }
+    #cbt-screen {
+      background: #f4f6fb !important;
+    }
+    #cbt-screen > header {
+      background: rgba(255,255,255,.96) !important;
+      border-bottom: 1px solid #dce4f0 !important;
+      box-shadow: 0 4px 18px rgba(15,23,42,.05);
+      backdrop-filter: blur(12px);
+    }
+    #cbt-main-col {
+      min-width: 0;
+    }
+    #q-text {
+      color: #172554;
+      line-height: 1.8;
+      font-size: clamp(.98rem, 1.4vw, 1.08rem);
+    }
+    #q-options > *, #review-container > * {
+      border-radius: 13px;
+    }
+    #question-palette {
+      scrollbar-width: thin;
+      scrollbar-color: #a5b4fc #eef2ff;
+    }
+    .palette-btn {
+      border-radius: 9px !important;
+      font-weight: 800 !important;
+    }
+    table.q-table th { color: #26365b; }
+    input, select, textarea {
+      accent-color: #4f46e5;
+    }
+    :focus-visible {
+      outline: 3px solid rgba(99,102,241,.55) !important;
+      outline-offset: 2px;
+    }
+    @media (max-width: 640px) {
+      #login-screen { padding: 12px !important; }
+      #login-screen > div { border-radius: 22px !important; }
+      #login-screen form { gap: 1rem !important; }
+      #hub-screen > header > div { padding: 12px !important; }
+      #neet-countdown-box { width: 100%; justify-content: center; }
+      .slot-card { border-radius: 15px !important; }
+      button { min-height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+  
+    /* ===== Strong visual redesign: NEET 2027 dark-indigo dashboard ===== */
+    body { background:#eef2ff !important; color:#172033 !important; }
+    #hub-screen { background:linear-gradient(180deg,#eef2ff 0%,#f8fafc 42%,#f1f5f9 100%) !important; }
+    #hub-screen > header {
+      background:linear-gradient(115deg,#0b1228 0%,#172554 58%,#123c4a 100%) !important;
+      color:#fff !important; border:0 !important; box-shadow:0 12px 32px rgba(15,23,42,.22) !important;
+    }
+    #hub-screen > header > div:first-child { max-width:1480px; }
+    #hub-screen > header > div:first-child > div:first-child > div:first-child > div:first-child {
+      background:linear-gradient(135deg,#818cf8,#2dd4bf) !important;
+      color:#08152f !important; box-shadow:0 8px 22px rgba(45,212,191,.2);
+    }
+    #hub-screen #hub-name { color:#fff !important; }
+    #hub-screen header p, #hub-screen header .text-slate-500 { color:#cbd5e1 !important; }
+    #hub-screen header .text-slate-900 { color:#f8fafc !important; }
+    #hub-screen header .text-slate-600 { color:#e2e8f0 !important; }
+    #hub-screen header [class*="bg-slate-100"] { background:rgba(255,255,255,.12) !important; border-color:rgba(255,255,255,.16) !important; color:#f8fafc !important; }
+    #hub-screen header [class*="bg-indigo-50"] { background:rgba(129,140,248,.16) !important; border-color:rgba(165,180,252,.28) !important; color:#e0e7ff !important; }
+    #hub-screen header [class*="bg-amber-50"] { background:rgba(251,191,36,.14) !important; border-color:rgba(251,191,36,.28) !important; color:#fde68a !important; }
+    #hub-screen header [class*="bg-rose-50"] { background:rgba(251,113,133,.13) !important; border-color:rgba(251,113,133,.25) !important; color:#fecdd3 !important; }
+    #hub-screen header [class*="bg-emerald-50"] { background:rgba(52,211,153,.13) !important; border-color:rgba(52,211,153,.25) !important; color:#a7f3d0 !important; }
+    #hub-screen header [class*="text-indigo-900"], #hub-screen header [class*="text-amber-900"],
+    #hub-screen header [class*="text-rose-900"], #hub-screen header [class*="text-emerald-900"] { color:#f8fafc !important; }
+    #neet-countdown-box { background:linear-gradient(120deg,#020617,#312e81) !important; border:1px solid rgba(129,140,248,.45) !important; }
+    #hub-screen > header > div:nth-child(2) { background:rgba(255,255,255,.055) !important; border-color:rgba(255,255,255,.13) !important; }
+    #hub-screen main { max-width:1480px !important; padding-top:26px !important; }
+    #neet-welcome-hero {
+      position:relative; isolation:isolate; overflow:hidden; min-height:205px;
+      display:flex; align-items:center; justify-content:space-between; gap:24px;
+      padding:clamp(22px,4vw,42px); margin:0 0 22px;
+      border-radius:26px; color:#fff;
+      background:linear-gradient(112deg,#111b3b 0%,#312e81 55%,#0f766e 125%);
+      box-shadow:0 18px 45px rgba(30,41,99,.18);
+    }
+    #neet-welcome-hero:before { content:""; position:absolute; z-index:-1; width:360px;height:360px;right:8%;top:-230px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02); }
+    .neet-hero-copy { position:relative;z-index:2; }
+    .neet-eyebrow { display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(165,180,252,.16);border:1px solid rgba(199,210,254,.24);font-size:10px;letter-spacing:.16em;font-weight:900;color:#c7d2fe; }
+    .neet-hero-copy h1 { margin:13px 0 5px;font-size:clamp(27px,4vw,43px);line-height:1.08;font-weight:900;letter-spacing:-.045em;color:#fff; }
+    .neet-hero-copy h1 span { color:#5eead4; }
+    .neet-hero-copy p { color:#dbeafe;font-size:13px;margin:8px 0 15px; }
+    .neet-hero-tags { display:flex;flex-wrap:wrap;gap:8px; }
+    .neet-hero-tags span { font-size:10px;font-weight:900;letter-spacing:.08em;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14); }
+    .neet-hero-mark { position:relative;flex:0 0 170px;height:150px;display:grid;place-items:center; }
+    .neet-orbit { position:absolute;width:135px;height:135px;border:1px solid rgba(153,246,228,.5);border-radius:50%;transform:rotate(-25deg) scaleY(.48); }
+    .orbit-two { width:160px;height:160px;border-color:rgba(199,210,254,.35);transform:rotate(55deg) scaleY(.48); }
+    .neet-hero-core { width:86px;height:86px;border-radius:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#5eead4,#818cf8);color:#101b3c;font-size:21px;font-weight:1000;box-shadow:0 12px 35px rgba(0,0,0,.25);transform:rotate(-8deg); }
+    .neet-hero-core small {font-size:11px;letter-spacing:.2em;}
+    .neet-float { position:absolute;padding:7px 10px;border-radius:10px;background:#fff;color:#312e81;font-size:11px;font-weight:1000;box-shadow:0 8px 18px rgba(0,0,0,.18); }
+    .neet-float.f1 {top:8px;right:5px;}.neet-float.f2 {bottom:9px;left:2px;background:#99f6e4;}
+    #chapters-list { gap:16px !important; }
+    #chapters-list > *, .slot-card {
+      border-radius:19px !important;border:1px solid #dbe4f2 !important;
+      box-shadow:0 7px 22px rgba(30,41,59,.055) !important;
+    }
+    #chapters-list > *:hover, .slot-card:hover { transform:translateY(-2px);box-shadow:0 15px 34px rgba(49,46,129,.11) !important; }
+    #hub-screen main [class*="bg-white"][class*="rounded-2xl"] {
+      border-color:#dce5f2 !important;box-shadow:0 8px 24px rgba(30,41,59,.055) !important;
+    }
+    #hub-screen main h2, #hub-screen main h3 { letter-spacing:-.025em; }
+    #hub-screen main button { border-radius:11px; }
+    #cbt-screen { background:#eef2ff !important; }
+    #cbt-screen > header { background:#111b3b !important;color:white !important;border-color:#29345b !important; }
+    #cbt-screen > header * { color:inherit; }
+    #cbt-main-col > *, #cbt-screen aside { border-radius:18px !important; }
+    #q-text { font-size:1.05rem !important;line-height:1.85 !important;color:#172554 !important; }
+    #question-palette { background:#fff !important;border:1px solid #dbe4f2;border-radius:18px;padding:12px; }
+    #login-screen > div { max-width:510px !important; }
+    #login-screen > div > div:first-child { padding:30px !important; }
+    #login-screen h1 { font-size:clamp(25px,4vw,34px) !important; }
+    @media(max-width:700px) {
+      #neet-welcome-hero { min-height:0;padding:22px;border-radius:20px; }
+      .neet-hero-mark { flex-basis:100px;height:105px;transform:scale(.75);margin-right:-15px; }
+      .neet-hero-copy h1 {font-size:28px;}
+      #hub-screen main {padding:16px 12px !important;}
+      #hub-screen > header > div:nth-child(2) {grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+    }
+
+  
+    /* Chapter-wise MCQ practice screen */
+    #feature-panel-content .chapter-mcq-intro {
+      display:flex;align-items:center;gap:13px;padding:16px;border-radius:17px;
+      color:#e0f2fe;background:linear-gradient(110deg,#101b3c,#312e81 62%,#0f766e);
+      box-shadow:0 10px 25px rgba(30,41,99,.14);
+    }
+    .chapter-mcq-intro-icon {display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:15px;background:rgba(255,255,255,.13);font-size:25px;}
+    .chapter-mcq-intro b {font-size:14px;color:white;}
+    .chapter-mcq-intro p {font-size:11px;color:#c7d2fe;margin-top:3px;}
+    .chapter-mcq-filters {display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;margin:15px 0;}
+    .chapter-mcq-filters label {display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#475569;}
+    .chapter-mcq-filters select,.chapter-mcq-filters input {width:100%;min-height:42px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:#172033;font-size:12px;text-transform:none;letter-spacing:normal;}
+    .chapter-mcq-summary-row {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 9px;color:#172554;font-size:12px;}
+    .chapter-mcq-summary-row span {font-size:10px;color:#64748b;font-weight:700;}
+    .chapter-mcq-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .chapter-mcq-card {min-width:0;padding:14px;border:1px solid #dbe4f2;border-radius:17px;background:linear-gradient(150deg,#fff,#f8faff);box-shadow:0 5px 16px rgba(30,41,59,.045);}
+    .chapter-mcq-card-top {display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:11px;border-bottom:1px solid #e8edf5;}
+    .chapter-mcq-sub {font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#6366f1;}
+    .chapter-mcq-card h4 {font-size:14px;line-height:1.35;font-weight:900;color:#172554;margin-top:4px;}
+    .chapter-mcq-ready {flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;height:48px;border-radius:14px;background:#eef2ff;color:#4338ca;font-size:15px;font-weight:900;}
+    .chapter-mcq-ready small {font-size:7px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;}
+    .chapter-mcq-sets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;}
+    .chapter-mcq-set {min-width:0;padding:10px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;}
+    .chapter-mcq-set-head {display:flex;align-items:center;justify-content:space-between;gap:4px;}
+    .chapter-mcq-set-name {font-size:10px;font-weight:900;color:#4338ca;}
+    .chapter-mcq-count {font-size:8px;font-weight:800;color:#64748b;background:#f1f5f9;border-radius:999px;padding:3px 6px;white-space:nowrap;}
+    .chapter-mcq-set-title {font-size:10px;font-weight:800;color:#1e293b;margin:7px 0;min-height:27px;line-height:1.35;}
+    .chapter-mcq-progress-line {display:flex;justify-content:space-between;gap:5px;font-size:8px;color:#64748b;}
+    .chapter-mcq-track {height:5px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:6px 0 8px;}
+    .chapter-mcq-track span {display:block;height:100%;border-radius:inherit;}
+    .chapter-mcq-start {width:100%;padding:8px 6px;border-radius:8px;background:linear-gradient(100deg,#4f46e5,#0891b2);color:white;font-size:9px;font-weight:900;}
+    .chapter-mcq-start.is-disabled {background:#e2e8f0;color:#64748b;cursor:not-allowed;}
+    .chapter-mcq-empty {grid-column:1/-1;padding:25px;text-align:center;border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;font-size:12px;}
+    .chapter-mcq-footnote {font-size:10px;line-height:1.6;color:#64748b;margin-top:12px;}
+    @media(max-width:700px) {
+      .chapter-mcq-filters {grid-template-columns:1fr 1fr;}
+      .chapter-mcq-search-label {grid-column:1/-1;}
+      .chapter-mcq-results {grid-template-columns:1fr;}
+      .chapter-mcq-sets {grid-template-columns:repeat(2,minmax(0,1fr));}
+    }
+
   </style>
 </head>
 <body class="bg-slate-100/90 text-slate-900 min-h-screen selection:bg-indigo-100 selection:text-indigo-900">
@@ -86,28 +335,20 @@
       <div class="bg-gradient-to-r from-indigo-700 via-blue-800 to-emerald-700 px-7 py-6 text-white relative overflow-hidden">
         <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
         <div class="flex items-center justify-between gap-2 relative z-10">
-          <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-extrabold tracking-wide">NEET UG CBT HUB v4</span>
+          <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-extrabold tracking-wide">NEET UG CBT HUB v7</span>
           <span class="text-xs text-emerald-200 font-bold">[Test] • [DPP] • Calendar 2027</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight relative z-10">NCERT PCB Test &amp; Study Portal</h1>
         <p class="text-xs sm:text-sm text-indigo-100 mt-1 relative z-10">[Test] (Topic Wise, CW NTS, NEW LIGHT, AKASH &amp; ALLEN T1–T20) • [DPP] (PCB) • Daily Timetable Calendar</p>
+        <p class="text-[11px] text-emerald-100 mt-2 relative z-10">Student ID + Password · No OTP or SMS · Firebase Cloud Sync</p>
       </div>
 
       <form id="login-form" class="p-7 space-y-5">
+        <div class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800">Local mode: accounts and test data stay in this browser. Use Export Backup before changing device or clearing browser data. Password recovery is not identity-verified.</div>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Phone Number (ID)</label>
-          <input id="student-phone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number"
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Student ID (10 digits)</label>
+          <input id="student-phone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="Enter a 10-digit student ID"
             class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm font-mono transition" />
-        </div>
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2">
-          <div class="text-xs font-extrabold text-indigo-900">Phone verification (OTP)</div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" id="btn-send-otp" class="flex-1 py-2.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Send OTP</button>
-            <input id="student-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP" class="min-w-0 w-28 px-3 py-2 rounded-lg border border-indigo-200 text-sm font-mono" />
-            <button type="button" id="btn-verify-otp" class="flex-1 py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Verify</button>
-          </div>
-          <div id="phone-verified-status" class="text-[11px] text-slate-600">OTP verify करने के बाद ही लॉगिन होगा।</div>
-          <div id="phone-recaptcha"></div>
         </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
@@ -118,7 +359,7 @@
             class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm font-medium transition" />
         </div>
         <div id="forgot-reset-box" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-3">
-          <div class="text-xs font-bold text-rose-800">Recreate Password for this Phone ID</div>
+          <div class="text-xs font-bold text-rose-800">Reset password on this device</div>
           <input id="reset-new-password" type="password" placeholder="Enter new password"
             class="w-full px-3.5 py-2.5 rounded-xl border border-rose-300 bg-white focus:ring-2 focus:ring-rose-500 outline-none text-sm font-medium" />
           <input id="reset-confirm-password" type="password" placeholder="Confirm new password"
@@ -183,7 +424,6 @@
             Side by Side ↔
           </button>
           <button id="btn-open-add-test" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">+ Add / Paste Test JSON</button>
-          <button type="button" id="btn-copy-admin-uid" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold transition">Admin UID</button>
           <button id="btn-hub-all-analytics" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">Analytics</button>
           <button id="btn-export-data" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Export Backup</button>
           <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
@@ -193,6 +433,26 @@
           <button id="btn-logout" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Switch ID</button>
         </div>
       </div>
+
+      <div class="max-w-7xl mx-auto w-full px-4 py-3 grid grid-cols-2 sm:grid-cols-5 gap-2 bg-white border-t border-slate-100">
+        <button type="button" id="btn-open-bookmarks" class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-900">★ Bookmarked Questions</button>
+        <button type="button" id="btn-open-question-bank" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-extrabold text-indigo-900">📚 Question Bank</button>
+        <button type="button" id="btn-open-weak-analysis" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-extrabold text-rose-900">📊 Weak Chapter Analysis</button>
+        <button type="button" id="btn-open-admin" class="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-900">⚙ Admin / Add Test</button>
+        <button type="button" id="btn-open-rank" class="rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-xs font-extrabold text-violet-900">🏆 All India Rank</button>
+        <button type="button" id="btn-open-target" class="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-extrabold text-sky-900">🎯 Target Tracker</button>
+        <button type="button" id="btn-open-notes" class="rounded-xl border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-extrabold text-cyan-900">🗒 My Notes</button>
+        <button type="button" id="btn-open-streak" class="rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-extrabold text-orange-900">🔥 Study Streak</button>
+        <button type="button" id="btn-print-report" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-extrabold text-slate-900">📄 Print Report</button>
+        <button type="button" id="btn-custom-practice" class="rounded-xl border border-fuchsia-200 bg-fuchsia-50 px-3 py-2 text-xs font-extrabold text-fuchsia-900">🧩 Custom Practice</button>
+        <button type="button" id="btn-chapter-mcq-practice" class="rounded-xl border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-extrabold text-cyan-900">🎯 Chapter-wise MCQ Practice</button>
+      </div>
+      <section id="feature-panel" class="hidden max-w-7xl mx-auto w-full px-4 py-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-3"><h3 id="feature-panel-title" class="font-extrabold text-slate-900">Study tools</h3><button id="btn-close-feature-panel" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold">Close ×</button></div>
+          <div id="feature-panel-content" class="mt-3 space-y-2 text-sm"></div>
+        </div>
+      </section>
 
       <!-- Top-Level Hub Tabs: [Test], [DPP], Calendar -->
       <div class="bg-gradient-to-r from-slate-50 via-indigo-50/40 to-slate-50 border-t border-slate-200">
@@ -260,6 +520,23 @@
 
     <main class="max-w-7xl w-full mx-auto px-4 py-6 space-y-5 flex-1">
       <div id="hub-resume-banner"></div>
+
+      <section id="neet-welcome-hero" class="neet-welcome-hero">
+        <div class="neet-hero-copy">
+          <span class="neet-eyebrow">YOUR NEET 2027 COMMAND CENTRE</span>
+          <h1>Prepare smarter. <span>Perform better.</span></h1>
+          <p>Tests, daily practice aur revision — sab kuch ek jagah.</p>
+          <div class="neet-hero-tags">
+            <span>🧬 BIOLOGY</span><span>🧪 CHEMISTRY</span><span>⚛️ PHYSICS</span>
+          </div>
+        </div>
+        <div class="neet-hero-mark" aria-hidden="true">
+          <div class="neet-orbit orbit-one"></div><div class="neet-orbit orbit-two"></div>
+          <div class="neet-hero-core">NEET<small>2027</small></div>
+          <span class="neet-float f1">+4</span><span class="neet-float f2">PCB</span>
+        </div>
+      </section>
+
 
       <!-- [Test] & [DPP] Content -->
       <div id="test-dpp-view" class="space-y-3">
@@ -432,6 +709,7 @@
             <span class="text-xs font-semibold text-slate-500" id="q-tag-badge"></span>
           </div>
           <div id="q-text" class="mt-4 text-sm sm:text-base font-semibold text-slate-900 leading-relaxed"></div>
+          <div class="mt-3"><button type="button" id="btn-bookmark-current" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-extrabold text-amber-900">☆ Save Question</button></div>
           <div id="q-diagram" class="hidden mt-4"></div>
           <div id="q-options" class="mt-5 space-y-2.5"></div>
         </div>
@@ -514,7 +792,7 @@
             <span id="res-datetime" class="text-xs text-slate-500"></span>
           </div>
           <h2 id="res-heading" class="text-xl font-extrabold text-slate-900 mt-1">Performance Dashboard</h2>
-          <p class="text-xs text-slate-500">Candidate: <strong id="res-student-name"></strong> (<span id="res-student-phone" class="font-mono"></span>)</p>
+          <p class="text-xs text-slate-500">Candidate: <strong id="res-student-name"></strong> (Student ID: <span id="res-student-phone" class="font-mono"></span>)</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <select id="analytics-filter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white max-w-xs"></select>
@@ -661,12 +939,12 @@
     </div>
   </div>
 
-  <!-- ==================== FIREBASE CLOUD SYNC ==================== -->
+  <!-- ==================== FIREBASE CLOUD SYNC (NO PHONE OTP) ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const firebaseConfig = {
@@ -685,25 +963,13 @@
     const db = getFirestore(app);
     const storage = getStorage(app);
 
-    let authReadyPromise = null, phoneConfirmation = null, recaptchaVerifier = null;
-    async function ensureFirebaseAuth() {
-      if (auth.currentUser) return auth.currentUser;
-      if (!authReadyPromise) authReadyPromise = setPersistence(auth, browserLocalPersistence).then(() => signInAnonymously(auth)).then(c => c.user).catch(err => { authReadyPromise = null; throw err; });
+    let authReadyPromise = null;
+    function ensureFirebaseAuth() {
+      if (auth.currentUser) return Promise.resolve(auth.currentUser);
+      if (!authReadyPromise) {
+        authReadyPromise = signInAnonymously(auth).then(c => c.user).catch(err => { authReadyPromise = null; throw err; });
+      }
       return authReadyPromise;
-    }
-    async function sendPhoneOtp(phone10) {
-      const phone = `+91${String(phone10 || "").replace(/\D/g, "")}`;
-      if (!/^\+91[6-9]\d{9}$/.test(phone)) throw new Error("Valid Indian mobile number required.");
-      await setPersistence(auth, browserLocalPersistence);
-      if (!recaptchaVerifier) recaptchaVerifier = new RecaptchaVerifier(auth, "phone-recaptcha", { size: "normal" });
-      phoneConfirmation = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
-      return true;
-    }
-    async function verifyPhoneOtp(code) {
-      if (!phoneConfirmation) throw new Error("First request an OTP.");
-      const credential = await phoneConfirmation.confirm(String(code || "").trim());
-      phoneConfirmation = null; authReadyPromise = Promise.resolve(credential.user);
-      return { uid: credential.user.uid, phoneNumber: credential.user.phoneNumber };
     }
 
     function setCloudBadge(text, tone = "idle") {
@@ -736,7 +1002,6 @@
       } catch (err) {
         console.warn("Firebase push failed:", err);
         setCloudBadge("Offline / Local", "err");
-        throw err;
       }
     }
 
@@ -756,69 +1021,11 @@
       await deleteObject(ref(storage, `users/${phone}/pdfs/${testId}.pdf`)).catch(() => {});
     }
 
-    // Shared test distribution: every student's app reads the same published_tests collection.
-    async function publishTest(testId, testData, publisherPhone) {
-      if (!testId || !testId.length || !testData || !Array.isArray(testData.questions) || testData.questions.length === 0) {
-        throw new Error("Test ID and at least one question are required.");
-      }
-      if (JSON.stringify(testData.questions).length > 850000) {
-        throw new Error("This test is too large for one Firestore document. Split it into smaller tests.");
-      }
-      await ensureFirebaseAuth();
-      await setDoc(doc(db, "published_tests", String(testId)), {
-        testId: String(testId),
-        title: String(testData.title || testId),
-        durationMinutes: Number(testData.durationMinutes) || 45,
-        questions: testData.questions,
-        publisherPhone: String(publisherPhone || ""),
-        published: true,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-      return true;
-    }
-
-    async function getFirebaseUid() {
-      const user = await ensureFirebaseAuth();
-      return user.uid;
-    }
-
-    function subscribePublishedTests(onTests, onError) {
-      let stopped = false;
-      let unsubscribe = null;
-      ensureFirebaseAuth().then(() => {
-        if (stopped) return;
-        unsubscribe = onSnapshot(collection(db, "published_tests"), (snapshot) => {
-          const tests = {};
-          snapshot.forEach((item) => {
-            const data = item.data();
-            if (data && data.published === true && Array.isArray(data.questions)) {
-              tests[data.testId || item.id] = {
-                title: data.title || item.id,
-                durationMinutes: Number(data.durationMinutes) || 45,
-                questions: data.questions,
-                published: true
-              };
-            }
-          });
-          onTests(tests);
-          setCloudBadge("Shared tests synced ✓", "ok");
-        }, (err) => {
-          console.warn("Published tests listener failed:", err);
-          setCloudBadge("Test sync error", "err");
-          if (onError) onError(err);
-        });
-      }).catch((err) => {
-        console.warn("Published tests auth failed:", err);
-        setCloudBadge("Offline / Local", "err");
-        if (onError) onError(err);
-      });
-      return () => { stopped = true; if (unsubscribe) unsubscribe(); };
-    }
-
-    window.FirebaseBridge = { app, auth, db, storage, ensureFirebaseAuth, sendPhoneOtp, verifyPhoneOtp, getFirebaseUid, pullUserCloud, pushUserCloud, uploadPdfCloud, deletePdfCloud, publishTest, subscribePublishedTests, setCloudBadge };
+    window.FirebaseBridge = { app, auth, db, storage, ensureFirebaseAuth, pullUserCloud, pushUserCloud, uploadPdfCloud, deletePdfCloud, setCloudBadge };
     onAuthStateChanged(auth, (u) => { if (u) setCloudBadge("Cloud Ready", "ok"); });
     ensureFirebaseAuth().catch(() => setCloudBadge("Offline / Local", "err"));
   </script>
+
 
   <!-- ==================== MAIN APPLICATION LOGIC ==================== -->
   <script>
@@ -950,7 +1157,7 @@
     function loadCustomTests() {
       try { const p = JSON.parse(localStorage.getItem(CUSTOM_TESTS_KEY) || "{}"); return p && typeof p === "object" ? p : {}; } catch { return {}; }
     }
-    function saveCustomTests(map) { localStorage.setItem(CUSTOM_TESTS_KEY, JSON.stringify(map)); scheduleCloudSync(); }
+    function saveCustomTests(map) { localStorage.setItem(CUSTOM_TESTS_KEY, JSON.stringify(map)); }
     function slotTestId(chapKey, slot) { return `${chapKey}__${slot}`; }
 
     function getAllTestsList() {
@@ -977,6 +1184,10 @@
           });
         });
       });
+      Object.entries(custom).forEach(([id, ov]) => {
+        if (!id.startsWith("PRACTICE__")) return;
+        list.push({ id, chapterKey: "CUSTOM_PRACTICE", isDpp: false, className: "Custom Practice", subject: ov.subject || "Mixed PCB", chapterNumber: 0, chapterTitle: ov.chapterTitle || "Custom Practice", slot: "Practice", title: ov.title || "Custom Practice", durationMinutes: Number(ov.durationMinutes) || 30, questions: Array.isArray(ov.questions) ? ov.questions : [] });
+      });
       return list;
     }
 
@@ -997,7 +1208,6 @@
       const bank = loadWrongBankAll();
       bank[phone] = folders;
       saveWrongBankAll(bank);
-      if (currentUser?.phone === phone) scheduleCloudSync();
     }
     function inferPcbSubject(q, t) {
       const raw = `${q?.subject || ""} ${t?.subject || ""} ${t?.chapterTitle || ""} ${t?.className || ""}`.toLowerCase();
@@ -1086,7 +1296,7 @@
     function loadAllUsersDB() {
       try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY_ALL) || "{}"); return p && typeof p === "object" ? p : {}; } catch { return {}; }
     }
-    function saveAllUsersDB(db) { localStorage.setItem(STORAGE_KEY_ALL, JSON.stringify(db)); if (currentUser) scheduleCloudSync(); }
+    function saveAllUsersDB(db) { localStorage.setItem(STORAGE_KEY_ALL, JSON.stringify(db)); }
     function ensureUserRecord(db, phone, name, password) {
       if (!db[phone]) db[phone] = { name: name || phone || "Student", password: password || "", attempts: [], activeSession: null };
       else {
@@ -1110,6 +1320,716 @@
       localStorage.setItem(LAYOUT_MODE_KEY, cur === "side" ? "stacked" : "side");
       applyLayoutMode();
     }
+
+    // ==================== V6 STUDY TOOLS ====================
+    function bookmarkKey(){ return `NEET_BOOKMARKS_${currentUser || "guest"}`; }
+    function readBookmarks(){ try{return JSON.parse(localStorage.getItem(bookmarkKey())||"[]")}catch{return []} }
+    function writeBookmarks(v){ localStorage.setItem(bookmarkKey(),JSON.stringify(v)); }
+    function questionBookmarkId(){ return activeTest ? `${activeTest.id}::${currentIdx}` : ""; }
+    function updateBookmarkButton(){ const b=document.getElementById("btn-bookmark-current"); if(!b||!activeTest)return; const saved=readBookmarks().some(x=>x.id===questionBookmarkId()); b.textContent=saved?"★ Saved Question":"☆ Save Question"; }
+    document.getElementById("btn-bookmark-current")?.addEventListener("click",()=>{
+      if(!activeTest)return; const q=activeTest.questions[currentIdx]; const list=readBookmarks(); const id=questionBookmarkId();
+      const at=list.findIndex(x=>x.id===id); if(at>=0)list.splice(at,1); else list.push({id,testId:activeTest.id,testTitle:activeTest.title||activeTest.chapterTitle||"Test",index:currentIdx,question:q.question,options:q.options||[],correct:q.correct,explanation:q.explanation||"",subject:q.subject||activeTest.subject||"",chapter:activeTest.chapterTitle||""});
+      writeBookmarks(list); updateBookmarkButton();
+    });
+    function showFeaturePanel(title,html){ document.getElementById("feature-panel-title").textContent=title; document.getElementById("feature-panel-content").innerHTML=html; document.getElementById("feature-panel").classList.remove("hidden"); document.getElementById("feature-panel").scrollIntoView({behavior:"smooth",block:"nearest"}); }
+    document.getElementById("btn-close-feature-panel")?.addEventListener("click",()=>document.getElementById("feature-panel").classList.add("hidden"));
+    document.getElementById("btn-open-bookmarks")?.addEventListener("click",()=>{
+      const items=readBookmarks(); showFeaturePanel(`Bookmarked Questions (${items.length})`,items.length?items.map((q,i)=>`<article class="rounded-xl border p-3"><div class="text-[11px] font-bold text-slate-500">${escapeHtml(q.subject)} • ${escapeHtml(q.chapter)} • ${escapeHtml(q.testTitle)}</div><div class="mt-1 font-semibold">${i+1}. ${formatHtmlContent(q.question)}</div><div class="mt-2 text-xs text-slate-600">${(q.options||[]).map((o,j)=>`<div>${"ABCD"[j]||j+1}. ${formatHtmlContent(o)} ${j===q.correct?"✓":""}</div>`).join("")}</div><div class="mt-2 text-xs"><b>Explanation:</b> ${q.explanation?formatHtmlContent(q.explanation):"Not added yet."}</div><button data-remove-bookmark="${i}" class="mt-2 rounded-lg bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">Remove</button></article>`).join(""):`<p class="text-slate-500">अभी कोई प्रश्न bookmark नहीं किया गया है। Test के दौरान ☆ Save Question दबाएँ।</p>`);
+      document.querySelectorAll("[data-remove-bookmark]").forEach(b=>b.addEventListener("click",()=>{const a=readBookmarks();a.splice(Number(b.dataset.removeBookmark),1);writeBookmarks(a);document.getElementById("btn-open-bookmarks").click();}));
+    });
+    function getBankItems(){ const map=loadCustomTests(); const out=[]; Object.values(map||{}).forEach(t=>(t.questions||[]).forEach((q,i)=>out.push({...q,bankTest:t.title||t.chapterTitle||"Test",bankSubject:t.subject||"PCB",bankChapter:t.chapterTitle||"",bankIndex:i}))); return out; }
+    document.getElementById("btn-open-question-bank")?.addEventListener("click",()=>{
+      const items=getBankItems(); const subjects=["All","Biology","Chemistry","Physics"]; showFeaturePanel(`Admin Question Bank (${items.length} questions)`,`<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">यह वर्तमान ब्राउज़र में उपलब्ध custom tests का बैंक है। नए प्रश्न/PDF जोड़ने के लिए Admin / Add Test खोलें। दूसरे विद्यार्थियों तक प्रकाशित करने के लिए सुरक्षित shared Firebase admin backend और Rules configure करना जरूरी है।</p><div class="flex flex-wrap gap-2">${subjects.map(s=>`<button data-bank-filter="${s}" class="rounded-lg border px-3 py-1.5 text-xs font-bold">${s}</button>`).join("")}</div><div id="bank-results" class="space-y-2"></div>`);
+      const render=(sub)=>{const target=document.getElementById("bank-results");const filtered=items.filter(q=>sub==="All"||String(q.bankSubject).toLowerCase().includes(sub.toLowerCase()));target.innerHTML=filtered.length?filtered.map((q,i)=>`<div class="rounded-lg border p-3"><div class="text-[10px] font-bold text-slate-500">${escapeHtml(q.bankSubject)} • ${escapeHtml(q.bankChapter)} • ${escapeHtml(q.bankTest)}</div><div class="mt-1 text-xs font-semibold">${i+1}. ${formatHtmlContent(q.question)}</div><div class="mt-1 text-[11px] text-emerald-700">Answer: ${"ABCD"[q.correct]||"Not set"}</div><div class="mt-1 text-[11px]">${q.explanation?formatHtmlContent(q.explanation):"Explanation missing"}</div></div>`).join(""):`<p class="text-xs text-slate-500">इस filter में कोई प्रश्न नहीं मिला।</p>`;};
+      document.querySelectorAll("[data-bank-filter]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.bankFilter))); render("All");
+    });
+    document.getElementById("btn-open-weak-analysis")?.addEventListener("click",()=>{
+      const db=loadAllUsersDB(); const rec=db?.[currentUser]; const attempts=rec?.attempts||[]; const stats={};
+      attempts.forEach(a=>{const qs=a.snapshotQuestions||getTestById(a.testId)?.questions||[];qs.forEach((q,i)=>{const chapter=q.chapter||a.chapterTitle||getTestById(a.testId)?.chapterTitle||"Chapter not tagged";const key=`${q.subject||getTestById(a.testId)?.subject||"PCB"} • ${chapter}`;stats[key]??={total:0,wrong:0};stats[key].total++;if(a.answers?.[i]!==q.correct)stats[key].wrong++;});});
+      const rows=Object.entries(stats).sort((a,b)=>(b[1].wrong/Math.max(1,b[1].total))-(a[1].wrong/Math.max(1,a[1].total)));
+      showFeaturePanel("Weak Chapter Analysis",rows.length?`<p class="text-xs text-slate-500">आपके उपलब्ध test attempts के आधार पर अनुमान। बेहतर परिणाम के लिए प्रश्नों में chapter और subject tags भरें।</p>`+rows.map(([k,v])=>`<div class="rounded-xl border p-3"><div class="font-bold text-xs">${escapeHtml(k)}</div><div class="mt-1 text-xs text-slate-600">Wrong / Unanswered: ${v.wrong} of ${v.total} • Error rate: ${Math.round(v.wrong/Math.max(1,v.total)*100)}%</div><div class="mt-2 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-rose-500" style="width:${Math.round(v.wrong/Math.max(1,v.total)*100)}%"></div></div></div>`).join(""):`<p class="text-slate-500">अभी पर्याप्त test attempts नहीं हैं। Test देने के बाद यहाँ chapter-wise analysis दिखेगा।</p>`);
+    });
+    document.getElementById("btn-open-admin")?.addEventListener("click",()=>document.getElementById("btn-open-add-test")?.click());
+    document.getElementById("btn-open-rank")?.addEventListener("click",()=>showFeaturePanel("All India Rank / Percentile","<div class=\"rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900\"><b>Leaderboard अभी सक्रिय नहीं है।</b><p class=\"mt-1\">सही All India Rank और Percentile के लिए सभी विद्यार्थियों के verified test submissions को shared Firebase database में जमा करना, duplicate attempts रोकना और secure Firestore Rules लगाना जरूरी है। इस HTML-only build में local scores को All India Rank बताकर नहीं दिखाया जाएगा।</p></div>"));
+    // Global leaderboard is intentionally not simulated from local scores.
+    // It requires authenticated, server-validated submissions and Firestore rules.
+
+    function studyToolKey(name){ return `NEET_${name}_${currentUser?.phone || "guest"}`; }
+    function readStudyTool(name, fallback){ try { return JSON.parse(localStorage.getItem(studyToolKey(name)) || JSON.stringify(fallback)); } catch { return fallback; } }
+    function writeStudyTool(name, value){ localStorage.setItem(studyToolKey(name), JSON.stringify(value)); }
+
+
+    // ==================== CHAPTER-WISE MCQ PRACTICE ====================
+    // Uses the app's existing chapter catalogue, saved question sets and CBT engine.
+    function chapterPracticeAttemptStats(testId) {
+      const db = loadAllUsersDB();
+      const attempts = db?.[currentUser?.phone]?.attempts || [];
+      const matches = attempts.filter(a => a.testId === testId);
+      const best = matches.reduce((m, a) => Math.max(m, Number(a.accuracy) || 0), 0);
+      return { count: matches.length, best };
+    }
+    function renderChapterPracticePanel() {
+      const subject = document.getElementById("chapter-mcq-subject")?.value || "Biology";
+      const cls = document.getElementById("chapter-mcq-class")?.value || "All";
+      const query = (document.getElementById("chapter-mcq-search")?.value || "").trim().toLowerCase();
+      const chapters = CHAPTER_CATALOG.filter(ch => !ch.isDpp &&
+        (subject === "All" || ch.subject === subject) &&
+        (cls === "All" || ch.className === cls) &&
+        (!query || `${ch.title} ${ch.subject} ${ch.className}`.toLowerCase().includes(query)));
+      const target = document.getElementById("chapter-mcq-results");
+      if (!target) return;
+      target.innerHTML = chapters.length ? chapters.map(ch => {
+        const sets = ch.slots.map(slot => {
+          const id = slotTestId(ch.key, slot);
+          const test = getTestById(id);
+          const count = test?.questions?.length || 0;
+          const stats = chapterPracticeAttemptStats(id);
+          const pct = Math.max(0, Math.min(100, stats.best));
+          const ringColor = pct >= 80 ? "#22c55e" : pct >= 50 ? "#f59e0b" : "#a855f7";
+          return `<div class="chapter-mcq-set">
+            <div class="chapter-mcq-set-head"><span class="chapter-mcq-set-name">${escapeHtml(slot)}</span><span class="chapter-mcq-count">${count} MCQs</span></div>
+            <div class="chapter-mcq-set-title">${escapeHtml(test?.title || `${slot} — ${ch.title}`)}</div>
+            <div class="chapter-mcq-progress-line"><span>${stats.count ? `${stats.count} attempt(s) · Best ${Math.round(stats.best)}%` : "Not attempted yet"}</span><span>${count ? "Ready to practice" : "Questions not added"}</span></div>
+            <div class="chapter-mcq-track"><span style="width:${pct}%;background:${ringColor}"></span></div>
+            <button type="button" data-chapter-mcq-start="${escapeHtml(id)}" ${count ? "" : "disabled"} class="chapter-mcq-start ${count ? "" : "is-disabled"}">${count ? "Practice Set →" : "Add questions in Admin"}</button>
+          </div>`;
+        }).join("");
+        const ready = ch.slots.filter(slot => (getTestById(slotTestId(ch.key,slot))?.questions?.length || 0) > 0).length;
+        return `<article class="chapter-mcq-card">
+          <div class="chapter-mcq-card-top"><div><div class="chapter-mcq-sub">${escapeHtml(ch.className)} · ${escapeHtml(ch.subject)}</div><h4>${String(ch.number).padStart(2,"0")}. ${escapeHtml(ch.title)}</h4></div><div class="chapter-mcq-ready">${ready}/${ch.slots.length}<small>sets ready</small></div></div>
+          <div class="chapter-mcq-sets">${sets}</div>
+        </article>`;
+      }).join("") : `<div class="chapter-mcq-empty">इस filter में chapter नहीं मिला। Search बदलकर देखें।</div>`;
+      const total = chapters.reduce((n,ch)=>n+ch.slots.filter(slot=>(getTestById(slotTestId(ch.key,slot))?.questions?.length||0)>0).length,0);
+      const stat = document.getElementById("chapter-mcq-summary");
+      if(stat) stat.textContent = `${chapters.length} chapters · ${total} ready sets`;
+    }
+    document.getElementById("btn-chapter-mcq-practice")?.addEventListener("click", () => {
+      showFeaturePanel("🎯 Chapter-wise NEET MCQ Practice", `
+        <div class="chapter-mcq-intro"><div class="chapter-mcq-intro-icon">🎯</div><div><b>Master every chapter, one set at a time.</b><p>NCERT-based questions, set-wise practice and your personal progress tracking.</p></div></div>
+        <div class="chapter-mcq-filters">
+          <label>Subject<select id="chapter-mcq-subject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>All</option></select></label>
+          <label>Class<select id="chapter-mcq-class"><option>All</option><option>Class 11</option><option>Class 12</option></select></label>
+          <label class="chapter-mcq-search-label">Find chapter<input id="chapter-mcq-search" type="search" placeholder="Search chapter name..."></label>
+        </div>
+        <div class="chapter-mcq-summary-row"><b>Chapter library</b><span id="chapter-mcq-summary"></span></div>
+        <div id="chapter-mcq-results" class="chapter-mcq-results"></div>
+        <p class="chapter-mcq-footnote">Progress is calculated from tests completed on this browser profile. To populate a set, use Admin / Add Test and save questions to that chapter and slot. Existing test timer, answer checking and explanations are used.</p>
+      `);
+      ["chapter-mcq-subject","chapter-mcq-class"].forEach(id=>document.getElementById(id)?.addEventListener("change",renderChapterPracticePanel));
+      document.getElementById("chapter-mcq-search")?.addEventListener("input",renderChapterPracticePanel);
+      document.getElementById("chapter-mcq-results")?.addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-chapter-mcq-start]");
+        if (!btn) return;
+        startTestById(btn.dataset.chapterMcqStart, false);
+      });
+      renderChapterPracticePanel();
+    });
+
+    document.getElementById("btn-custom-practice")?.addEventListener("click",()=>{
+      const all=getBankItems();
+      const usable=all.filter(q=>Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(Number(q.correct)));
+      const subjects=["All","Biology","Chemistry","Physics"];
+      showFeaturePanel("🧩 Custom Practice Test",`<p class="text-xs text-slate-500">अपने उपलब्ध Question Bank से practice test बनाएँ। कम से कम 1 valid question होना चाहिए।</p><label class="block text-xs font-bold mt-2">Subject</label><select id="practice-subject" class="w-full rounded-lg border p-2 text-sm">${subjects.map(x=>`<option>${x}</option>`).join("")}</select><label class="block text-xs font-bold mt-2">Questions</label><input id="practice-count" type="number" min="1" max="180" value="30" class="w-full rounded-lg border p-2 text-sm"><label class="mt-2 flex items-center gap-2 text-xs"><input id="practice-random" type="checkbox" checked> Shuffle questions</label><button id="create-practice-test" class="mt-3 rounded-lg bg-fuchsia-600 px-4 py-2 text-xs font-bold text-white">Create & Start Test</button><p class="mt-2 text-[11px] text-slate-500">Available valid questions: ${usable.length}</p>`);
+      document.getElementById("create-practice-test").onclick=()=>{
+        const subject=document.getElementById("practice-subject").value;const count=Math.max(1,Math.min(180,Number(document.getElementById("practice-count").value)||30));
+        let pool=usable.filter(q=>subject==="All"||String(q.bankSubject).toLowerCase().includes(subject.toLowerCase()));
+        if(!pool.length){showNotice("इस subject में valid questions नहीं मिले। पहले Question Bank में questions add करें।");return;}
+        if(document.getElementById("practice-random").checked)pool=pool.slice().sort(()=>Math.random()-0.5);
+        const chosen=pool.slice(0,count).map(q=>({...q,correct:Number(q.correct),subject:q.bankSubject||subject,chapter:q.bankChapter||q.chapter||"Practice"}));
+        const id="PRACTICE__"+Date.now();const map=loadCustomTests();map[id]={title:`Custom ${subject} Practice (${chosen.length} Q)`,subject:subject==="All"?"Mixed PCB":subject,chapterTitle:"Custom Practice",durationMinutes:Math.max(5,Math.ceil(chosen.length*1.2)),questions:chosen};saveCustomTests(map);
+        showFeaturePanel("Practice test ready",`Starting ${chosen.length} question(s)...`);startTestById(id,false);
+      };
+    });
+
+    document.getElementById("btn-open-target")?.addEventListener("click",()=>{
+      const saved=readStudyTool("TARGET",{score:650,notes:""});
+      showFeaturePanel("🎯 Target Score Tracker",`<p class="text-xs text-slate-500">यह लक्ष्य इस browser/device में सेव होगा।</p><label class="block text-xs font-bold mt-2">Target score (0–720)</label><input id="target-score-value" type="number" min="0" max="720" value="${Number(saved.score)||650}" class="w-full rounded-lg border p-2 text-sm"><label class="block text-xs font-bold mt-3">Target तक पहुँचने की योजना</label><textarea id="target-score-notes" class="w-full rounded-lg border p-2 text-sm" rows="3" placeholder="जैसे: रोज़ mock test + गलत प्रश्नों की revision">${escapeHtml(saved.notes||"")}</textarea><button id="save-target-score" class="mt-3 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Save Target</button>`);
+      document.getElementById("save-target-score").onclick=()=>{const score=Math.max(0,Math.min(720,Number(document.getElementById("target-score-value").value)||0));writeStudyTool("TARGET",{score,notes:document.getElementById("target-score-notes").value});showFeaturePanel("Target Saved",`आपका target score <b>${score}/720</b> सेव हो गया।`);};
+    });
+    document.getElementById("btn-open-notes")?.addEventListener("click",()=>{
+      const notes=readStudyTool("NOTES",[]);
+      showFeaturePanel("🗒 Personal Notes & Mistake Notebook",`<p class="text-xs text-slate-500">Revision notes और अपनी गलतियों के कारण लिखें। Notes इसी browser/device में सेव होंगे।</p><input id="study-note-title" class="w-full rounded-lg border p-2 text-sm" placeholder="Topic / Chapter"><textarea id="study-note-body" rows="4" class="w-full rounded-lg border p-2 text-sm" placeholder="Concept, mistake, correct approach..."></textarea><button id="add-study-note" class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Add Note</button><div class="space-y-2 mt-3">${notes.length?notes.map((n,i)=>`<article class="rounded-lg border p-3"><b class="text-xs">${escapeHtml(n.title||"Untitled")}</b><p class="mt-1 whitespace-pre-wrap text-xs">${escapeHtml(n.body||"")}</p><button data-delete-note="${i}" class="mt-2 text-xs font-bold text-rose-700">Delete</button></article>`).join(""):"<p class='text-xs text-slate-500'>अभी कोई note नहीं है।</p>"}</div>`);
+      document.getElementById("add-study-note").onclick=()=>{const title=document.getElementById("study-note-title").value.trim();const body=document.getElementById("study-note-body").value.trim();if(!title&&!body)return;const list=readStudyTool("NOTES",[]);list.unshift({title,body,createdAt:new Date().toISOString()});writeStudyTool("NOTES",list);document.getElementById("btn-open-notes").click();};
+      document.querySelectorAll("[data-delete-note]").forEach(b=>b.onclick=()=>{const list=readStudyTool("NOTES",[]);list.splice(Number(b.dataset.deleteNote),1);writeStudyTool("NOTES",list);document.getElementById("btn-open-notes").click();});
+    });
+    document.getElementById("btn-open-streak")?.addEventListener("click",()=>{
+      const dates=readStudyTool("STREAK",[]);const today=new Date().toLocaleDateString("en-CA");
+      let streak=0;const set=new Set(dates);const d=new Date();if(!set.has(today))d.setDate(d.getDate()-1);
+      while(set.has(d.toLocaleDateString("en-CA"))){streak++;d.setDate(d.getDate()-1);}
+      showFeaturePanel("🔥 Study Streak",`<p class="text-2xl font-extrabold text-orange-700">${streak} day${streak===1?"":"s"}</p><p class="text-xs text-slate-500">Study session complete होने पर नीचे mark करें। यह self-reported tracker है।</p><button id="mark-study-today" class="mt-3 rounded-lg bg-orange-600 px-4 py-2 text-xs font-bold text-white">Mark Today as Studied</button><p class="mt-2 text-xs text-slate-500">Total marked days: ${dates.length}</p>`);
+      document.getElementById("mark-study-today").onclick=()=>{const list=readStudyTool("STREAK",[]);if(!list.includes(today))list.push(today);writeStudyTool("STREAK",list);document.getElementById("btn-open-streak").click();};
+    });
+    document.getElementById("btn-print-report")?.addEventListener("click",()=>{
+      const rec=loadAllUsersDB()?.[currentUser?.phone];const attempts=rec?.attempts||[];
+      const rows=attempts.slice().reverse().map(a=>`<tr><td>${escapeHtml(a.testTitle||a.testId||"Test")}</td><td>${new Date(a.timestamp).toLocaleDateString()}</td><td>${a.score??0}/${a.maxScore??0}</td><td>${a.accuracy??0}%</td><td>${a.correct??0}</td><td>${a.incorrect??0}</td></tr>`).join("");
+      const w=window.open("","_blank");if(!w){showNotice("Print report के लिए browser में pop-ups allow करें।");return;}
+      w.document.write(`<!doctype html><html><head><title>NEET Study Report</title><style>body{font:14px Arial;padding:24px;color:#111}table{border-collapse:collapse;width:100%;margin-top:20px}td,th{border:1px solid #bbb;padding:8px;text-align:left}h1{margin-bottom:4px}
+
+    /* ===== NEET CBT Hub — cohesive premium polish layer ===== */
+    :root {
+      --neet-navy: #111a36;
+      --neet-indigo: #4338ca;
+      --neet-teal: #0f766e;
+      --neet-border: #e3e9f4;
+      --neet-shadow: 0 12px 32px rgba(20, 34, 72, .07);
+    }
+    html { scroll-behavior: smooth; }
+    body { letter-spacing: -.008em; }
+    ::selection { background: #c7d2fe; color: #1e1b4b; }
+
+    /* Login: calmer spacing, sharper hierarchy */
+    #login-screen > div {
+      border-radius: 26px !important;
+      overflow: hidden;
+      box-shadow: 0 32px 90px rgba(2, 6, 23, .38) !important;
+    }
+    #login-screen > div > div:first-child {
+      background: linear-gradient(130deg, #101a38 0%, #3730a3 58%, #0f766e 125%) !important;
+    }
+    #login-form label { color: #34415e; }
+    #login-form input {
+      border-radius: 13px !important;
+      min-height: 50px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    #login-form input:focus {
+      border-color: #6366f1 !important;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, .13) !important;
+    }
+    #login-form button[type="submit"] {
+      min-height: 50px;
+      border-radius: 13px !important;
+      font-weight: 900;
+      letter-spacing: .01em;
+    }
+
+    /* Header and dashboard rhythm */
+    #hub-screen > header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(110deg, #101a38 0%, #202b59 62%, #0d4c50 130%) !important;
+      box-shadow: 0 10px 28px rgba(9, 18, 45, .18) !important;
+    }
+    #hub-screen > header > div:first-child { padding-top: 14px; padding-bottom: 14px; }
+    #hub-screen > header > div:nth-child(2) {
+      border-top: 1px solid rgba(255,255,255,.12) !important;
+      background: rgba(255,255,255,.045) !important;
+    }
+    #hub-screen main {
+      width: min(100% - 32px, 1460px);
+      padding-top: 24px !important;
+      padding-bottom: 48px !important;
+    }
+    #neet-welcome-hero {
+      min-height: 220px;
+      padding: clamp(24px, 4vw, 46px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 82% 15%, rgba(94,234,212,.16), transparent 18rem),
+        linear-gradient(118deg, #101a38 0%, #312e81 57%, #075e59 130%) !important;
+      box-shadow: 0 20px 48px rgba(30, 41, 99, .17) !important;
+    }
+    .neet-eyebrow { letter-spacing: .14em; }
+    .neet-hero-copy p { max-width: 520px; font-size: 14px; line-height: 1.65; }
+    .neet-hero-tags span { transition: background .18s ease, transform .18s ease; }
+    .neet-hero-tags span:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
+
+    /* Dashboard cards and interactive tiles */
+    #hub-screen main .slot-card,
+    #hub-screen main [class*="rounded-2xl"][class*="bg-white"] {
+      border-color: var(--neet-border) !important;
+      box-shadow: var(--neet-shadow) !important;
+    }
+    #hub-screen main .slot-card {
+      border-radius: 18px !important;
+      overflow: hidden;
+    }
+    #hub-screen main .slot-card:hover {
+      border-color: #c7d2fe !important;
+      box-shadow: 0 18px 38px rgba(49, 46, 129, .12) !important;
+    }
+    #chapters-list { gap: 14px !important; }
+    #chapters-list > * {
+      border-radius: 18px !important;
+      border-color: var(--neet-border) !important;
+      box-shadow: 0 7px 22px rgba(20, 34, 72, .055) !important;
+    }
+    #chapters-list > *:hover {
+      border-color: #c7d2fe !important;
+      box-shadow: 0 15px 34px rgba(49, 46, 129, .11) !important;
+    }
+    #hub-screen main h2, #hub-screen main h3 {
+      color: #18264a;
+      letter-spacing: -.035em;
+    }
+    #hub-screen main button,
+    #feature-panel button { font-weight: 750; }
+    #feature-panel > div {
+      border: 1px solid var(--neet-border) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 18px 45px rgba(20, 34, 72, .10) !important;
+    }
+    #feature-panel-title { letter-spacing: -.025em; }
+
+    /* Study calendar and timetable */
+    #hub-screen main input,
+    #hub-screen main select,
+    #hub-screen main textarea,
+    #feature-panel-content input,
+    #feature-panel-content select,
+    #feature-panel-content textarea {
+      border-radius: 11px;
+      border-color: #d7dfed;
+    }
+    #hub-screen main input:focus,
+    #hub-screen main select:focus,
+    #hub-screen main textarea:focus,
+    #feature-panel-content input:focus,
+    #feature-panel-content select:focus,
+    #feature-panel-content textarea:focus {
+      outline: none;
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(99,102,241,.12);
+    }
+
+    /* CBT test workspace */
+    #cbt-screen { background: #eef2f9 !important; }
+    #cbt-screen > header {
+      background: linear-gradient(105deg, #101a38, #242b58 68%, #075e59) !important;
+      border-bottom: 1px solid rgba(255,255,255,.12) !important;
+    }
+    #cbt-screen > header > div { min-height: 48px; }
+    #cbt-main-col {
+      border: 1px solid var(--neet-border) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 12px 34px rgba(20,34,72,.07) !important;
+    }
+    #q-number-badge { border-radius: 10px !important; }
+    #q-text { color: #18264a !important; }
+    #q-options > * {
+      border: 1px solid #e2e8f0;
+      border-radius: 13px !important;
+      transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    #q-options > *:hover {
+      border-color: #a5b4fc;
+      background: #f8faff;
+    }
+    #question-palette {
+      border-radius: 18px !important;
+      border: 1px solid var(--neet-border) !important;
+      box-shadow: 0 8px 24px rgba(20,34,72,.055);
+    }
+    .palette-btn { min-height: 34px; }
+    #pdf-drawer {
+      box-shadow: -18px 0 55px rgba(2,6,23,.28) !important;
+    }
+
+    /* Shared motion and accessibility */
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(45, 212, 191, .75) !important;
+      outline-offset: 3px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #hub-screen main .slot-card,
+      #chapters-list > *,
+      #q-options > * { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    }
+    @media (max-width: 700px) {
+      #hub-screen main { width: 100%; padding: 16px 12px 34px !important; }
+      #neet-welcome-hero {
+        min-height: 0;
+        gap: 8px;
+        padding: 20px 17px;
+        border-radius: 20px;
+      }
+      .neet-hero-copy { min-width: 0; }
+      .neet-hero-copy h1 { font-size: clamp(25px, 7vw, 32px); }
+      .neet-hero-copy p { font-size: 12px; }
+      .neet-hero-mark { flex-basis: 84px; height: 92px; margin-right: -10px; transform: scale(.72); }
+      .neet-hero-tags { gap: 5px; }
+      .neet-hero-tags span { padding: 6px 7px; font-size: 8px; }
+      #hub-screen > header > div:first-child { align-items: flex-start; }
+      #hub-screen > header > div:nth-child(2) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #cbt-main-col { padding: 14px !important; }
+      #cbt-screen > header > div { gap: 7px; }
+      #timer-display { font-size: 13px !important; }
+      #feature-panel { padding-left: 12px !important; padding-right: 12px !important; }
+      .chapter-mcq-filters { grid-template-columns: 1fr !important; }
+      .chapter-mcq-results { grid-template-columns: 1fr !important; }
+    }
+    @media (min-width: 701px) and (max-width: 1024px) {
+      #hub-screen main { width: min(100% - 24px, 960px); }
+      .chapter-mcq-filters { grid-template-columns: 1fr 1fr !important; }
+      .chapter-mcq-filters label:last-child { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+  
+
+    /* =========================================================
+       NEET CBT HUB — NEON MASTER SERIES THEME
+       Visual-only layer: existing app logic and content retained.
+       ========================================================= */
+    :root {
+      color-scheme: dark;
+      --neon-bg: #030611;
+      --neon-panel: #07101f;
+      --neon-panel-2: #0a1428;
+      --neon-line: rgba(110, 92, 255, .38);
+      --neon-purple: #a855f7;
+      --neon-cyan: #22d3ee;
+      --neon-green: #4ade80;
+      --neon-text: #eef2ff;
+      --neon-muted: #a5b4cc;
+    }
+    html, body {
+      background: #030611 !important;
+      color: var(--neon-text) !important;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 8%, rgba(124,58,237,.19), transparent 34rem),
+        radial-gradient(ellipse at 94% 30%, rgba(8,145,178,.13), transparent 32rem),
+        radial-gradient(ellipse at 50% 100%, rgba(76,29,149,.14), transparent 38rem),
+        #030611 !important;
+    }
+    #hub-screen {
+      min-height: 100vh;
+      color: var(--neon-text) !important;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(91,33,182,.15), transparent 32rem),
+        radial-gradient(ellipse at 88% 40%, rgba(8,145,178,.10), transparent 28rem),
+        #030611 !important;
+    }
+    #hub-screen > header {
+      background: linear-gradient(110deg,#050816 0%,#100b2b 52%,#05232c 100%) !important;
+      border-bottom: 1px solid rgba(168,85,247,.38) !important;
+      box-shadow: 0 8px 34px rgba(0,0,0,.5), 0 1px 18px rgba(124,58,237,.12) !important;
+      color: #f8fafc !important;
+    }
+    #hub-screen > header * { color: inherit; }
+    #hub-screen > header .text-slate-500,
+    #hub-screen > header .text-slate-600,
+    #hub-screen > header p { color: #a5b4cc !important; }
+    #hub-screen > header [class*="bg-slate-100"],
+    #hub-screen > header [class*="bg-indigo-50"],
+    #hub-screen > header [class*="bg-amber-50"],
+    #hub-screen > header [class*="bg-rose-50"],
+    #hub-screen > header [class*="bg-emerald-50"] {
+      background: rgba(20,25,49,.92) !important;
+      border: 1px solid rgba(139,92,246,.35) !important;
+      color: #e9d5ff !important;
+    }
+    #hub-screen main {
+      color: var(--neon-text) !important;
+      background: transparent !important;
+      padding-top: 22px !important;
+    }
+    #hub-screen main .text-slate-900,
+    #hub-screen main .text-slate-800,
+    #hub-screen main .text-slate-700,
+    #hub-screen main .text-gray-900,
+    #hub-screen main .text-gray-800 { color: #f1f5ff !important; }
+    #hub-screen main .text-slate-600,
+    #hub-screen main .text-slate-500,
+    #hub-screen main .text-gray-600,
+    #hub-screen main .text-gray-500 { color: #aab8d0 !important; }
+    #hub-screen main [class*="bg-white"],
+    #hub-screen main [class*="bg-slate-50"],
+    #hub-screen main [class*="bg-gray-50"],
+    #hub-screen main [class*="bg-indigo-50"] {
+      background-color: #081225 !important;
+      color: #eaf0ff !important;
+      border-color: rgba(100,116,180,.32) !important;
+    }
+    #hub-screen main [class*="border-slate"],
+    #hub-screen main [class*="border-gray"],
+    #hub-screen main [class*="border-indigo"] {
+      border-color: rgba(100,116,180,.34) !important;
+    }
+    #hub-screen main .shadow-sm,
+    #hub-screen main .shadow,
+    #hub-screen main .shadow-md,
+    #hub-screen main .shadow-lg {
+      box-shadow: 0 8px 26px rgba(0,0,0,.34), 0 0 15px rgba(124,58,237,.07) !important;
+    }
+
+    /* Hero banner: neon master-series look */
+    #neet-welcome-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid rgba(168,85,247,.55) !important;
+      border-radius: 23px !important;
+      background:
+        radial-gradient(circle at 82% 28%, rgba(34,211,238,.2), transparent 13rem),
+        radial-gradient(circle at 15% 100%, rgba(217,70,239,.15), transparent 18rem),
+        linear-gradient(115deg,#080b1b 0%,#160b36 58%,#04232c 125%) !important;
+      box-shadow: 0 0 24px rgba(147,51,234,.17), inset 0 0 30px rgba(59,130,246,.045) !important;
+    }
+    #neet-welcome-hero:after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 8px;
+      border: 1px solid rgba(34,211,238,.12);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+    .neet-eyebrow {
+      color: #67e8f9 !important;
+      background: rgba(8,145,178,.13) !important;
+      border: 1px solid rgba(34,211,238,.35) !important;
+      text-shadow: 0 0 12px rgba(34,211,238,.45);
+    }
+    .neet-hero-copy h1 span {
+      background: linear-gradient(90deg,#22d3ee,#a855f7 65%,#f0abfc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      filter: drop-shadow(0 0 10px rgba(168,85,247,.24));
+    }
+    .neet-hero-copy p { color: #c5d2ec !important; }
+    .neet-hero-tags span {
+      color: #dbeafe !important;
+      background: rgba(18,25,51,.85) !important;
+      border: 1px solid rgba(34,211,238,.24) !important;
+    }
+    .neet-hero-core {
+      background: linear-gradient(140deg,#22d3ee,#8b5cf6 75%) !important;
+      box-shadow: 0 0 25px rgba(34,211,238,.32), 0 0 42px rgba(168,85,247,.25) !important;
+    }
+    .neet-float { background: #120b2b !important; color: #67e8f9 !important; border: 1px solid #8b5cf6; }
+    .neet-float.f2 { background: #052b2d !important; color: #6ee7b7 !important; }
+
+    /* Test/DPP cards and chapter navigation */
+    #chapters-list { gap: 13px !important; }
+    #chapters-list > *,
+    #hub-screen main .slot-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg,#0a1429,#070b19 82%) !important;
+      color: #eaf0ff !important;
+      border: 1px solid rgba(124,92,255,.42) !important;
+      border-radius: 17px !important;
+      box-shadow: 0 7px 24px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.035) !important;
+    }
+    #chapters-list > *:before,
+    #hub-screen main .slot-card:before {
+      content: "";
+      position: absolute;
+      left: 0; top: 12%; bottom: 12%;
+      width: 3px;
+      border-radius: 0 5px 5px 0;
+      background: linear-gradient(#22d3ee,#a855f7);
+      box-shadow: 0 0 12px rgba(34,211,238,.6);
+    }
+    #chapters-list > *:hover,
+    #hub-screen main .slot-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34,211,238,.7) !important;
+      box-shadow: 0 0 18px rgba(34,211,238,.10), 0 12px 32px rgba(0,0,0,.45) !important;
+    }
+    #hub-screen main h2, #hub-screen main h3 { color: #f5f3ff !important; }
+    #hub-screen main button,
+    #feature-panel button {
+      border-radius: 10px !important;
+      border-color: rgba(139,92,246,.38) !important;
+    }
+    #hub-screen main button[class*="bg-indigo"],
+    #hub-screen main button[class*="bg-blue"],
+    #feature-panel button[class*="bg-indigo"] {
+      background: linear-gradient(110deg,#6d28d9,#4338ca) !important;
+      color: #fff !important;
+      box-shadow: 0 0 15px rgba(139,92,246,.2) !important;
+    }
+    #hub-screen main button[class*="bg-emerald"],
+    #feature-panel button[class*="bg-emerald"] {
+      background: linear-gradient(110deg,#047857,#059669) !important;
+      color: #ecfdf5 !important;
+    }
+    #hub-screen main button[class*="bg-rose"],
+    #feature-panel button[class*="bg-rose"] {
+      background: linear-gradient(110deg,#9f1239,#be185d) !important;
+      color: #fff1f2 !important;
+    }
+
+    /* Chapter-wise MCQ panel, matching the reference cards */
+    #feature-panel {
+      color: #eaf0ff !important;
+    }
+    #feature-panel > div {
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(126,34,206,.13),transparent 20rem),
+        linear-gradient(145deg,#080d1d,#050914) !important;
+      border: 1px solid rgba(168,85,247,.58) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 0 24px rgba(147,51,234,.14), 0 18px 45px rgba(0,0,0,.5) !important;
+    }
+    #feature-panel-title { color: #f5f3ff !important; }
+    #feature-panel-content { color: #e2e8f0 !important; }
+    #feature-panel-content .chapter-mcq-intro {
+      background:
+        radial-gradient(circle at 90% 20%,rgba(34,211,238,.18),transparent 10rem),
+        linear-gradient(110deg,#100b2b,#171044 58%,#06262d) !important;
+      border: 1px solid rgba(168,85,247,.55) !important;
+      box-shadow: 0 0 18px rgba(147,51,234,.16), inset 0 0 20px rgba(34,211,238,.04) !important;
+    }
+    .chapter-mcq-intro b { color: #f0abfc !important; }
+    .chapter-mcq-intro p { color: #b9c7e3 !important; }
+    .chapter-mcq-filters label { color: #a5b4d0 !important; }
+    .chapter-mcq-filters select,
+    .chapter-mcq-filters input {
+      color: #eef2ff !important;
+      background: #090f20 !important;
+      border: 1px solid rgba(34,211,238,.32) !important;
+    }
+    .chapter-mcq-summary-row { color: #e9d5ff !important; }
+    .chapter-mcq-summary-row span { color: #9eacc8 !important; }
+    .chapter-mcq-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 100% 0%,rgba(34,211,238,.07),transparent 9rem),
+        linear-gradient(145deg,#0b1427,#060a16) !important;
+      border: 1px solid rgba(124,92,255,.42) !important;
+      border-radius: 17px !important;
+      box-shadow: 0 8px 22px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.035) !important;
+    }
+    .chapter-mcq-card:hover {
+      border-color: rgba(34,211,238,.7) !important;
+      box-shadow: 0 0 18px rgba(34,211,238,.12),0 12px 28px rgba(0,0,0,.42) !important;
+    }
+    .chapter-mcq-card-top { border-bottom-color: rgba(148,163,184,.18) !important; }
+    .chapter-mcq-sub { color: #c084fc !important; }
+    .chapter-mcq-card h4 { color: #f1f5ff !important; }
+    .chapter-mcq-ready {
+      color: #67e8f9 !important;
+      background: rgba(8,145,178,.13) !important;
+      border: 1px solid rgba(34,211,238,.32) !important;
+      box-shadow: 0 0 13px rgba(34,211,238,.08);
+    }
+    .chapter-mcq-ready small { color: #9eacc8 !important; }
+    .chapter-mcq-set {
+      background: rgba(3,8,20,.72) !important;
+      border: 1px solid rgba(100,116,180,.28) !important;
+      border-radius: 12px !important;
+    }
+    .chapter-mcq-set-name { color: #67e8f9 !important; }
+    .chapter-mcq-count {
+      color: #c4b5fd !important;
+      background: rgba(124,58,237,.17) !important;
+    }
+
+    /* Inputs and forms */
+    #hub-screen main input, #hub-screen main select, #hub-screen main textarea,
+    #feature-panel-content input, #feature-panel-content select, #feature-panel-content textarea {
+      color: #f1f5ff !important;
+      background: #080f20 !important;
+      border: 1px solid rgba(129,140,248,.38) !important;
+    }
+    #hub-screen main input::placeholder,
+    #feature-panel-content input::placeholder,
+    #feature-panel-content textarea::placeholder { color: #71809e !important; }
+    #hub-screen main option, #feature-panel-content option {
+      background: #080f20 !important; color: #f1f5ff !important;
+    }
+
+    /* CBT exam screen */
+    #cbt-screen {
+      color: #edf2ff !important;
+      background:
+        radial-gradient(ellipse at 15% 0%,rgba(126,34,206,.16),transparent 28rem),
+        #030611 !important;
+    }
+    #cbt-screen > header {
+      color: #f8fafc !important;
+      background: linear-gradient(105deg,#07091a,#170d38 58%,#06272e) !important;
+      border-bottom: 1px solid rgba(168,85,247,.42) !important;
+      box-shadow: 0 5px 24px rgba(0,0,0,.5) !important;
+    }
+    #cbt-screen > header * { color: inherit; }
+    #cbt-main-col {
+      background: linear-gradient(145deg,#0b1427,#060a16) !important;
+      border: 1px solid rgba(139,92,246,.45) !important;
+      box-shadow: 0 0 22px rgba(139,92,246,.10),0 12px 35px rgba(0,0,0,.42) !important;
+    }
+    #cbt-main-col .text-slate-900,
+    #cbt-main-col .text-slate-800,
+    #cbt-main-col .text-slate-700,
+    #cbt-main-col .text-gray-900 { color: #f1f5ff !important; }
+    #cbt-main-col .text-slate-600,
+    #cbt-main-col .text-slate-500,
+    #cbt-main-col .text-gray-600,
+    #cbt-main-col .text-gray-500 { color: #aab8d0 !important; }
+    #q-text { color: #f1f5ff !important; }
+    #q-options > * {
+      background: #0a1426 !important;
+      color: #eaf0ff !important;
+      border: 1px solid rgba(100,116,180,.35) !important;
+    }
+    #q-options > *:hover {
+      border-color: rgba(34,211,238,.7) !important;
+      background: #101b34 !important;
+    }
+    #question-palette {
+      background: #080f20 !important;
+      color: #eaf0ff !important;
+      border: 1px solid rgba(168,85,247,.42) !important;
+      box-shadow: 0 0 18px rgba(139,92,246,.09) !important;
+    }
+    #question-palette .text-slate-700,
+    #question-palette .text-slate-600 { color: #cbd5e1 !important; }
+    #pdf-drawer {
+      background: #050914 !important;
+      color: #eaf0ff !important;
+      border-color: rgba(168,85,247,.5) !important;
+      box-shadow: -15px 0 45px rgba(0,0,0,.6) !important;
+    }
+    #review-container {
+      color: #eaf0ff !important;
+      background: #080f20 !important;
+    }
+
+    /* Scrollbars and responsive mobile layout */
+    * { scrollbar-color: #6d28d9 #080d1b; scrollbar-width: thin; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #080d1b; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#7c3aed,#0891b2); border-radius: 20px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #22d3ee !important;
+      outline-offset: 3px;
+    }
+    @media (max-width: 700px) {
+      #hub-screen > header { position: relative !important; }
+      #hub-screen main { padding: 13px 10px 32px !important; }
+      #neet-welcome-hero { border-radius: 18px !important; padding: 17px 13px !important; }
+      .neet-hero-copy h1 { font-size: clamp(23px,6.7vw,30px) !important; }
+      .neet-hero-mark { flex-basis: 75px !important; transform: scale(.65) !important; margin-right: -18px !important; }
+      .chapter-mcq-results { grid-template-columns: 1fr !important; }
+      .chapter-mcq-filters { grid-template-columns: 1fr 1fr !important; }
+      .chapter-mcq-filters label:last-child { grid-column: 1 / -1; }
+      .chapter-mcq-card { padding: 12px !important; }
+      #feature-panel { padding-left: 9px !important; padding-right: 9px !important; }
+      #feature-panel > div { padding: 13px !important; }
+      #cbt-main-col { padding: 13px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+  </style></head><body><h1>NEET Study Report</h1><p>Student: ${escapeHtml(currentUser?.name||"Student")} • Generated: ${new Date().toLocaleString()}</p><p>Total attempts: ${attempts.length}</p><table><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>${rows||"<tr><td colspan='6'>No test attempts yet.</td></tr>"}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+    });
+
+    applyLayoutMode();
     document.getElementById("btn-toggle-layout-hub")?.addEventListener("click", toggleLayoutMode);
     document.getElementById("btn-toggle-layout-cbt")?.addEventListener("click", toggleLayoutMode);
 
@@ -1135,16 +2055,6 @@
 
     // ==================== APP STATE ====================
     let currentUser = null;
-    let stopPublishedTestsSync = null;
-    document.getElementById("btn-copy-admin-uid")?.addEventListener("click", async () => {
-      try {
-        const uid = await window.FirebaseBridge.getFirebaseUid();
-        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(uid);
-        showNotice("इस Firebase UID को कॉपी करें और Firestore Rules में ADMIN_UID की जगह डालें:\\n\\n" + uid, "Admin Device UID");
-      } catch (err) {
-        showNotice("Firebase UID नहीं मिल पाया: " + (err.message || err), "Firebase Error");
-      }
-    });
     let topHubTab = "Test"; // "Test" | "DPP" | "Calendar"
     let testSubTab = "Topic Wise Test";
     let activeClass = "Class 11";
@@ -1268,7 +2178,6 @@
       const store = loadCalendarStore();
       store[phone] = map;
       saveCalendarStore(store);
-      if (currentUser?.phone === phone) scheduleCloudSync();
     }
 
     function createDefaultDayEntry(dateKey) {
@@ -1861,26 +2770,6 @@
     const forgotResetBox = document.getElementById("forgot-reset-box");
     const loginErrorMsg = document.getElementById("login-error-msg");
     const loginSubmitBtn = document.getElementById("btn-login-submit");
-    let verifiedPhoneForLogin = "";
-    document.getElementById("btn-send-otp").addEventListener("click", async () => {
-      const phone = phoneInput.value.trim();
-      if (!/^[6-9]\d{9}$/.test(phone)) { showLoginError("Valid 10-digit Indian mobile number डालें।"); return; }
-      try {
-        document.getElementById("phone-verified-status").textContent = "OTP भेजा जा रहा है…";
-        await window.FirebaseBridge.sendPhoneOtp(phone); verifiedPhoneForLogin = "";
-        document.getElementById("phone-verified-status").textContent = "+91 " + phone + " पर OTP भेज दिया गया है।"; showLoginError("");
-      } catch (err) { console.error(err); showLoginError(err.message || "OTP भेजने में समस्या हुई।"); }
-    });
-    document.getElementById("btn-verify-otp").addEventListener("click", async () => {
-      const phone = phoneInput.value.trim(), code = document.getElementById("student-otp").value.trim();
-      if (!/^[6-9]\d{9}$/.test(phone) || !/^\d{6}$/.test(code)) { showLoginError("फोन नंबर और 6 अंकों का OTP जाँचें।"); return; }
-      try {
-        const result = await window.FirebaseBridge.verifyPhoneOtp(code);
-        if (result.phoneNumber !== "+91" + phone) throw new Error("Verified phone number does not match.");
-        verifiedPhoneForLogin = phone; document.getElementById("phone-verified-status").textContent = "✓ Phone verified: +91 " + phone; showLoginError("");
-      } catch (err) { verifiedPhoneForLogin = ""; showLoginError(err.message || "OTP गलत या expire हो गया है।"); }
-    });
-    phoneInput.addEventListener("input", () => { if (verifiedPhoneForLogin && verifiedPhoneForLogin !== phoneInput.value.trim()) { verifiedPhoneForLogin = ""; document.getElementById("phone-verified-status").textContent = "नए नंबर के लिए OTP दोबारा verify करें।"; } });
 
     function showLoginError(msg) {
       if (!msg) { loginErrorMsg.classList.add("hidden"); loginErrorMsg.textContent = ""; return; }
@@ -1912,7 +2801,7 @@
         } else resBanner.classList.add("hidden");
       } else {
         passwordLabel.textContent = "Create Password";
-        passwordInput.placeholder = "Create a new password for this ID";
+        passwordInput.placeholder = "Create a password for this Student ID";
         loginSubmitBtn.textContent = "Create ID & Enter Hub →";
         forgotBtn.classList.add("hidden");
         sumEl.classList.add("hidden");
@@ -1934,7 +2823,7 @@
       const phone = phoneInput.value.trim();
       const newPass = document.getElementById("reset-new-password").value;
       const confPass = document.getElementById("reset-confirm-password").value;
-      if (!/^\d{10}$/.test(phone)) { showLoginError("Enter your 10-digit phone number first."); return; }
+      if (!/^\d{10}$/.test(phone)) { showLoginError("Enter your 10-digit Student ID first."); return; }
       if (!newPass || newPass.length < 4) { showLoginError("New password must be at least 4 characters."); return; }
       if (newPass !== confPass) { showLoginError("Passwords do not match."); return; }
       const db = loadAllUsersDB();
@@ -1967,9 +2856,9 @@
     document.getElementById("btn-quick-analytics").addEventListener("click", () => {
       const phone = phoneInput.value.trim();
       const pass = passwordInput.value;
-      if (!/^\d{10}$/.test(phone)) { showNotice("Enter your 10-digit phone number first.", "Phone Required"); return; }
+      if (!/^\d{10}$/.test(phone)) { showNotice("Enter your 10-digit Student ID first.", "Phone Required"); return; }
       const db = loadAllUsersDB();
-      if (!db[phone]) { showNotice("No account found for this phone ID. Please create password and login first.", "ID Not Found"); return; }
+      if (!db[phone]) { showNotice("No account found for this Student ID. Create an ID and password first.", "ID Not Found"); return; }
       if (db[phone].password && db[phone].password !== pass) {
         showLoginError("Incorrect password. Use Forgot Password to reset.");
         forgotBtn.classList.remove("hidden");
@@ -1997,20 +2886,11 @@
       }
     }
 
-    let cloudSyncTimer = null;
-    function scheduleCloudSync() {
-      if (!currentUser || !window.FirebaseBridge) return;
-      clearTimeout(cloudSyncTimer);
-      cloudSyncTimer = setTimeout(() => syncCurrentUserToFirebase().catch(err => { console.warn("Automatic cloud sync failed", err); window.FirebaseBridge?.setCloudBadge("Save failed", "err"); }), 700);
-    }
-
     async function syncCurrentUserToFirebase(extra = {}) {
       if (!currentUser || !window.FirebaseBridge) return;
       const phone = currentUser.phone;
       const db = loadAllUsersDB();
-      const sourceRecord = db[phone] || { name: currentUser.name, attempts: [], activeSession: null };
-      // Never upload the legacy local password field to Firestore.
-      const { password: _localOnlyPassword, ...userRecord } = sourceRecord;
+      const userRecord = db[phone] || { name: currentUser.name, attempts: [], activeSession: null };
       await window.FirebaseBridge.pushUserCloud(phone, {
         name: currentUser.name,
         userRecord,
@@ -2025,14 +2905,13 @@
       e.preventDefault();
       const phone = phoneInput.value.trim();
       const pass = passwordInput.value;
-      if (!/^\d{10}$/.test(phone)) { showLoginError("Enter a valid 10-digit phone number."); return; }
-      if (verifiedPhoneForLogin !== phone || !window.FirebaseBridge?.auth?.currentUser?.phoneNumber) { showLoginError("पहले Send OTP दबाकर अपने फोन नंबर को Verify करें।"); return; }
+      if (!/^\d{10}$/.test(phone)) { showLoginError("Enter a valid 10-digit Student ID."); return; }
       if (!pass || pass.length < 4) { showLoginError("Password must be at least 4 characters."); return; }
       const db = loadAllUsersDB();
       const existing = db[phone];
       if (existing && existing.password) {
         if (existing.password !== pass) {
-          showLoginError("Incorrect password for this Phone ID. Click 'Forgot Password?' to recreate it.");
+          showLoginError("Incorrect password for this Student ID.");
           forgotBtn.classList.remove("hidden");
           return;
         }
@@ -2047,23 +2926,6 @@
       openHub();
       if (window.FirebaseBridge) {
         try {
-          if (stopPublishedTestsSync) stopPublishedTestsSync();
-          stopPublishedTestsSync = window.FirebaseBridge.subscribePublishedTests((remoteTests) => {
-            const localTests = loadCustomTests();
-            let changed = false;
-            Object.entries(remoteTests || {}).forEach(([testId, testData]) => {
-              const old = localTests[testId];
-              const remoteStamp = testData.updatedAt || 0;
-              if (!old || old.published !== true || JSON.stringify(old) !== JSON.stringify(testData)) {
-                localTests[testId] = { ...(old || {}), ...testData, published: true };
-                changed = true;
-              }
-            });
-            if (changed) {
-              saveCustomTests(localTests);
-              if (currentUser && currentUser.phone === phone) openHub();
-            }
-          }, (err) => console.warn("Shared test sync unavailable:", err));
           const cloudData = await window.FirebaseBridge.pullUserCloud(phone);
           if (cloudData) { mergeCloudDataIntoLocal(phone, cloudData); openHub(); }
           await syncCurrentUserToFirebase();
@@ -2151,18 +3013,6 @@
         questions: qs
       };
       saveCustomTests(custom);
-      let sharedPublished = false;
-      if (currentUser && window.FirebaseBridge) {
-        try {
-          await window.FirebaseBridge.publishTest(id, custom[id], currentUser.phone);
-          custom[id].published = true;
-          saveCustomTests(custom);
-          sharedPublished = true;
-        } catch (err) {
-          console.warn("Shared test publish failed:", err);
-          showNotice("Test आपके फोन में सेव हो गया है, लेकिन सभी विद्यार्थियों तक Publish नहीं हुआ। Firebase Firestore Rules में published_tests के read/write access की अनुमति जरूरी है।", "Cloud Publish Failed");
-        }
-      }
       if (pendingModalPdfFile) {
         await saveTestPdf(id, pendingModalPdfFile, pendingModalPdfFile.name).catch(() => {});
         if (currentUser && window.FirebaseBridge) {
@@ -2172,10 +3022,7 @@
       }
       if (currentUser) syncCurrentUserToFirebase();
       modal.classList.add("hidden");
-      showNotice(sharedPublished
-        ? `Saved and published ${qs.length} question(s) in ${mSlot.value}. All connected students will receive it automatically.`
-        : `Saved ${qs.length} question(s) into ${mSlot.value}. Cloud publishing needs Firebase Rules setup.`,
-        sharedPublished ? "Published to All Students" : "Saved Locally");
+      showNotice(`Saved ${qs.length} question(s) into ${mSlot.value}!`, "Saved");
       if (currentUser) openHub();
     });
 
@@ -2235,6 +3082,7 @@
       const qs = activeTest.questions;
       currentIdx = Math.min(Math.max(0, idx), qs.length - 1);
       const q = qs[currentIdx];
+      updateBookmarkButton();
       if (statuses[currentIdx] === "not_visited") statuses[currentIdx] = "not_answered";
       document.getElementById("q-number-badge").textContent = q.pdfQNo || `Q.${currentIdx + 1}`;
       document.getElementById("q-tag-badge").textContent = q.subject || `${activeTest.className} • ${activeTest.subject}`;
@@ -2395,7 +3243,7 @@
           const u = latest.answers[idx]; const ok = u === q.correct;
           const card = document.createElement("div");
           card.className = `p-4 rounded-xl border ${ok ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40"}`;
-          card.innerHTML = `<div class="text-xs font-extrabold mb-1">Q.${idx + 1} (${ok ? "+4" : u == null ? "0" : "-1"})</div><div class="text-sm font-semibold mb-2">${formatHtmlContent(q.question)}</div><div class="text-xs text-slate-700">${(q.options || []).map((o, oi) => `<div><strong>${labels[oi]}.</strong> ${formatHtmlContent(o)} ${oi === q.correct ? "✅" : u === oi ? "❌" : ""}</div>`).join("")}</div>`;
+          card.innerHTML = `<div class="text-xs font-extrabold mb-1">Q.${idx + 1} (${ok ? "+4" : u == null ? "0" : "-1"})</div><div class="text-sm font-semibold mb-2">${formatHtmlContent(q.question)}</div><div class="text-xs text-slate-700">${(q.options || []).map((o, oi) => `<div><strong>${labels[oi]}.</strong> ${formatHtmlContent(o)} ${oi === q.correct ? "✅" : u === oi ? "❌" : ""}</div>`).join("")}</div><div class="mt-3 rounded-lg bg-indigo-50 border border-indigo-100 p-3 text-xs"><strong>NCERT / Explanation:</strong><div class="mt-1">${q.explanation ? formatHtmlContent(q.explanation) : "इस प्रश्न के लिए explanation अभी जोड़ा नहीं गया है। Admin Question Bank में explanation भरें।"}</div></div>`;
           box.appendChild(card);
         });
         typesetMath(box);
@@ -2408,7 +3256,7 @@
     document.getElementById("analytics-filter").addEventListener("change", e => openResultsScreen(null, e.target.value));
     document.getElementById("btn-hub-all-analytics").addEventListener("click", () => openResultsScreen(null, "ALL"));
     document.getElementById("btn-back-to-hub").addEventListener("click", openHub);
-    function logout() { clearInterval(timerInterval); if (stopPublishedTestsSync) { stopPublishedTestsSync(); stopPublishedTestsSync = null; } currentUser = null; activeTest = null; showScreen(loginScreen); checkLoginPreview(); }
+    function logout() { clearInterval(timerInterval); currentUser = null; activeTest = null; showScreen(loginScreen); checkLoginPreview(); }
     document.getElementById("btn-logout").addEventListener("click", logout);
     document.getElementById("btn-switch-user").addEventListener("click", logout);
 
