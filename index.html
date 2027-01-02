@@ -326,6 +326,40 @@
     }
 
   </style>
+
+<style id="mobile-cbt-fullscreen-fix">
+@media (max-width: 700px) {
+  body.mobile-cbt-active { overflow: hidden !important; height: 100dvh !important; }
+  body.mobile-cbt-active #cbt-screen {
+    position: fixed !important; inset: 0 !important; z-index: 9990 !important;
+    width: 100vw !important; height: 100dvh !important; max-height: 100dvh !important;
+    overflow: hidden !important; margin: 0 !important; border-radius: 0 !important;
+    padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)) !important;
+    display: flex !important; flex-direction: column !important;
+  }
+  body.mobile-cbt-active #cbt-screen .cbt-question-area,
+  body.mobile-cbt-active #cbt-screen #question-container {
+    min-height: 0 !important; flex: 1 1 auto !important; overflow: auto !important;
+  }
+  body.mobile-cbt-active #q-text { font-size: clamp(15px, 4vw, 19px) !important; line-height: 1.35 !important; }
+  body.mobile-cbt-active #q-options { display: grid !important; gap: 6px !important; }
+  body.mobile-cbt-active #q-options button,
+  body.mobile-cbt-active #q-options label { padding: 8px 10px !important; min-height: 36px !important; font-size: 14px !important; }
+  body.mobile-cbt-active #q-text img,
+  body.mobile-cbt-active #q-options img { max-width: 100% !important; max-height: 16vh !important; object-fit: contain !important; }
+  body.mobile-cbt-active #question-palette,
+  body.mobile-cbt-active .question-palette { display: none !important; }
+  body.mobile-cbt-active #btn-save-next,
+  body.mobile-cbt-active #btn-prev,
+  body.mobile-cbt-active #btn-next,
+  body.mobile-cbt-active #btn-mark-review { padding: 7px 9px !important; font-size: 12px !important; min-height: 34px !important; }
+  #btn-mobile-fullscreen { white-space: nowrap; }
+}
+@keyframes cbtQuestionFlash { from { opacity: .72; transform: translateX(3px); } to { opacity: 1; transform: translateX(0); } }
+body.mobile-cbt-active.cbt-question-flash #q-text,
+body.mobile-cbt-active.cbt-question-flash #q-options { animation: cbtQuestionFlash .18s ease-out; }
+</style>
+
 </head>
 <body class="bg-slate-100/90 text-slate-900 min-h-screen selection:bg-indigo-100 selection:text-indigo-900">
 
@@ -2508,134 +2542,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     .premium-action:hover { border-color:rgba(103,232,249,.45); background:rgba(34,211,238,.08); transform:translateY(-1px); }
     .premium-attempt { display:flex; align-items:center; justify-content:space-between; gap:1rem; border:1px solid rgba(148,163,184,.12); border-radius:.85rem; background:rgba(2,6,23,.25); padding:.7rem .8rem; }
     @media(max-width:480px) { #premium-studio { padding:.4rem; } .premium-card { padding:.9rem; border-radius:1rem; } .premium-stat { padding:.7rem; } }
-</style></head><body><h1>NEET Study Report</h1><p>Student: ${escapeHtml(currentUser?.name||"Student")} • Generated: ${new Date().toLocaleString()}</p><p>Total attempts: ${attempts.length}</p><table><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>${rows||"<tr><td colspan='6'>No test attempts yet.</td></tr>"}</tbody></table><script>window.onload=()=>window.print()<\/script>
-<style id="mobile-fullscreen-cbt-upgrade">
-@media (max-width: 700px) {
-  html, body { min-height:100%; }
-  body.mobile-cbt-active { overflow:hidden !important; }
-  body.mobile-cbt-active #cbt-screen {
-    height:100dvh !important; min-height:100dvh !important; max-height:100dvh !important;
-    overflow:hidden !important; display:flex !important; flex-direction:column !important;
-  }
-  body.mobile-cbt-active #cbt-screen > header {
-    position:relative !important; top:auto !important; flex:0 0 auto !important;
-    padding:6px 8px !important; z-index:40;
-  }
-  body.mobile-cbt-active #cbt-screen > header > div {
-    gap:5px !important; flex-wrap:nowrap !important;
-  }
-  body.mobile-cbt-active #cbt-screen #cbt-breadcrumb { font-size:9px !important; }
-  body.mobile-cbt-active #cbt-screen #cbt-test-title {
-    font-size:11px !important; line-height:1.15 !important; max-width:31vw;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
-  body.mobile-cbt-active #cbt-screen #timer-display {
-    padding:4px 7px !important; font-size:12px !important; white-space:nowrap;
-  }
-  body.mobile-cbt-active #cbt-screen #btn-toggle-layout-cbt,
-  body.mobile-cbt-active #cbt-screen #btn-cbt-pdf,
-  body.mobile-cbt-active #cbt-screen #btn-cbt-hub,
-  body.mobile-cbt-active #cbt-screen #btn-submit-test,
-  body.mobile-cbt-active #cbt-screen #btn-mobile-fullscreen {
-    padding:5px 7px !important; font-size:10px !important; white-space:nowrap;
-  }
-  body.mobile-cbt-active #cbt-screen .stackable-grid {
-    display:flex !important; flex:1 1 auto !important; min-height:0 !important;
-    height:auto !important; width:100% !important; max-width:none !important;
-    overflow:hidden !important; padding:6px !important; gap:0 !important;
-  }
-  body.mobile-cbt-active #cbt-main-col {
-    width:100% !important; min-width:0 !important; height:100% !important;
-    min-height:0 !important; max-height:100% !important; overflow:hidden !important;
-    padding:9px !important; border-radius:13px !important; gap:6px !important;
-    display:flex !important; flex-direction:column !important; justify-content:space-between !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:first-child {
-    min-height:0 !important; flex:1 1 auto !important; overflow:hidden !important;
-    display:flex !important; flex-direction:column !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:first-child > .flex:first-child {
-    flex:0 0 auto !important; padding-bottom:5px !important;
-  }
-  body.mobile-cbt-active #q-text {
-    margin-top:7px !important; font-size:clamp(12px, 3.45vw, 15px) !important;
-    line-height:1.28 !important; overflow:hidden !important; flex:0 1 auto !important;
-  }
-  body.mobile-cbt-active #btn-bookmark-current {
-    padding:4px 7px !important; font-size:10px !important;
-  }
-  body.mobile-cbt-active #q-diagram { margin-top:5px !important; max-height:16vh !important; overflow:hidden !important; }
-  body.mobile-cbt-active #q-diagram img { max-height:15vh !important; width:auto !important; max-width:100% !important; object-fit:contain !important; }
-  body.mobile-cbt-active #q-options {
-    margin-top:7px !important; display:grid !important; grid-template-columns:1fr !important;
-    gap:5px !important; min-height:0 !important; overflow:hidden !important;
-  }
-  body.mobile-cbt-active #q-options > * {
-    padding:7px 8px !important; margin:0 !important; border-radius:9px !important;
-    font-size:clamp(11px, 3.1vw, 13px) !important; line-height:1.22 !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:last-child {
-    flex:0 0 auto !important; padding-top:6px !important; gap:5px !important;
-    display:flex !important; flex-direction:column !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:last-child > div {
-    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:5px !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:last-child > div:last-child {
-    grid-template-columns:1fr 1fr !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:last-child button {
-    min-width:0 !important; padding:7px 4px !important; font-size:10px !important;
-    line-height:1.15 !important; border-radius:8px !important;
-  }
-  body.mobile-cbt-active #palette-aside { display:none !important; }
-  body.mobile-cbt-active #cbt-screen.cbt-question-flash #cbt-main-col { animation:cbtQuestionIn .18s ease-out; }
-  @keyframes cbtQuestionIn { from { opacity:.78; transform:translateX(5px); } to { opacity:1; transform:translateX(0); } }
-  body.mobile-cbt-active #q-text img,
-  body.mobile-cbt-active #q-options img { max-width:100% !important; max-height:12vh !important; object-fit:contain !important; }
-}
-</style>
-<script id="mobile-fullscreen-cbt-controller">
-(function(){
-  const screen = document.getElementById('cbt-screen');
-  if (!screen) return;
-  const headerTools = screen.querySelector('#timer-display')?.parentElement;
-  if (headerTools && !document.getElementById('btn-mobile-fullscreen')) {
-    const b = document.createElement('button');
-    b.type='button'; b.id='btn-mobile-fullscreen'; b.textContent='⛶ Full';
-    b.className='px-2 py-1 rounded-lg bg-cyan-600 text-white text-xs font-extrabold';
-    b.title='Enter or exit phone full-screen mode';
-    headerTools.insertBefore(b, document.getElementById('btn-cbt-hub'));
-    b.addEventListener('click', async()=>{
-      try {
-        if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
-        else await document.exitFullscreen?.();
-      } catch(e) { b.textContent='⛶ Full'; }
-    });
-    document.addEventListener('fullscreenchange',()=>{
-      b.textContent=document.fullscreenElement?'⛶ Exit':'⛶ Full';
-    });
-  }
-  function syncMode(){
-    const active = window.matchMedia('(max-width: 700px)').matches && !screen.classList.contains('hidden');
-    document.body.classList.toggle('mobile-cbt-active', active);
-  }
-  const observer = new MutationObserver(syncMode);
-  observer.observe(screen,{attributes:true,attributeFilter:['class']});
-  window.addEventListener('resize',syncMode);
-  syncMode();
-  ['btn-save-next','btn-prev','btn-next','btn-mark-review'].forEach(id=>{
-    document.getElementById(id)?.addEventListener('click',()=>{
-      screen.classList.remove('cbt-question-flash');
-      void screen.offsetWidth;
-      screen.classList.add('cbt-question-flash');
-      setTimeout(()=>screen.classList.remove('cbt-question-flash'),220);
-    });
-  });
-})();
-</script>
-
-</body></html>`);w.document.close();
+</style></head><body><h1>NEET Study Report</h1><p>Student: ${escapeHtml(currentUser?.name||"Student")} • Generated: ${new Date().toLocaleString()}</p><p>Total attempts: ${attempts.length}</p><table><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>${rows||"<tr><td colspan='6'>No test attempts yet.</td></tr>"}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
     });
 
     applyLayoutMode();
@@ -4188,129 +4095,59 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
   </script>
 
-<style id="mobile-fullscreen-cbt-upgrade">
-@media (max-width: 700px) {
-  html, body { min-height:100%; }
-  body.mobile-cbt-active { overflow:hidden !important; }
-  body.mobile-cbt-active #cbt-screen {
-    height:100dvh !important; min-height:100dvh !important; max-height:100dvh !important;
-    overflow:hidden !important; display:flex !important; flex-direction:column !important;
-  }
-  body.mobile-cbt-active #cbt-screen > header {
-    position:relative !important; top:auto !important; flex:0 0 auto !important;
-    padding:6px 8px !important; z-index:40;
-  }
-  body.mobile-cbt-active #cbt-screen > header > div {
-    gap:5px !important; flex-wrap:nowrap !important;
-  }
-  body.mobile-cbt-active #cbt-screen #cbt-breadcrumb { font-size:9px !important; }
-  body.mobile-cbt-active #cbt-screen #cbt-test-title {
-    font-size:11px !important; line-height:1.15 !important; max-width:31vw;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
-  body.mobile-cbt-active #cbt-screen #timer-display {
-    padding:4px 7px !important; font-size:12px !important; white-space:nowrap;
-  }
-  body.mobile-cbt-active #cbt-screen #btn-toggle-layout-cbt,
-  body.mobile-cbt-active #cbt-screen #btn-cbt-pdf,
-  body.mobile-cbt-active #cbt-screen #btn-cbt-hub,
-  body.mobile-cbt-active #cbt-screen #btn-submit-test,
-  body.mobile-cbt-active #cbt-screen #btn-mobile-fullscreen {
-    padding:5px 7px !important; font-size:10px !important; white-space:nowrap;
-  }
-  body.mobile-cbt-active #cbt-screen .stackable-grid {
-    display:flex !important; flex:1 1 auto !important; min-height:0 !important;
-    height:auto !important; width:100% !important; max-width:none !important;
-    overflow:hidden !important; padding:6px !important; gap:0 !important;
-  }
-  body.mobile-cbt-active #cbt-main-col {
-    width:100% !important; min-width:0 !important; height:100% !important;
-    min-height:0 !important; max-height:100% !important; overflow:hidden !important;
-    padding:9px !important; border-radius:13px !important; gap:6px !important;
-    display:flex !important; flex-direction:column !important; justify-content:space-between !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:first-child {
-    min-height:0 !important; flex:1 1 auto !important; overflow:hidden !important;
-    display:flex !important; flex-direction:column !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:first-child > .flex:first-child {
-    flex:0 0 auto !important; padding-bottom:5px !important;
-  }
-  body.mobile-cbt-active #q-text {
-    margin-top:7px !important; font-size:clamp(12px, 3.45vw, 15px) !important;
-    line-height:1.28 !important; overflow:hidden !important; flex:0 1 auto !important;
-  }
-  body.mobile-cbt-active #btn-bookmark-current {
-    padding:4px 7px !important; font-size:10px !important;
-  }
-  body.mobile-cbt-active #q-diagram { margin-top:5px !important; max-height:16vh !important; overflow:hidden !important; }
-  body.mobile-cbt-active #q-diagram img { max-height:15vh !important; width:auto !important; max-width:100% !important; object-fit:contain !important; }
-  body.mobile-cbt-active #q-options {
-    margin-top:7px !important; display:grid !important; grid-template-columns:1fr !important;
-    gap:5px !important; min-height:0 !important; overflow:hidden !important;
-  }
-  body.mobile-cbt-active #q-options > * {
-    padding:7px 8px !important; margin:0 !important; border-radius:9px !important;
-    font-size:clamp(11px, 3.1vw, 13px) !important; line-height:1.22 !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:last-child {
-    flex:0 0 auto !important; padding-top:6px !important; gap:5px !important;
-    display:flex !important; flex-direction:column !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:last-child > div {
-    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:5px !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:last-child > div:last-child {
-    grid-template-columns:1fr 1fr !important;
-  }
-  body.mobile-cbt-active #cbt-main-col > div:last-child button {
-    min-width:0 !important; padding:7px 4px !important; font-size:10px !important;
-    line-height:1.15 !important; border-radius:8px !important;
-  }
-  body.mobile-cbt-active #palette-aside { display:none !important; }
-  body.mobile-cbt-active #cbt-screen.cbt-question-flash #cbt-main-col { animation:cbtQuestionIn .18s ease-out; }
-  @keyframes cbtQuestionIn { from { opacity:.78; transform:translateX(5px); } to { opacity:1; transform:translateX(0); } }
-  body.mobile-cbt-active #q-text img,
-  body.mobile-cbt-active #q-options img { max-width:100% !important; max-height:12vh !important; object-fit:contain !important; }
-}
-</style>
 <script id="mobile-fullscreen-cbt-controller">
-(function(){
-  const screen = document.getElementById('cbt-screen');
-  if (!screen) return;
-  const headerTools = screen.querySelector('#timer-display')?.parentElement;
-  if (headerTools && !document.getElementById('btn-mobile-fullscreen')) {
-    const b = document.createElement('button');
-    b.type='button'; b.id='btn-mobile-fullscreen'; b.textContent='⛶ Full';
-    b.className='px-2 py-1 rounded-lg bg-cyan-600 text-white text-xs font-extrabold';
-    b.title='Enter or exit phone full-screen mode';
-    headerTools.insertBefore(b, document.getElementById('btn-cbt-hub'));
-    b.addEventListener('click', async()=>{
-      try {
-        if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
-        else await document.exitFullscreen?.();
-      } catch(e) { b.textContent='⛶ Full'; }
-    });
-    document.addEventListener('fullscreenchange',()=>{
-      b.textContent=document.fullscreenElement?'⛶ Exit':'⛶ Full';
+(function () {
+  function initMobileCBT() {
+    const screen = document.getElementById('cbt-screen');
+    if (!screen || screen.dataset.mobileCbtInit === '1') return;
+    screen.dataset.mobileCbtInit = '1';
+
+    const timer = document.getElementById('timer-display');
+    const headerTools = timer ? timer.parentElement : screen;
+    if (!document.getElementById('btn-mobile-fullscreen')) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = 'btn-mobile-fullscreen';
+      button.textContent = '⛶ Full';
+      button.className = 'px-2 py-1 rounded-lg bg-cyan-600 text-white text-xs font-extrabold';
+      button.addEventListener('click', async function () {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+          } else if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          }
+        } catch (error) {
+          button.title = 'Browser ne full-screen permission nahi di. Chrome menu se Add to Home screen use karein.';
+        }
+      });
+      headerTools.insertBefore(button, headerTools.firstChild);
+      document.addEventListener('fullscreenchange', function () {
+        button.textContent = document.fullscreenElement ? '⛶ Exit' : '⛶ Full';
+      });
+    }
+
+    function syncMode() {
+      const isMobile = window.matchMedia('(max-width: 700px)').matches;
+      const isOpen = !screen.classList.contains('hidden');
+      document.body.classList.toggle('mobile-cbt-active', isMobile && isOpen);
+    }
+    new MutationObserver(syncMode).observe(screen, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', syncMode);
+    syncMode();
+
+    ['btn-save-next', 'btn-prev', 'btn-next', 'btn-mark-review'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', function () {
+        screen.classList.remove('cbt-question-flash');
+        void screen.offsetWidth;
+        screen.classList.add('cbt-question-flash');
+        window.setTimeout(function () { screen.classList.remove('cbt-question-flash'); }, 220);
+      });
     });
   }
-  function syncMode(){
-    const active = window.matchMedia('(max-width: 700px)').matches && !screen.classList.contains('hidden');
-    document.body.classList.toggle('mobile-cbt-active', active);
-  }
-  const observer = new MutationObserver(syncMode);
-  observer.observe(screen,{attributes:true,attributeFilter:['class']});
-  window.addEventListener('resize',syncMode);
-  syncMode();
-  ['btn-save-next','btn-prev','btn-next','btn-mark-review'].forEach(id=>{
-    document.getElementById(id)?.addEventListener('click',()=>{
-      screen.classList.remove('cbt-question-flash');
-      void screen.offsetWidth;
-      screen.classList.add('cbt-question-flash');
-      setTimeout(()=>screen.classList.remove('cbt-question-flash'),220);
-    });
-  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileCBT);
+  else initMobileCBT();
 })();
 </script>
 
