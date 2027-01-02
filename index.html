@@ -326,6 +326,341 @@
     }
 
   </style>
+
+  <style>
+  /* NEET CBT HUB - PREMIUM NEON LOOK */
+  body {
+    background:
+      radial-gradient(circle at 15% 15%, #123c70 0%, transparent 35%),
+      radial-gradient(circle at 85% 80%, #40105c 0%, transparent 35%),
+      #080d1c !important;
+    color: #f1f5ff !important;
+    background-attachment: fixed !important;
+  }
+
+  /* Screens transparent taaki body ka neon gradient dikhe */
+  #hub-screen,
+  #cbt-screen,
+  #result-screen {
+    background: transparent !important;
+  }
+
+  /* Glass effect cards, panels aur modals par */
+  .card, .panel, .dashboard-card, .modal,
+  .slot-card, #feature-panel > div, #cbt-main-col, #palette-aside,
+  #hub-screen main [class*="rounded-2xl"][class*="bg-white"] {
+    background: rgba(18, 30, 55, 0.78) !important;
+    border: 1px solid rgba(0, 220, 255, 0.25) !important;
+    border-radius: 18px !important;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 30px rgba(0, 180, 255, 0.10) !important;
+  }
+
+  /* Neon buttons */
+  button {
+    transition: all .25s ease !important;
+    border-radius: 12px !important;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(0, 220, 255, .45);
+  }
+
+  /* Smooth appearance */
+  .card, .panel, section {
+    animation: premiumEnter .5s ease both;
+  }
+
+  @keyframes premiumEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  </style>
+
+  <style id="neet-premium-neon-theme">
+    /* NEET CBT HUB — Premium blue/purple neon theme */
+    :root {
+      color-scheme: dark;
+      --neet-glass: rgba(18, 30, 55, .82);
+      --neet-border: rgba(0, 220, 255, .25);
+      --neet-glow: rgba(0, 180, 255, .12);
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: #080d1c !important;
+    }
+    body {
+      background:
+        radial-gradient( circle at 15% 15%, rgba(18, 60, 112, .95) 0%, transparent 35%),
+        radial-gradient( circle at 85% 80%, rgba(64, 16, 92, .9) 0%, transparent 35%),
+        #080d1c !important;
+      background-attachment: fixed !important;
+      color: #f1f5ff;
+    }
+
+    /* Let the page background show through the main app screens. */
+    #login-screen, #hub-screen, #cbt-screen, #result-screen {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+    #login-screen > div,
+    #hub-screen > header,
+    #result-screen > div > div,
+    #cbt-main-col, #palette-aside,
+    #feature-panel > div,
+    .slot-card, .card, .panel, .dashboard-card, .modal {
+      background: var(--neet-glass) !important;
+      color: #f1f5ff;
+      border: 1px solid var(--neet-border) !important;
+      border-radius: 18px !important;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px var(--neet-glow) !important;
+    }
+
+    /* Tailwind white/slate surfaces inside hub, login and result. */
+    #login-screen .bg-white,
+    #hub-screen .bg-white,
+    #hub-screen .bg-slate-50,
+    #hub-screen .bg-slate-100,
+    #result-screen .bg-white,
+    #result-screen .bg-slate-100 {
+      background-color: rgba(18, 30, 55, .82) !important;
+      color: #f1f5ff !important;
+      border-color: rgba(0, 220, 255, .2) !important;
+    }
+    #hub-screen header, #hub-screen nav {
+      background-color: rgba(8, 13, 28, .88) !important;
+      color: #f1f5ff !important;
+      border-color: rgba(0, 220, 255, .2) !important;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    button {
+      border-radius: 12px;
+      transition: box-shadow .25s ease, filter .25s ease, border-color .25s ease !important;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      button:hover {
+        box-shadow: 0 0 18px rgba(0, 220, 255, .35);
+        filter: brightness(1.08);
+      }
+    }
+
+    .slot-card, .card, .panel, .dashboard-card {
+      transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+    }
+    @keyframes neetPremiumEnter {
+      from { opacity: 0; translate: 0 8px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    #hub-screen main > *, #login-screen > div, #result-screen > div {
+      animation: neetPremiumEnter .45s ease both;
+    }
+
+    /* Keep form fields readable on the dark theme. */
+    input, textarea, select {
+      color: #f1f5ff;
+      border-color: rgba(148, 163, 184, .35) !important;
+    }
+    input::placeholder, textarea::placeholder { color: #94a3b8; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+<style id="neet-question-option-text-colors">
+/* Question text: green */
+#q-text,
+#q-text p,
+#q-text span,
+#q-text strong,
+#q-text em,
+#q-text div {
+  color: #22c55e !important;
+}
+
+/* Four answer choices: black readable text.
+   A light option tile is required so black text remains visible on the existing dark page. */
+#q-options > button {
+  background: #f8fafc !important;
+  color: #000000 !important;
+  border-color: #64748b !important;
+}
+
+#q-options > button > span:last-child,
+#q-options > button > span:last-child *,
+#q-options > button > span:first-child {
+  color: #000000 !important;
+}
+
+/* Keep selected option visibly selected, with black text */
+#q-options > button.border-indigo-600,
+#q-options > button[class*="border-indigo-600"] {
+  background: #e2e8f0 !important;
+  color: #000000 !important;
+  border: 2px solid #0891b2 !important;
+}
+
+/* Keep question and option text readable on small screens too */
+#q-text { line-height: 1.6 !important; }
+#q-options > button { font-weight: 600 !important; }
+</style>
+
+
+<style id="neet-option-muted-colors">
+/* Softer option strips; selected option text black, unselected option text green. */
+#q-options > button {
+  background: #dce4ed !important;
+  border-color: #aab8c8 !important;
+  color: #15803d !important;
+  box-shadow: none !important;
+}
+#q-options > button > span:last-child,
+#q-options > button > span:last-child * { color: #15803d !important; }
+#q-options > button > span:first-child {
+  background: #cbd5e1 !important;
+  color: #166534 !important;
+}
+#q-options > button.bg-indigo-50,
+#q-options > button[class*="border-indigo-600"] {
+  background: #cbd5e1 !important;
+  border-color: #64748b !important;
+  color: #000000 !important;
+}
+#q-options > button.bg-indigo-50 > span:last-child,
+#q-options > button.bg-indigo-50 > span:last-child *,
+#q-options > button[class*="border-indigo-600"] > span:last-child,
+#q-options > button[class*="border-indigo-600"] > span:last-child * { color: #000000 !important; }
+#q-options > button.bg-indigo-50 > span:first-child,
+#q-options > button[class*="border-indigo-600"] > span:first-child {
+  background: #94a3b8 !important; color: #000000 !important;
+}
+</style>
+
+<style id="neet-final-option-and-filter-colors">
+/* Answer options: all four labels/text stay black; selected strip is soft blue, never green. */
+#q-options > button {
+  background: #dce4ed !important;
+  border: 2px solid #aab8c8 !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+#q-options > button > span,
+#q-options > button > span * {
+  color: #000000 !important;
+}
+#q-options > button > span:first-child {
+  background: #cbd5e1 !important;
+  color: #000000 !important;
+}
+/* Selected answer */
+#q-options > button.bg-indigo-50,
+#q-options > button[class*="border-indigo-600"] {
+  background: #bfdbfe !important;
+  border-color: #3b82f6 !important;
+  color: #000000 !important;
+}
+#q-options > button.bg-indigo-50 > span,
+#q-options > button.bg-indigo-50 > span *,
+#q-options > button[class*="border-indigo-600"] > span,
+#q-options > button[class*="border-indigo-600"] > span * {
+  color: #000000 !important;
+}
+#q-options > button.bg-indigo-50 > span:first-child,
+#q-options > button[class*="border-indigo-600"] > span:first-child {
+  background: #93c5fd !important;
+  color: #000000 !important;
+}
+/* BTS / SBTS / Class and related filter strips: replace white with deep navy. */
+#secondary-filter-controls button,
+#tertiary-filter-controls button,
+#nested-level-2-bar button {
+  background: #1e3a5f !important;
+  border: 1px solid #45678e !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+#secondary-filter-controls button:hover,
+#tertiary-filter-controls button:hover,
+#nested-level-2-bar button:hover {
+  background: #294f7b !important;
+  color: #ffffff !important;
+}
+#secondary-filter-controls button:focus-visible,
+#tertiary-filter-controls button:focus-visible,
+#nested-level-2-bar button:focus-visible {
+  outline: 2px solid #7dd3fc !important;
+  outline-offset: 2px !important;
+}
+</style>
+
+
+<style id="neet-option-text-black-final-fix">
+/* Force every character inside all four answer options to black, including selected options and nested math/text. */
+#q-options > button,
+#q-options > button *,
+#q-options > button span,
+#q-options > button span *,
+#q-options > button mjx-container,
+#q-options > button mjx-container * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  text-shadow: none !important;
+}
+#q-options > button {
+  background: #dce4ed !important;
+}
+#q-options > button.border-indigo-600,
+#q-options > button[class*="border-indigo-600"] {
+  background: #bfdbfe !important;
+  border-color: #3b82f6 !important;
+}
+</style>
+
+
+<style id="password-text-black-fix">
+/* Password fields: make typed characters and placeholder clearly black */
+#student-password, #reset-new-password, #reset-confirm-password,
+input[type="password"] {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  caret-color: #000000 !important;
+}
+#student-password::placeholder, #reset-new-password::placeholder,
+#reset-confirm-password::placeholder, input[type="password"]::placeholder {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+</style>
+
+
+<style id="neet-explanation-dark-text-and-chart-legend">
+/* Explanation text: clearly readable dark black */
+#review-container, #review-container p, #review-container div, #review-container span,
+#review-container strong, #review-container b, .explanation, [class*="explanation"] {
+  color: #080808 !important;
+  font-weight: 600;
+}
+#review-container strong, #review-container b { font-weight: 800 !important; }
+#review-container .text-slate-700, #review-container .text-slate-600,
+#review-container .text-gray-700, #review-container .text-gray-600 { color: #080808 !important; }
+</style>
+
 </head>
 <body class="bg-slate-100/90 text-slate-900 min-h-screen selection:bg-indigo-100 selection:text-indigo-900">
 
@@ -2508,7 +2843,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     .premium-action:hover { border-color:rgba(103,232,249,.45); background:rgba(34,211,238,.08); transform:translateY(-1px); }
     .premium-attempt { display:flex; align-items:center; justify-content:space-between; gap:1rem; border:1px solid rgba(148,163,184,.12); border-radius:.85rem; background:rgba(2,6,23,.25); padding:.7rem .8rem; }
     @media(max-width:480px) { #premium-studio { padding:.4rem; } .premium-card { padding:.9rem; border-radius:1rem; } .premium-stat { padding:.7rem; } }
-</style></head><body><h1>NEET Study Report</h1><p>Student: ${escapeHtml(currentUser?.name||"Student")} • Generated: ${new Date().toLocaleString()}</p><p>Total attempts: ${attempts.length}</p><table><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>${rows||"<tr><td colspan='6'>No test attempts yet.</td></tr>"}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+</style>
+<style id="neet-option-text-black-final-fix">
+/* Force every character inside all four answer options to black, including selected options and nested math/text. */
+#q-options > button,
+#q-options > button *,
+#q-options > button span,
+#q-options > button span *,
+#q-options > button mjx-container,
+#q-options > button mjx-container * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  text-shadow: none !important;
+}
+#q-options > button {
+  background: #dce4ed !important;
+}
+#q-options > button.border-indigo-600,
+#q-options > button[class*="border-indigo-600"] {
+  background: #bfdbfe !important;
+  border-color: #3b82f6 !important;
+}
+</style>
+
+</head><body><h1>NEET Study Report</h1><p>Student: ${escapeHtml(currentUser?.name||"Student")} • Generated: ${new Date().toLocaleString()}</p><p>Total attempts: ${attempts.length}</p><table><thead><tr><th>Test</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>${rows||"<tr><td colspan='6'>No test attempts yet.</td></tr>"}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
     });
 
     applyLayoutMode();
@@ -3710,8 +4068,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           data: {
             labels: filtered.map((_, i) => `#${i + 1}`),
             datasets: [
-              { label: "Score", data: filtered.map(a => a.score), borderColor: "#4f46e5", backgroundColor: "rgba(79,70,229,0.12)", tension: 0.25, fill: true },
-              { label: "Accuracy %", data: filtered.map(a => a.accuracy), borderColor: "#10b981", tension: 0.25 }
+              { label: "Score", data: filtered.map(a => a.score), borderColor: "#00a651", borderWidth: 4, backgroundColor: "rgba(0,166,81,0.10)", pointBackgroundColor: "#00a651", pointBorderColor: "#006b35", pointRadius: 4, pointHoverRadius: 6, tension: 0.25, fill: false },
+              { label: "Accuracy %", data: filtered.map(a => a.accuracy), borderColor: "#e60026", borderWidth: 4, backgroundColor: "rgba(230,0,38,0.08)", pointBackgroundColor: "#e60026", pointBorderColor: "#990019", pointRadius: 4, pointHoverRadius: 6, tension: 0.25, fill: false }
             ]
           },
           options: { responsive: true, maintainAspectRatio: false }
